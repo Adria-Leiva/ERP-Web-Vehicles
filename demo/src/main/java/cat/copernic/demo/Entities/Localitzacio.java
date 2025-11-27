@@ -1,4 +1,4 @@
-package cat.copernic.demo.Entities;
+package cat.copernic.demo.entities;
 
 import jakarta.persistence.*;
 
