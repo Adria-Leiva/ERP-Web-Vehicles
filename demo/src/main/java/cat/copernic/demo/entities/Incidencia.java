@@ -4,45 +4,55 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "incidencies") // nombre de la tabla en BD
 public class Incidencia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_incidencia")
     private Long id;
 
+    @Column(name = "descripcio", nullable = false, length = 500)
     private String descripcio;
-    private LocalDateTime inici;
-    private LocalDateTime fi;
-    private boolean tancada;
+
+    @Column(name = "data_inici", nullable = false)
+    private LocalDateTime dataInici;
+
+    @Column(name = "data_fi")
+    private LocalDateTime dataFi;
+
+    @Column(name = "cost", columnDefinition = "DECIMAL(10,2)")
+    private Double cost;
+
+    @Column(name = "estat", nullable = false, length = 20)
+    private String estat; // OBERTA / TANCADA
 
     @ManyToOne
-    private Usuari usuari;  // agent o usuari que obre o tracta la incidència
-
-    @ManyToOne
+    @JoinColumn(name = "vehicle_id", nullable = false)
     private Vehicle vehicle;
 
-    public Incidencia() {} // constructor necessari per JPA
+    public Incidencia() {}
 
-    // GETTERS & SETTERS
+    // Getters y Setters
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
     public String getDescripcio() { return descripcio; }
     public void setDescripcio(String descripcio) { this.descripcio = descripcio; }
 
-    public LocalDateTime getInici() { return inici; }
-    public void setInici(LocalDateTime inici) { this.inici = inici; }
+    public LocalDateTime getDataInici() { return dataInici; }
+    public void setDataInici(LocalDateTime dataInici) { this.dataInici = dataInici; }
 
-    public LocalDateTime getFi() { return fi; }
-    public void setFi(LocalDateTime fi) { this.fi = fi; }
+    public LocalDateTime getDataFi() { return dataFi; }
+    public void setDataFi(LocalDateTime dataFi) { this.dataFi = dataFi; }
 
-    public boolean isTancada() { return tancada; }
-    public void setTancada(boolean tancada) { this.tancada = tancada; }
+    public Double getCost() { return cost; }
+    public void setCost(Double cost) { this.cost = cost; }
 
-    public Usuari getUsuari() { return usuari; }
-    public void setUsuari(Usuari usuari) { this.usuari = usuari; }
+    public String getEstat() { return estat; }
+    public void setEstat(String estat) { this.estat = estat; }
 
     public Vehicle getVehicle() { return vehicle; }
     public void setVehicle(Vehicle vehicle) { this.vehicle = vehicle; }
 }
-
