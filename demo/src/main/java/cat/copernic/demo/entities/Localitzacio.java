@@ -8,7 +8,7 @@ public class Localitzacio {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long CodiPostal;
 
     private String nom;
 
@@ -22,14 +22,9 @@ public class Localitzacio {
     @OneToMany(mappedBy = "localitzacio")
     private List<Vehicle> vehicles;
 
-    // Una localització pot tenir moltes reserves
-    @OneToMany(mappedBy = "localitzacio")
-    private List<Reserva> reserves;
-
-    // Una localització pot tenir moltes incidències
-    @OneToMany(mappedBy = "localitzacio")
-    private List<Incidencia> incidencies;
-
+    @OneToOne(optional = true)
+    @JoinColumn(name = "agent_id")
+    private Agent agent;
 
     public Localitzacio() {}
 
@@ -41,9 +36,9 @@ public class Localitzacio {
     }
 
 
-    public Long getId() { return id; }
+    public Long getCodiPostal() { return CodiPostal; }
 
-    public void setId(Long id) { this.id = id; }
+    public void setCodiPostal(Long codiPostal) { this.CodiPostal = codiPostal; }
 
     public String getNom() { return nom; }
 
@@ -65,11 +60,4 @@ public class Localitzacio {
 
     public void setVehicles(List<Vehicle> vehicles) { this.vehicles = vehicles; }
 
-    public List<Reserva> getReserves() { return reserves; }
-
-    public void setReserves(List<Reserva> reserves) { this.reserves = reserves; }
-
-    public List<Incidencia> getIncidencies() { return incidencies; }
-
-    public void setIncidencies(List<Incidencia> incidencies) { this.incidencies = incidencies; }
 }
