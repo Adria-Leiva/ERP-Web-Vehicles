@@ -6,5 +6,5 @@ import cat.copernic.demo.entities.Vehicle;
 
 public interface VehicleRepository extends JpaRepository<Vehicle, String> {
 
-    
+
 }

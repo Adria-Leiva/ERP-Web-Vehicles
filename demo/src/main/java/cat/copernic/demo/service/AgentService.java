@@ -31,8 +31,8 @@ public class AgentService {
     }
 
     // Eliminar vehicle
-    public void eliminarVehicle(Long id) {
-        vehicleRepository.deleteById(id);
+    public void eliminarVehicle(String matricula) {
+        vehicleRepository.deleteById(matricula);
     }
 
     // Consultar reserves

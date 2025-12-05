@@ -17,6 +17,9 @@ public class AgentController {
         this.agentService = agentService;
     }
 
+    /*
+        !!!Les funcions que es criden de la capa service no estan implementades encara.
+
     // Llistar totes les reserves
     @GetMapping("/reserves")
     public List<Reserva> getAllReserves() {
@@ -40,4 +43,5 @@ public class AgentController {
     public void eliminarReserva(@PathVariable Long id) {
         agentService.eliminarReserva(id);
     }
+        */
 }
