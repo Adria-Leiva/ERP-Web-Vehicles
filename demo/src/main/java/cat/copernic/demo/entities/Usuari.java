@@ -5,6 +5,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "usuaris")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Usuari {
 
     @Id
