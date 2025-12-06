@@ -11,14 +11,6 @@ public class Reserva {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "usuari_id", nullable = false)
-    private Usuari usuari;
-
-    @ManyToOne
-    @JoinColumn(name = "vehicle_id", nullable = false)
-    private Vehicle vehicle;
-
     @Column(nullable = false)
     private LocalDate dataInici;
 
@@ -37,18 +29,40 @@ public class Reserva {
     @Column
     private String codiReserva;
 
-    // Constructor vacío
+    /* ==== RELACIONS ====*/
+
+    @ManyToOne(optional = true)
+    @JoinColumn(name = "matricula",nullable = false)
+    private Vehicle vehicleReservat;
+
+    @ManyToOne(optional = true)
+    @JoinColumn(name = "DNI", nullable = false)
+    private Client ClientReservant;
+
+
+
+    /* ==== CONSTRUCTORS, GETTERS, SETTERS ==== */
     public Reserva() {}
+    public Reserva(Client ClientReservant, Vehicle vehicleReservat, LocalDate dataInici, LocalDate dataFi, double importPagat, double fiança, boolean anulada, String codiReserva) {
+        this.ClientReservant = ClientReservant;
+        this.vehicleReservat = vehicleReservat;
+        this.dataInici = dataInici;
+        this.dataFi = dataFi;
+        this.importPagat = importPagat;
+        this.fiança = fiança;
+        this.anulada = anulada;
+        this.codiReserva = codiReserva;
+    }
 
     // Getters i Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Usuari getUsuari() { return usuari; }
-    public void setUsuari(Usuari usuari) { this.usuari = usuari; }
+    public Client getClientReservant() { return ClientReservant; }
+    public void setClientReservant(Client ClientReservant) { this.ClientReservant = ClientReservant; }
 
-    public Vehicle getVehicle() { return vehicle; }
-    public void setVehicle(Vehicle vehicle) { this.vehicle = vehicle; }
+    public Vehicle getVehicleReservat() { return vehicleReservat; }
+    public void setVehicleReservat(Vehicle vehicleReservat) { this.vehicleReservat = vehicleReservat; }
 
     public LocalDate getDataInici() { return dataInici; }
     public void setDataInici(LocalDate dataInici) { this.dataInici = dataInici; }

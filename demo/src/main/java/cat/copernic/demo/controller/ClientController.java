@@ -37,8 +37,9 @@ public class ClientController {
     }
 
     // Anul·lar una reserva
+    //Cal implementar metodes del repositori del client perque funcioni
     @DeleteMapping("/{dni}/reserves/{idReserva}")
     public void anularReserva(@PathVariable String dni, @PathVariable Long idReserva) {
-        clientService.anularReserva(dni, idReserva);
+        //clientService.anularReserva(dni, idReserva);
     }
 }

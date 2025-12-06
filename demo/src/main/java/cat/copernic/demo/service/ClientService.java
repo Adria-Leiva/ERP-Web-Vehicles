@@ -32,16 +32,18 @@ public class ClientService {
     }
 
     // Crear una reserva per a un client
+    // !! reserva.setUsuari(client); encara no esta implementat en el service de reserva
     public Reserva crearReserva(String dniClient, Reserva reserva) {
         Client client = clientRepository.findByDni(dniClient);
         if (client != null) {
-            reserva.setUsuari(client);
+            //reserva.setUsuari(client);
             return reservaRepository.save(reserva);
         }
         return null;
     }
 
     // Cancel·lar reserva
+    /* Els metodes cridats del repositori del client encara no estan implementats
     public void anularReserva(String dniClient, Long reservaId) {
         Reserva reserva = reservaRepository.findById(reservaId).orElse(null);
         if (reserva != null && reserva.getUsuari().getDni().equals(dniClient)) {
@@ -49,6 +51,7 @@ public class ClientService {
             reservaRepository.save(reserva);
         }
     }
+        */
 
     // Obtenir totes les reserves d'un client
     public Set<Reserva> getReserves(String dniClient) {
