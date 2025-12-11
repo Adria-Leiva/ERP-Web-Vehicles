@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nothingan Pri - Reserva de Vehicles</title>
+    
+    <style>
+        /* Variables de color basades en la imatge */
+        :root {
+            --color-dark-header: #363636; /* Fons de la capçalera */
+            --color-light-green: #e3f5d5; /* Verd clar de les targetes */
+            --color-medium-green-border: #9acd32; /* Verd viu dels botons i vora */
+            --color-background-pattern: #f4f4f9; /* Fons general per sobre del patró */
+            --color-text-dark: #333;
+            --color-input-border: #ccc;
+        }
+
+        /* Estils Globals i Fons del Cos (simula el patró de cotxes) */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Aquí es on hauria d'anar una imatge de fons de cotxes (image_63791c.png) */
+            background-color: var(--color-background-pattern); 
+            color: var(--color-text-dark);
+            background-image: url('data:image/png;base64, ...'); /* Simulant el fons */
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        
+        /* 1. CAPÇALERA I NAVEGACIÓ (Dark Theme) */
+        .main-header {
+            background-color: var(--color-dark-header);
+            color: white;
+            padding: 10px 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            position: sticky; /* Per mantenir-la visible al fer scroll */
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* Crea l'espai per a la segona línia de navegació */
+            flex-wrap: wrap; 
+        }
+
+        .app-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            flex-basis: 30%; /* Controla la posició del títol */
+        }
+        
+        /* Enllaços de Gestió (Validar Clients, etc.) */
+        .nav-links {
+            display: flex;
+            flex-grow: 1; /* Ocupa l'espai central */
+            justify-content: flex-start;
+            margin: 10px 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-right: 1px solid #555; /* Separador */
+            white-space: nowrap;
+        }
+        
+        .nav-links a:last-child {
+            border-right: none;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            margin-left: auto; /* Empeny cap a la dreta */
+        }
+
+        .user-profile i {
+            background-color: white;
+            color: var(--color-dark-header);
+            border-radius: 50%;
+            padding: 5px;
+            margin-left: 8px;
+        }
+
+        /* 2. BARRA DE CERCA I FILTRES (RF56) */
+        .search-bar-container {
+            background-color: white;
+            padding: 10px 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            /* Centra la barra de cerca visualment dins del fons */
+            max-width: 90%; 
+            margin: 20px auto;
+            border-radius: 5px;
+            border: 1px solid var(--color-input-border);
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-form input, 
+        .filter-form select {
+            padding: 8px;
+            border: 1px solid var(--color-input-border);
+            border-radius: 3px;
+            flex-grow: 1;
+            min-width: 120px;
+        }
+
+        .btn-search {
+            background-color: var(--color-medium-green-border);
+            color: var(--color-text-dark);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .btn-search:hover {
+            background-color: #79b02a;
+        }
+
+        /* 3. LLISTAT DE VEHICLES DISPONIBLES */
+        .vehicle-list-container {
+            max-width: 900px; 
+            margin: 0 auto 30px auto;
+            padding: 0 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Targeta individual (image_630c79.png) */
+        .vehicle-card {
+            background-color: var(--color-light-green); /* Fons verd clar */
+            border: 1px solid var(--color-medium-green-border); /* Vora subtil verda */
+            border-radius: 5px;
+            padding: 15px;
+            display: flex;
+            gap: 20px;
+            position: relative;
+        }
+
+        .score-badge {
+            background-color: #888; /* Gris fosc per la puntuació */
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            left: 200px; /* Posicionament respecte a la imatge */
+        }
+
+        .vehicle-image {
+            width: 200px; /* Amplada de la imatge del cotxe */
+            height: 150px;
+            overflow: hidden;
+            border: 1px solid var(--color-input-border);
+            flex-shrink: 0;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .vehicle-details {
+            flex-grow: 1;
+        }
+
+        .vehicle-name {
+            font-size: 1.5em;
+            margin: 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--color-text-dark);
+        }
+
+        .description-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .price-and-reserve {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid var(--color-medium-green-border);
+        }
+
+        .price {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .btn-reserve {
+            background-color: var(--color-medium-green-border);
+            color: var(--color-text-dark);
+            border: 1px solid var(--color-medium-green-border);
+            padding: 8px 20px;
+            border-radius: 3px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .btn-reserve:hover {
+            background-color: #79b02a;
+        }
+        
+        /* RN31: Responsive */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                margin-top: 10px;
+            }
+            .nav-links a {
+                border-right: none;
+                padding: 5px 10px;
+            }
+            .user-profile {
+                margin-top: 10px;
+                order: -1; /* Moure l'usuari cap a dalt en mòbil */
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .filter-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .vehicle-card {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .score-badge {
+                position: static;
+                margin-bottom: 10px;
+                align-self: flex-start;
+            }
+
+            .vehicle-image {
+                width: 90%;
+            }
+
+            .price-and-reserve {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="top-nav">
+            <div class="app-title">Nothingan Pri</div>
+            
+            <nav class="nav-links">
+                <a href="/validarClients">Validar Clients</a>
+                <a href="/gestioAgents">Gestió d'Agents</a>
+                <a href="/gestioIncidencies">Gestió Incidències</a>
+                <a href="/gestioReserves">Gestió Reserves</a>
+                <a href="/gestioVehicles">Gestió Vehicles</a>
+            </nav>
+            
+            <div class="user-profile">
+                <span>Nom Admin</span>
+                <i class="fas fa-user-circle">👤</i> </div>
+        </div>
+    </header>
+
+    <div class="search-bar-container">
+        <form th:action="@{/cercarVehicles}" method="get" class="filter-form">
+            <input type="text" name="llocRecollida" placeholder="Lloc de Recollida - Devolució">
+            <input type="date" name="dataInici" placeholder="Període - Data Inici" required>
+            <input type="date" name="dataFi" placeholder="Període - Data Fi" required>
+            <select name="tipusVehicle">
+                <option value="">Tipus vehicle</option>
+                <option value="SUV">SUV</option>
+                <option value="TURISME">Turisme</option>
+            </select>
+            <input type="number" name="puntuacioMinima" placeholder="Puntuació" min="0" max="10">
+            <button type="submit" class="btn-search">Buscar</button>
+        </form>
+    </div>
+
+    <main class="vehicle-list-container">
+
+        <div class="vehicle-card">
+            
+            <div class="score-badge">8.0</div>
+            
+            <div class="vehicle-image">
+                            </div>
+
+            <div class="vehicle-details">
+                <h2 class="vehicle-name">TOYOTA COROLLA</h2>
+                
+                <div class="description-section">
+                    <ul>
+                        <li>Vehicle de 4 portes</li>
+                        <li>Màxim 5 persones</li>
+                        <li>Manual</li>
+                    </ul>
+                </div>
+                
+                <div class="price-and-reserve">
+                    <span class="price">40 €</span>
+                    <button class="btn-reserve">Fer reserva</button>
+                </div>
+            </div>
+
+        </div> 
+        <div class="vehicle-card">
+            <div class="score-badge">8.5</div>
+            <div class="vehicle-image">  </div>
+            <div class="vehicle-details">
+                <h2 class="vehicle-name">NISSAN QASHQAI</h2>
+                <div class="description-section"><ul><li>Vehicle de 5 portes</li><li>Màxim 5 persones</li><li>Automàtic</li></ul></div>
+                <div class="price-and-reserve"><span class="price">55 €</span><button class="btn-reserve">Fer reserva</button></div>
+            </div>
+        </div>
+        <div class="vehicle-card">
+            <div class="score-badge">9.1</div>
+            <div class="vehicle-image">  </div>
+            <div class="vehicle-details">
+                <h2 class="vehicle-name">FERRARI ROMA</h2>
+                <div class="description-section"><ul><li>Vehicle esportiu de 2 portes</li><li>Màxim 2 persones</li><li>Automàtic</li></ul></div>
+                <div class="price-and-reserve"><span class="price">250 €</span><button class="btn-reserve">Fer reserva</button></div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
