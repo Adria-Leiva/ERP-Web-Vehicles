@@ -21,7 +21,7 @@ public class UsuariService {
     }
 
     /** Buscar usuari per ID */
-    public Usuari findById(Long id) {
+    public Usuari findById(String id) {
         return usuariRepository.findById(id).orElse(null);
     }
 
@@ -36,7 +36,7 @@ public class UsuariService {
     }
 
     /** Eliminar usuari */
-    public void delete(Long id) {
+    public void delete(String id) {
         usuariRepository.deleteById(id);
     }
 }

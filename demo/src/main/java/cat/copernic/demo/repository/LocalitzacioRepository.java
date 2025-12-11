@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import cat.copernic.demo.entities.Localitzacio;
 
 @Repository
-public interface LocalitzacioRepository extends JpaRepository<Localitzacio, Long> {
+public interface LocalitzacioRepository extends JpaRepository<Localitzacio, String> {
 
 }
 

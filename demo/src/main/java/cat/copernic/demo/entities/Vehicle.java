@@ -1,3 +1,4 @@
+
 package cat.copernic.demo.entities;
 
 
@@ -23,9 +24,6 @@ public class Vehicle {
 
     @Column (nullable = false)
     private Boolean disponible;
-
-    @Column (nullable = false)
-    private String localitzacio;
 
     @Column (nullable = false)
     private int puntuacio;
@@ -62,14 +60,13 @@ public class Vehicle {
     private List<Incidencia> incidencies;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "localitzacio_id")
-    private Localitzacio localitzacioVehicle;
-
+    @JoinColumn(name = "localitzacio_id",nullable = false)
+    private Localitzacio localitzacio;
 
     // Constructors
     public Vehicle() {}
 
-    public Vehicle(String matricula, Boolean disponible, String localitzacio, int puntuacio, String model,
+    public Vehicle(String matricula, Boolean disponible, Localitzacio localitzacio, int puntuacio, String model,
             int kilometratge, String descripcio, byte[] foto)
     {
         this.matricula = matricula;
@@ -80,6 +77,7 @@ public class Vehicle {
         this.kilometratge = kilometratge;
         this.descripcio = descripcio;
         this.foto_Vehicle = foto;
+        
     }
     //Getters i Setters
     public String getMatricula() {
@@ -94,10 +92,10 @@ public class Vehicle {
     public void setDisponible(Boolean disponible) {
         this.disponible = disponible;
     }
-    public String getLocalitzacio() {
+    public Localitzacio getLocalitzacio() {
         return localitzacio;
     }
-    public void setLocalitzacio(String localitzacio) {
+    public void setLocalitzacio(Localitzacio localitzacio) {
         this.localitzacio = localitzacio;
     }
     public int getPuntuacio() {

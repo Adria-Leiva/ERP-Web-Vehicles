@@ -50,12 +50,12 @@ public class VehicleService {
     }
 
 
-    // Guardar vehicle con foto + objeto Localitzacio 
+    // Guardar vehicle con foto + objeto Localitzacio
 
     public void guardarVehicleFormulari(
             Vehicle vehicle,
             MultipartFile fotoFile,
-            Long localitzacioId
+            String localitzacioId
     ) throws Exception {
 
         // Validación: matrícula duplicada
@@ -73,13 +73,13 @@ public class VehicleService {
                 .orElseThrow(() -> new Exception("Localització no trobada"));
 
         // Reemplazar localitzacioVehicle (ManyToOne)
-        vehicle.setLocalitzacioVehicle(localitzacio);
+        //vehicle.setLocalitzacioVehicle(localitzacio); dona error
 
         // Guardar vehicle
         vehicleRepository.save(vehicle);
     }
 
-    // Lista para mostrar vehicles 
+    // Lista para mostrar vehicles
     public List<Vehicle> llistarVehicles() {
         return vehicleRepository.findAll();
     }
