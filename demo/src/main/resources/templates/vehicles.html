@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; max-width: 600px; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input, select, textarea {
+            width: 100%; 
+            padding: 8px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 18px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45A049;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Afegir Vehicle</h2>
+
+<form th:action="@{/vehicles/guardar}" 
+      th:object="${vehicle}" 
+      method="post" 
+      enctype="multipart/form-data">
+
+    <!-- MATRÍCULA -->
+    <label>Matrícula</label>
+    <input type="text" th:field="*{matricula}" required />
+
+    <!-- DISPONIBLE (boolean) -->
+    <label>Disponible</label>
+    <select th:field="*{disponible}">
+        <option value="true">Sí</option>
+        <option value="false">No</option>
+    </select>
+
+    <!-- LOCALITZACIÓ (String) -->
+    <label>Localització (text)</label>
+    <input type="text" th:field="*{localitzacio}" required />
+
+    <!-- MODEL -->
+    <label>Model</label>
+    <input type="text" th:field="*{model}" required />
+
+    <!-- PUNTUACIÓ -->
+    <label>Puntuació (0–5)</label>
+    <input type="number" min="0" max="5" th:field="*{puntuacio}" required />
+
+    <!-- KILOMETRATGE -->
+    <label>Kilometratge</label>
+    <input type="number" min="0" th:field="*{kilometratge}" required />
+
+    <!-- DESCRIPCIÓ -->
+    <label>Descripció</label>
+    <textarea th:field="*{descripcio}" required></textarea>
+
+    <!-- LOCALITZACIÓ REAL (entity Localitzacio) -->
+    <label>Localització real (selecciona)</label>
+    <select name="localitzacioId" required>
+        <option th:each="loc : ${localitzacions}"
+                th:value="${loc.id}"
+                th:text="${loc.nom}">
+        </option>
+    </select>
+
+    <!-- FOTO -->
+    <label>Foto del vehicle</label>
+    <input type="file" name="fotoFile" accept="image/*" required />
+
+    <!-- BOTÓN -->
+    <button type="submit">Guardar vehicle</button>
+</form>
+
+</body>
+</html>
