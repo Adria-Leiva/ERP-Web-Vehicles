@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Llista de Vehicles</title>
+
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td {
+            border: 1px solid #ccc; padding: 10px; text-align: left;
+        }
+        th { background: #f2f2f2; }
+        a.button {
+            padding: 6px 12px;
+            background: #4CAF50;
+            color: white; text-decoration: none;
+            border-radius: 4px;
+        }
+        a.button:hover { background: #45a049; }
+        img {
+            width: 100px; height: auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Llista de Vehicles</h2>
+
+<a href="/vehicles/nou" class="button">Afegir Vehicle</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Matrícula</th>
+            <th>Model</th>
+            <th>Disponible</th>
+            <th>Kilometratge</th>
+            <th>Localització</th>
+            <th>Foto</th>
+            <th>Accions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="v : ${vehicles}">
+            <td th:text="${v.matricula}"></td>
+            <td th:text="${v.model}"></td>
+            <td th:text="${v.disponible}"></td>
+            <td th:text="${v.kilometratge}"></td>
+            <td th:text="${v.localitzacioVehicle.nom}"></td>
+
+            <!-- Mostrar la foto usando un controlador -->
+            <td>
+                <img th:src="@{'/vehicles/foto/' + ${v.matricula}}" alt="Foto vehicle" />
+            </td>
+
+            <td>
+                <a th:href="@{'/vehicles/editar/' + ${v.matricula}}" class="button">Editar</a>
+                <a th:href="@{'/vehicles/esborrar/' + ${v.matricula}}"
+                   class="button"
+                   style="background: #D9534F;">Esborrar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

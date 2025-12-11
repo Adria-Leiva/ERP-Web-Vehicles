@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Llista d'incidències</title>
+
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        th { background: #f2f2f2; }
+        a.button {
+            padding: 6px 12px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a.button:hover { background: #45a049; }
+    </style>
+</head>
+
+<body>
+
+<h2>Llista d'incidències</h2>
+
+<a href="/incidencies/nova" class="button">Nova incidència</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Descripció</th>
+            <th>Vehicle</th>
+            <th>Estat</th>
+            <th>Data inici</th>
+            <th>Accions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="i : ${incidencies}">
+            <td th:text="${i.id}"></td>
+            <td th:text="${i.descripcio}"></td>
+            <td th:text="${i.vehicle.matricula}"></td>
+            <td th:text="${i.estat}"></td>
+            <td th:text="${i.dataInici}"></td>
+
+            <td>
+                <a th:href="@{'/incidencies/editar/' + ${i.id}}" class="button">Editar</a>
+            </td>
+        </tr>
+    </tbody>
+
+</table>
+
+</body>
+</html>
