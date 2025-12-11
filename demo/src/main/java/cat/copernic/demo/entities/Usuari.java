@@ -15,6 +15,9 @@ public class Usuari {
     @Column(nullable = false)
     private String nom;
 
+    @Column(nullable = false)
+    private String Cognoms;
+
     @Column(nullable = false, unique = true)
     private String email;
 
@@ -34,8 +37,11 @@ public class Usuari {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
+    public String getNom() { return Cognoms; }
+    public void setNom(String Cognoms) { this.Cognoms = Cognoms; }
+
+    public String getCognoms() { return Cognoms; }
+    public void setCognoms(String Cognoms) { this.Cognoms = Cognoms; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
