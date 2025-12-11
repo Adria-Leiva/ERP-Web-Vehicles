@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestió d'Usuaris</title>
+    <!-- Estils bàsics, es poden substituir per CSS extern -->
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        .btn { padding: 5px 10px; margin: 2px; text-decoration: none; border: 1px solid #999; border-radius: 3px; background-color: #eee; color: #333; }
+        .btn:hover { background-color: #ddd; }
+    </style>
+</head>
+<body>
+
+<h1>Gestió d'Usuaris</h1>
+
+<!-- TO DO: Afegir th:if per mostrar clients només si l'usuari té permisos -->
+<h2>Clients</h2>
+<table>
+    <thead>
+        <tr>
+            <th>DNI</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Telèfon</th>
+            <th>Accions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- TO DO: Iterar amb th:each per mostrar clients reals -->
+        <tr>
+            <td>12345678A</td>
+            <td>Joan Pérez</td>
+            <td>joan@example.com</td>
+            <td>612345678</td>
+            <td>
+                <!-- TO DO: Afegir condicions per mostrar botons segons permisos -->
+                <a href="#" class="btn">Editar</a>
+                <a href="#" class="btn">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- TO DO: Afegir th:if per mostrar usuaris només si l'usuari és ADMIN -->
+<h2>Usuaris</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Accions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Anna López</td>
+            <td>anna@example.com</td>
+            <td>ADMIN</td>
+            <td>
+                <a href="#" class="btn">Editar</a>
+                <a href="#" class="btn">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- TO DO: Afegir th:if per mostrar agents només si l'usuari és ADMIN -->
+<h2>Agents</h2>
+<table>
+    <thead>
+        <tr>
+            <th>DNI</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Accions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>87654321B</td>
+            <td>Marc Torres</td>
+            <td>marc@example.com</td>
+            <td>AGENT</td>
+            <td>
+                <a href="#" class="btn">Editar</a>
+                <a href="#" class="btn">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Formulari per afegir un nou usuari / client / agent -->
+<h2>Afegir Usuari</h2>
+<form action="#" method="post">
+    <!-- TO DO: Afegir validacions i condicions segons permisos -->
+    <label for="dni">DNI:</label><br>
+    <input type="text" id="dni" name="dni"><br>
+    <label for="nom">Nom:</label><br>
+    <input type="text" id="nom" name="nom"><br>
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email"><br>
+    <label for="rol">Rol:</label><br>
+    <select id="rol" name="rol">
+        <option value="CLIENT">Client</option>
+        <option value="AGENT">Agent</option>
+        <option value="ADMIN">Admin</option>
+    </select><br><br>
+    <button type="submit" class="btn">Crear</button>
+</form>
+
+</body>
+</html>
