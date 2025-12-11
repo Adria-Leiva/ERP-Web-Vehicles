@@ -4,10 +4,11 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "agents")
+@PrimaryKeyJoinColumn(name = "id")
 public class Agent extends Usuari {
 
     @Column(nullable = false, unique = true)
-    private String dni;
+    private String dni; 
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

@@ -73,7 +73,7 @@ public class VehicleService {
                 .orElseThrow(() -> new Exception("Localització no trobada"));
 
         // Reemplazar localitzacioVehicle (ManyToOne)
-        vehicle.setLocalitzacioVehicle(localitzacio);
+        //vehicle.setLocalitzacioVehicle(localitzacio);
 
         // Guardar vehicle
         vehicleRepository.save(vehicle);
