@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "agents")
+@PrimaryKeyJoinColumn(name = "id")
 public class Agent extends Usuari {
 
     
