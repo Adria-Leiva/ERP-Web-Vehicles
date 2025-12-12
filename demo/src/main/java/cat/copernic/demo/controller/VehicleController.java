@@ -40,7 +40,7 @@ public class VehicleController {
     public String guardarVehicle(
             @ModelAttribute Vehicle vehicle,
             @RequestParam("fotoFile") MultipartFile fotoFile,
-            @RequestParam("localitzacioId") Long localitzacioId
+            @RequestParam("localitzacioId") String localitzacioId
     ) throws Exception {
 
         // Guardar vehicle usando el servicio que procesa foto + localització

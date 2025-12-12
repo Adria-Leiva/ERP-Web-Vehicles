@@ -17,11 +17,11 @@ public class AgentController {
         this.agentService = agentService;
     }
 
-    @GetMapping("/")
+    /*@GetMapping("/")
     public String showLandingPage(Model model) {
         model.addAttribute("cercaDTO", new CercaVehicleDTO()); 
         return "landingPage"; 
-    }
+    }*/
 
     @GetMapping("/gestioAgents")
     public String showGestioAgentsAdmin(Model model) {
@@ -59,7 +59,7 @@ public class AgentController {
 
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute("agentEditat") Agent agent) {
-        agentService.updateAgent(agent.getDni(), agent);
+        agentService.updateAgent(agent.getDNI(), agent);
         return "redirect:/gestioAgents"; 
     }
 
@@ -69,11 +69,12 @@ public class AgentController {
         return "redirect:/gestioAgents"; 
     }
      
+    /* Canviar per reqParameter
     @GetMapping("/cercarVehicles")
     public String processarCerca(@ModelAttribute("cercaDTO") CercaVehicleDTO cercaDTO, Model model) {
         model.addAttribute("cercaDTO", cercaDTO); 
         return "landingPage"; 
-    }
+    }*/
 
     /*
     @GetMapping("/reserves")

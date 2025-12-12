@@ -33,19 +33,19 @@ public class Reserva {
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "matricula",nullable = false)
-    private Vehicle vehicleReservat;
+    private Vehicle vehicle;
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "DNI", nullable = false)
-    private Client ClientReservant;
+    private Client client;
 
 
 
     /* ==== CONSTRUCTORS, GETTERS, SETTERS ==== */
     public Reserva() {}
     public Reserva(Client ClientReservant, Vehicle vehicleReservat, LocalDate dataInici, LocalDate dataFi, double importPagat, double fiança, boolean anulada, String codiReserva) {
-        this.ClientReservant = ClientReservant;
-        this.vehicleReservat = vehicleReservat;
+        this.client = ClientReservant;
+        this.vehicle = vehicleReservat;
         this.dataInici = dataInici;
         this.dataFi = dataFi;
         this.importPagat = importPagat;
@@ -58,11 +58,11 @@ public class Reserva {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Client getClientReservant() { return ClientReservant; }
-    public void setClientReservant(Client ClientReservant) { this.ClientReservant = ClientReservant; }
+    public Client getClient() { return client; }
+    public void setClient(Client ClientReservant) { this.client = ClientReservant; }
 
-    public Vehicle getVehicleReservat() { return vehicleReservat; }
-    public void setVehicleReservat(Vehicle vehicleReservat) { this.vehicleReservat = vehicleReservat; }
+    public Vehicle getVehicle() { return vehicle; }
+    public void setVehicle(Vehicle vehicleReservat) { this.vehicle = vehicleReservat; }
 
     public LocalDate getDataInici() { return dataInici; }
     public void setDataInici(LocalDate dataInici) { this.dataInici = dataInici; }

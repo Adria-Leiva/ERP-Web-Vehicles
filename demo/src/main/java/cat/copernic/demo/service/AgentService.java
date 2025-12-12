@@ -65,7 +65,7 @@ public class AgentService {
         Optional<Agent> agentOptional = agentRepository.findByDni(dni);
         if (agentOptional.isPresent()) {
              // Si el troba, l'elimina usant l'ID (clau primària de l'entitat)
-             agentRepository.deleteById(agentOptional.get().getId()); 
+             agentRepository.deleteById(agentOptional.get().getDNI()); 
         }
     }
 

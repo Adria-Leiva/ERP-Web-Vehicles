@@ -9,8 +9,8 @@ import java.util.Set;
 public class Usuari {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(nullable = false,unique = true)
+    private String dni;
 
     @Column(nullable = false)
     private String nom;
@@ -27,15 +27,14 @@ public class Usuari {
     @Column
     private String rol; // CLIENT, AGENT, ADMIN
 
-    @OneToMany(mappedBy = "usuari", cascade = CascadeType.ALL)
-    private Set<Reserva> reserves;
+    
 
     // Constructor vacío
     public Usuari() {}
 
     // Getters y Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public String getDNI() { return dni; }
+    public void setDNI(String dni) { this.dni = dni; }
 
     public String getNom() { return Cognoms; }
     public void setNom(String Cognoms) { this.Cognoms = Cognoms; }
@@ -52,6 +51,5 @@ public class Usuari {
     public String getRol() { return rol; }
     public void setRol(String rol) { this.rol = rol; }
 
-    public Set<Reserva> getReserves() { return reserves; }
-    public void setReserves(Set<Reserva> reserves) { this.reserves = reserves; }
+    
 }

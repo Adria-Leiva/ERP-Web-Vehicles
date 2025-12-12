@@ -1,21 +1,27 @@
+
 package cat.copernic.demo.entities;
 
 import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@Table(name = "localitzacions")
 public class Localitzacio {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long CodiPostal;
+    @Column(name = "codi_postal", nullable = false, unique = true)
+    private String CodiPostal;
 
+    @Column(name = "nom", nullable = false)
     private String nom;
 
+    @Column(name = "adreca", nullable = false)
     private String adreca;
 
+    @Column(name = "latitud", nullable = true)
     private Double latitud;
 
+    @Column(name = "longitud", nullable = true)
     private Double longitud;
 
     // Una localització pot tenir molts vehicles
@@ -28,7 +34,8 @@ public class Localitzacio {
 
     public Localitzacio() {}
 
-    public Localitzacio(String nom, String adreca, Double latitud, Double longitud) {
+    public Localitzacio(String codiPostal, String nom, String adreca, Double latitud, Double longitud) {
+        this.CodiPostal = codiPostal;
         this.nom = nom;
         this.adreca = adreca;
         this.latitud = latitud;
@@ -36,9 +43,9 @@ public class Localitzacio {
     }
 
 
-    public Long getCodiPostal() { return CodiPostal; }
+    public String getCodiPostal() { return CodiPostal; }
 
-    public void setCodiPostal(Long codiPostal) { this.CodiPostal = codiPostal; }
+    public void setCodiPostal(String codiPostal) { this.CodiPostal = codiPostal; }
 
     public String getNom() { return nom; }
 
@@ -61,3 +68,4 @@ public class Localitzacio {
     public void setVehicles(List<Vehicle> vehicles) { this.vehicles = vehicles; }
 
 }
+ 

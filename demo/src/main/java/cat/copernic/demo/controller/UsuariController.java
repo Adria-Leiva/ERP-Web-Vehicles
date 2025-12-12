@@ -22,7 +22,7 @@ public class UsuariController {
     }
 
     @GetMapping("/{id}")
-    public Usuari getById(@PathVariable Long id) {
+    public Usuari getById(@PathVariable String id) {
         return usuariService.findById(id);
     }
 
@@ -32,13 +32,13 @@ public class UsuariController {
     }
 
     @PutMapping("/{id}")
-    public Usuari update(@RequestBody Usuari usuari, @PathVariable Long id) {
-        usuari.setId(id);
+    public Usuari update(@RequestBody Usuari usuari, @PathVariable String id) {
+        usuari.setDNI(id);
         return usuariService.save(usuari);
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
+    public void delete(@PathVariable String id) {
         usuariService.delete(id);
     }
 }
