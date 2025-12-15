@@ -4,6 +4,8 @@ package cat.copernic.demo.entities;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,113 +24,118 @@ public class Vehicle {
     @Id
     private String matricula;
 
-    @Column (nullable = false)
-    private Boolean disponible;
+    @Column(nullable = false)
+    private Boolean disponible = true;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
+    private double preu;
+
+    @Column(nullable = false)
     private int puntuacio;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
     private String model;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
     private int kilometratge;
 
     @Lob
-    @Column (nullable = false)
+    @Column(nullable = false)
     private String descripcio;
 
     @Lob
-    /*
-     *  @Basic(fetch = FetchType.LAZY)
-     *  LAZY (carga diferida): Trae el valor de fotoVehicle solo cuando lo necesitas,
-     *  es decir, cuando llamas a vehicule.getFoto().
-     *  Esto es útil si la foto es grande y no siempre la necesitas,
-     *  ya que evita cargar datos innecesarios desde la base de datos.
-    */
     @Basic(fetch = FetchType.LAZY)
-    @Column (nullable = false)
-    private byte[] foto_Vehicle;
+    @Column(nullable = true)
+    private byte[] fotoVehicle;
 
-    /*
-        RELACIONS
-    */
+    // RELACIONS
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicle")
     private List<Reserva> reserves;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicle")
     private List<Incidencia> incidencies;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "localitzacio_id",nullable = false)
+    @JoinColumn(name = "localitzacio_id", nullable = false)
     private Localitzacio localitzacio;
 
     // Constructors
     public Vehicle() {}
 
-    public Vehicle(String matricula, Boolean disponible, Localitzacio localitzacio, int puntuacio, String model,
-            int kilometratge, String descripcio, byte[] foto)
-    {
-        this.matricula = matricula;
-        this.disponible = disponible;
-        this.localitzacio = localitzacio;
-        this.puntuacio = puntuacio;
-        this.model = model;
-        this.kilometratge = kilometratge;
-        this.descripcio = descripcio;
-        this.foto_Vehicle = foto;
-        
-    }
-    //Getters i Setters
+    // Getters & Setters
     public String getMatricula() {
         return matricula;
     }
+
     public void setMatricula(String matricula) {
         this.matricula = matricula;
     }
+
     public Boolean getDisponible() {
         return disponible;
     }
+
     public void setDisponible(Boolean disponible) {
         this.disponible = disponible;
     }
-    public Localitzacio getLocalitzacio() {
-        return localitzacio;
+
+    public double getPreu() {
+        return preu;
     }
-    public void setLocalitzacio(Localitzacio localitzacio) {
-        this.localitzacio = localitzacio;
+
+    public void setPreu(double preu) {
+        this.preu = preu;
     }
+
     public int getPuntuacio() {
         return puntuacio;
     }
-    public void setPuntuacio(int puntuacio) {
-        this.puntuacio = puntuacio;
+
+    public void setPuntuacio(double puntuacio) {
+        this.puntuacio = (int) puntuacio;
     }
+
     public String getModel() {
         return model;
     }
+
     public void setModel(String model) {
         this.model = model;
     }
+
     public int getKilometratge() {
         return kilometratge;
     }
+
     public void setKilometratge(int kilometratge) {
         this.kilometratge = kilometratge;
     }
 
-    //getters setters descripcio i fotos
     public String getDescripcio() {
         return descripcio;
     }
+
     public void setDescripcio(String descripcio) {
         this.descripcio = descripcio;
     }
+
     public byte[] getFoto() {
-        return foto_Vehicle;
+        return fotoVehicle;
     }
-    public void setFoto(byte[] foto) {
-        this.foto_Vehicle = foto;
+
+    public void setFoto(byte[] fotoVehicle) {
+        this.fotoVehicle = fotoVehicle;
     }
+
+    public Localitzacio getLocalitzacio() {
+        return localitzacio;
+    }
+
+    public void setLocalitzacio(Localitzacio localitzacio) {
+        this.localitzacio = localitzacio;
+    }
+
 
 }

@@ -1,5 +1,8 @@
 package cat.copernic.demo.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,20 +25,21 @@ public class VehicleController {
         this.localitzacioRepository = localitzacioRepository;
     }
 
-    //afegir vehicle formulario
+    // =========================
+    // FORMULARI NOU VEHICLE
+    // =========================
     @GetMapping("/nou")
     public String formulariVehicle(Model model) {
 
-        // Nuevo vehicle vacío para el formulario
         model.addAttribute("vehicle", new Vehicle());
-
-        // Lista de localizaciones para el <select>
         model.addAttribute("localitzacions", localitzacioRepository.findAll());
 
-        return "vehicles/form"; // HTML del formulario
+        return "vehicles/form";
     }
 
-    //guardar formulario
+    // =========================
+    // GUARDAR VEHICLE
+    // =========================
     @PostMapping("/guardar")
     public String guardarVehicle(
             @ModelAttribute Vehicle vehicle,
@@ -43,18 +47,41 @@ public class VehicleController {
             @RequestParam("localitzacioId") String localitzacioId
     ) throws Exception {
 
-        // Guardar vehicle usando el servicio que procesa foto + localització
         vehicleService.guardarVehicleFormulari(vehicle, fotoFile, localitzacioId);
-
-        // Redirigir a la lista
-        return "redirect:/vehicles/llista";
+        return "redirect:/vehicles/gestio";
     }
-        //llistar els vehicles
-    @GetMapping("/llista")
-    public String llistarVehicles(Model model) {
 
-        model.addAttribute("vehicles", vehicleService.llistarVehicles());
+    // =========================
+    // GESTIÓ VEHICLES (AMB DADES DE PROVA)
+    // =========================
+    @GetMapping("/gestio")
+    public String gestioVehicles(Model model) {
 
-        return "vehicles/llista"; // Este lo hacemos si quieres
+        // 🔹 TEMPORAL: dades de prova
+        carregarVehiclesDeProva(model);
+
+        // 🔹 Quan la BD funcioni, substitueix la línia de dalt per:
+        // model.addAttribute("vehicles", vehicleService.llistarVehicles());
+
+        return "vehicles/gestio";
+    }
+
+    // =========================
+    // MÈTODE COMPARTIT: VEHICLE DE PROVA
+    // =========================
+    private void carregarVehiclesDeProva(Model model) {
+
+        Vehicle v = new Vehicle();
+        v.setMatricula("TEST-123");
+        v.setModel("Toyota Corolla");
+        v.setDescripcio("Vehicle de prova · 5 places · Manual");
+        v.setPreu(40.0);
+        v.setPuntuacio(8);
+        v.setDisponible(true);
+
+        List<Vehicle> vehicles = new ArrayList<>();
+        vehicles.add(v);
+
+        model.addAttribute("vehicles", vehicles);
     }
 }
