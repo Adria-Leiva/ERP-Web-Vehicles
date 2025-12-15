@@ -36,19 +36,29 @@ public class AgentService {
         agentRepository.save(agent); // Desa una nova entitat Agent
     }
     
-    // ------------------------------------
-    // RF11: Baixa d'agent
-    // ------------------------------------
 
-    /**
+    /** 
+     *=====================================
+     *         RF11: Baixa d'agent         
+     *=====================================
+     *
      * Elimina un agent pel seu DNI.
      * @param dni DNI de l'agent a eliminar.
      */
+
     public void deleteAgentByDni(String dni) {
-        // Vull eliminar l'agent mitjançant la cerca pel seu DNI.
-        agentRepository.findByDni(dni).ifPresent(agentRepository::delete);
+        agentRepository.findByDni(dni).ifPresent(agentRepository::delete); // Eliminar l'agent mitjançant el seu DNI
     }
 
+
+
+
+
+
+
+
+
+    
     // ------------------------------------
     // RF12: Modificació d'agent
     // ------------------------------------
@@ -131,15 +141,6 @@ public class AgentService {
         return null; 
     }
     
-    // Elimina un Agent usant el DNI
-    public void deleteAgentByDni(String dni) {
-        // Cerca l'Agent pel DNI per obtenir l'ID
-        Optional<Agent> agentOptional = agentRepository.findByDni(dni);
-        if (agentOptional.isPresent()) {
-             // Si el troba, l'elimina usant l'ID (clau primària de l'entitat)
-             agentRepository.deleteById(agentOptional.get().getDNI()); 
-        }
-    }*/
 }
 
 
