@@ -7,24 +7,43 @@ import cat.copernic.demo.repository.AgentRepository;
 import cat.copernic.demo.repository.ReservaRepository;
 import cat.copernic.demo.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class AgentService {
 
-    private final VehicleRepository vehicleRepository;
-    private final ReservaRepository reservaRepository;
     private final AgentRepository agentRepository;
+    //private final VehicleRepository vehicleRepository;
+    //private final ReservaRepository reservaRepository;
+    
 
-    public AgentService(VehicleRepository vehicleRepository,
-                        ReservaRepository reservaRepository,
-                        AgentRepository agentRepository) {
-        // Injecció de dependències dels repositoris
-        this.vehicleRepository = vehicleRepository;
-        this.reservaRepository = reservaRepository;
+    public AgentService(AgentRepository agentRepository) {
         this.agentRepository = agentRepository;
+    }
+
+    //------------------------------------ REQUISITS FUNCIONALS (RF) ------------------------------------
+
+    /** 
+     *-------------------------------------
+     *         RF10: Alta d'Agent          
+     *-------------------------------------
+     *
+     * Guarda un nou agent a la base de dades.
+     * @param agent L'objecte Agent que vull guardar.
+     */
+
+     
+    public void saveAgent(Agent agent) {
+        // Vull desar el nou agent proporcionat per donar-lo d'alta al sistema.
+        agentRepository.save(agent);
+    }
+
+
+
+
+
+
     }
 
     /* -----------------------------------------------------------------
