@@ -7,11 +7,12 @@ import jakarta.persistence.*;
 @PrimaryKeyJoinColumn(name = "id")
 public class Agent extends Usuari {
 
-    
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private RolAgent rolAgent;
+
+    @OneToOne(mappedBy = "agent")
+    private Localitzacio localitzacio;
 
     // Constructor vacío
     public Agent() {}

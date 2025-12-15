@@ -23,42 +23,95 @@ public class AgentService {
     }
 
     //------------------------------------ REQUISITS FUNCIONALS (RF) ------------------------------------
-
     /** 
-     *-------------------------------------
+     *=====================================
      *         RF10: Alta d'Agent          
-     *-------------------------------------
+     *=====================================
      *
      * Guarda un nou agent a la base de dades.
      * @param agent L'objecte Agent que vull guardar.
      */
 
-     
     public void saveAgent(Agent agent) {
-        // Vull desar el nou agent proporcionat per donar-lo d'alta al sistema.
-        agentRepository.save(agent);
+        agentRepository.save(agent); // Desa una nova entitat Agent
+    }
+    
+    // ------------------------------------
+    // RF11: Baixa d'agent
+    // ------------------------------------
+
+    /**
+     * Elimina un agent pel seu DNI.
+     * @param dni DNI de l'agent a eliminar.
+     */
+    public void deleteAgentByDni(String dni) {
+        // Vull eliminar l'agent mitjançant la cerca pel seu DNI.
+        agentRepository.findByDni(dni).ifPresent(agentRepository::delete);
     }
 
+    // ------------------------------------
+    // RF12: Modificació d'agent
+    // ------------------------------------
+    
+    /**
+     * Actualitza la informació d'un agent existent.
+     * @param dni DNI de l'agent a actualitzar.
+     * @param agentData Les noves dades de l'agent.
+     */
+    public void updateAgent(String dni, Agent agentData) {
+        // Primer, vull comprovar si l'agent existeix pel seu DNI per poder-lo modificar.
+        agentRepository.findByDni(dni).ifPresent(agent -> {
+            // Actualitzo el rol i qualsevol altra dada modificable (assumint que el DNI és inmutable).
+            agent.setRolAgent(agentData.getRolAgent());
+            // Afegeix més camps a actualitzar si cal (heretats d'Usuari)
+            
+            // Finalment, vull guardar els canvis de la modificació.
+            agentRepository.save(agent);
+        });
+    }
+
+    // ------------------------------------
+    // RF13: Llistar agents
+    // ------------------------------------
+
+    /**
+     * Recupera una llista de tots els agents.
+     * @return Una llista d'objectes Agent.
+     */
+    public List<Agent> findAllAgents() {
+        // Vull recuperar tots els agents de la base de dades per llistar-los.
+        return agentRepository.findAll();
+    }
+    
+    // ------------------------------------
+    // RF14: Buscar agent per DNI
+    // ------------------------------------
+    
+    /* Mètode pendent d'implementar al servei */
+    
+    // ------------------------------------
+    // RF15: Consulta d’un agent
+    // ------------------------------------
+
+    /* Mètode pendent d'implementar al servei */
 
 
 
 
+
+
+
+
+    /*
 
     }
 
-    /* -----------------------------------------------------------------
-     * GESTIÓ D'AGENTS (CRUD)
-     * ----------------------------------------------------------------- */
     
     // Retorna una llista de tots els Agents
     public List<Agent> findAllAgents() {
         return agentRepository.findAll();
     }
     
-    // Desa una nova entitat Agent
-    public Agent saveAgent(Agent agent) {
-        return agentRepository.save(agent);
-    }
     
     // Actualitza les dades d'un Agent existent usant el DNI
     public Agent updateAgent(String dni, Agent agentDetails) {
@@ -86,11 +139,43 @@ public class AgentService {
              // Si el troba, l'elimina usant l'ID (clau primària de l'entitat)
              agentRepository.deleteById(agentOptional.get().getDNI()); 
         }
-    }
+    }*/
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /* -----------------------------------------------------------------
      * GESTIÓ DE VEHICLES (CRUD)
-     * ----------------------------------------------------------------- */
+     * ----------------------------------------------------------------- 
      
     // Retorna una llista de tots els Vehicles
     public List<Vehicle> llistarVehicles() {
@@ -113,9 +198,10 @@ public class AgentService {
         vehicleRepository.deleteById(matricula); 
     }
 
-    /* -----------------------------------------------------------------
+    
+     -----------------------------------------------------------------
      * GESTIÓ DE RESERVES
-     * ----------------------------------------------------------------- */
+     * -----------------------------------------------------------------
 
     // Retorna una llista de totes les Reserves
     public List<Reserva> llistarReserves() {
@@ -147,4 +233,4 @@ public class AgentService {
         }
         return null;
     }
-}
+    */
