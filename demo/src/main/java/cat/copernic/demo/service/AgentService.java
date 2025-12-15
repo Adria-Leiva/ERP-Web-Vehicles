@@ -1,14 +1,16 @@
 package cat.copernic.demo.service;
 
 import cat.copernic.demo.entities.Agent;
-import cat.copernic.demo.entities.Reserva;
-import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.AgentRepository;
+/*
+import cat.copernic.demo.entities.Reserva;
 import cat.copernic.demo.repository.ReservaRepository;
+
+import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.VehicleRepository;
+*/
 import org.springframework.stereotype.Service;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class AgentService {
@@ -83,9 +85,7 @@ public class AgentService {
         return agentRepository.findAll(); // Retorna tots els agents llistats
     }
 
-
-
-
+    
 
     /*
     //------------------------------------ GESTIÓ DE VEHICLES (CRUD) ------------------------------------
