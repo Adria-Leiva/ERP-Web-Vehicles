@@ -62,113 +62,33 @@ public class AgentService {
      */
 
     public void updateAgent(String dni, Agent agentData) {
-        agentRepository.findByDni(dni).ifPresent(agent -> { // Si l'agent existeix pel seu DNI, poder modificar-lo
-            agent.setRolAgent(agentData.getRolAgent()); // S'actualitza el rol i qualsevol altra dada modificable (DNI inmutable)
+        agentRepository.findByDni(dni).ifPresent(agent -> {     // Si l'agent existeix pel seu DNI, poder modificar-lo
+            agent.setRolAgent(agentData.getRolAgent());         // S'actualitza el rol i qualsevol altra dada modificable (DNI inmutable)
             
             agentRepository.save(agent);
         });
     }
 
 
-
-
-    // ------------------------------------
-    // RF13: Llistar agents
-    // ------------------------------------
-
-    /**
+    /** 
+     *======================================
+     *         RF13: Llistar agents         
+     *======================================
+     *
      * Recupera una llista de tots els agents.
      * @return Una llista d'objectes Agent.
      */
+
     public List<Agent> findAllAgents() {
-        // Vull recuperar tots els agents de la base de dades per llistar-los.
-        return agentRepository.findAll();
+        return agentRepository.findAll(); // Retorna tots els agents llistats
     }
-    
-    // ------------------------------------
-    // RF14: Buscar agent per DNI
-    // ------------------------------------
-    
-    /* Mètode pendent d'implementar al servei */
-    
-    // ------------------------------------
-    // RF15: Consulta d’un agent
-    // ------------------------------------
-
-    /* Mètode pendent d'implementar al servei */
-
-
-
 
 
 
 
 
     /*
-
-    }
-
-    
-    // Retorna una llista de tots els Agents
-    public List<Agent> findAllAgents() {
-        return agentRepository.findAll();
-    }
-    
-    
-    // Actualitza les dades d'un Agent existent usant el DNI
-    public Agent updateAgent(String dni, Agent agentDetails) {
-        // Cerca l'Agent per DNI (requereix mètode findByDni al Repositori)
-        Optional<Agent> agentOptional = agentRepository.findByDni(dni); 
-        
-        if (agentOptional.isPresent()) {
-            Agent agent = agentOptional.get();
-            // Assigna les noves dades als camps
-            agent.setNom(agentDetails.getNom());
-            agent.setCognoms(agentDetails.getCognoms());
-            agent.setEmail(agentDetails.getEmail());
-            
-            // Desa l'Agent actualitzat
-            return agentRepository.save(agent);
-        }
-        return null; 
-    }
-    
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /* -----------------------------------------------------------------
-     * GESTIÓ DE VEHICLES (CRUD)
-     * ----------------------------------------------------------------- 
+    //------------------------------------ GESTIÓ DE VEHICLES (CRUD) ------------------------------------
      
     // Retorna una llista de tots els Vehicles
     public List<Vehicle> llistarVehicles() {
@@ -191,10 +111,8 @@ public class AgentService {
         vehicleRepository.deleteById(matricula); 
     }
 
-    
-     -----------------------------------------------------------------
-     * GESTIÓ DE RESERVES
-     * -----------------------------------------------------------------
+
+    //------------------------------------ GESTIÓ DE RESERVES ------------------------------------
 
     // Retorna una llista de totes les Reserves
     public List<Reserva> llistarReserves() {
@@ -227,3 +145,4 @@ public class AgentService {
         return null;
     }
     */
+}
