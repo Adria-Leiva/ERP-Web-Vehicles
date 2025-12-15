@@ -51,34 +51,26 @@ public class AgentService {
     }
 
 
-
-
-
-
-
-
-
-    
-    // ------------------------------------
-    // RF12: Modificació d'agent
-    // ------------------------------------
-    
-    /**
+    /** 
+     *=====================================
+     *      RF12: Modificació d'agent      
+     *=====================================
+     *
      * Actualitza la informació d'un agent existent.
      * @param dni DNI de l'agent a actualitzar.
      * @param agentData Les noves dades de l'agent.
      */
+
     public void updateAgent(String dni, Agent agentData) {
-        // Primer, vull comprovar si l'agent existeix pel seu DNI per poder-lo modificar.
-        agentRepository.findByDni(dni).ifPresent(agent -> {
-            // Actualitzo el rol i qualsevol altra dada modificable (assumint que el DNI és inmutable).
-            agent.setRolAgent(agentData.getRolAgent());
-            // Afegeix més camps a actualitzar si cal (heretats d'Usuari)
+        agentRepository.findByDni(dni).ifPresent(agent -> { // Si l'agent existeix pel seu DNI, poder modificar-lo
+            agent.setRolAgent(agentData.getRolAgent()); // S'actualitza el rol i qualsevol altra dada modificable (DNI inmutable)
             
-            // Finalment, vull guardar els canvis de la modificació.
             agentRepository.save(agent);
         });
     }
+
+
+
 
     // ------------------------------------
     // RF13: Llistar agents
