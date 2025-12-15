@@ -28,7 +28,8 @@ public class Localitzacio {
     @OneToMany(mappedBy = "localitzacio")
     private List<Vehicle> vehicles;
 
-    @OneToOne(optional = true)
+    // Una localització ha de tenir un agent assignat
+    @OneToOne(optional = false)
     @JoinColumn(name = "agent_id")
     private Agent agent;
 
@@ -66,6 +67,9 @@ public class Localitzacio {
     public List<Vehicle> getVehicles() { return vehicles; }
 
     public void setVehicles(List<Vehicle> vehicles) { this.vehicles = vehicles; }
+
+    public Agent getAgent() { return agent; }
+    public void setAgent(Agent agent) { this.agent = agent; }
 
 }
  
