@@ -1,7 +1,6 @@
 package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Agent;
-import cat.copernic.demo.entities.Reserva;
 import cat.copernic.demo.service.AgentService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,11 +16,11 @@ public class AgentController {
         this.agentService = agentService;
     }
 
-    /*@GetMapping("/")
+
+    @GetMapping("/")
     public String showLandingPage(Model model) {
-        model.addAttribute("cercaDTO", new CercaVehicleDTO()); 
-        return "landingPage"; 
-    }*/
+        return "PaginaPrincipalAdmin"; 
+    }
 
     @GetMapping("/gestioAgents")
     public String showGestioAgentsAdmin(Model model) {
@@ -68,13 +67,11 @@ public class AgentController {
         agentService.deleteAgentByDni(dni);
         return "redirect:/gestioAgents"; 
     }
-     
-    /* Canviar per reqParameter
-    @GetMapping("/cercarVehicles")
-    public String processarCerca(@ModelAttribute("cercaDTO") CercaVehicleDTO cercaDTO, Model model) {
-        model.addAttribute("cercaDTO", cercaDTO); 
-        return "landingPage"; 
-    }*/
+    
+    
+
+
+    
 
     /*
     @GetMapping("/reserves")
