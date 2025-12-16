@@ -14,7 +14,18 @@ public class Client extends Usuari {
     private Set<Reserva> reserves;
 
     // Constructor vacío
-    public Client() {}
+    public Client() {
+        super();
+    }
+    // Constructor con parámetros
+    public Client(String dni, String nom, String cognoms, String email, String password) {
+        super();
+        this.setDNI(dni);
+        this.setNom(nom);
+        this.setCognoms(cognoms);
+        this.setEmail(email);
+        this.setPassword(password);
+    }
 
     // Getters y Setters
     //public String getDni() { return dni; }
