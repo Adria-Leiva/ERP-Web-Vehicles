@@ -61,9 +61,6 @@
 
     <div class="vehicle-card" th:each="v : ${vehicles}">
 
-        <!-- Puntuació -->
-        <div class="score-badge" th:text="${v.puntuacio}">8.0</div>
-
         <!-- Imatge -->
         <div class="vehicle-image">
             <img th:if="${v.foto != null}"
@@ -74,7 +71,13 @@
 
         <!-- Detalls -->
         <div class="vehicle-details">
-            <div class="vehicle-name" th:text="${v.model}">TOYOTA COROLLA</div>
+
+            <!-- Capçalera: puntuació + nom -->
+            <div class="vehicle-header">
+                <span class="score-badge" th:text="${v.puntuacio}">8</span>
+                <span class="vehicle-name" th:text="${v.model}">TOYOTA COROLLA</span>
+            </div>
+
 
             <div class="description-section">
                 <ul>
@@ -84,49 +87,49 @@
                 </ul>
             </div>
 
-                <div class="price-and-reserve">
+            <div class="price-and-reserve">
 
-                    <div class="price" th:text="${v.preu} + ' €'">40 €</div>
+                <div class="price" th:text="${v.preu} + ' €'">40 €</div>
 
-                    <!-- Disponible -->
-                    <form th:action="@{/vehicles/disponible}" method="post" style="display:inline;">
-                        <input type="hidden" name="matricula" th:value="${v.matricula}">
-                        <label>
-                            <input type="checkbox"
-                                name="disponible"
-                                th:checked="${v.disponible}"
-                                onchange="this.form.submit()">
-                            Disponible
-                        </label>
-                    </form>
+                <!-- Disponible -->
+                <form th:action="@{/vehicles/disponible}" method="post" style="display:inline;">
+                    <input type="hidden" name="matricula" th:value="${v.matricula}">
+                    <label>
+                        <input type="checkbox"
+                               name="disponible"
+                               th:checked="${v.disponible}"
+                               onchange="this.form.submit()">
+                        Disponible
+                    </label>
+                </form>
 
-                                        <!-- editar -->
-                    <button type="button" class="btn-edit btn-open-edit"
-                            th:attr="data-matricula=${v.matricula},
-                                    data-model=${v.model},
-                                    data-descripcio=${v.descripcio},
-                                    data-preu=${v.preu},
-                                    data-puntuacio=${v.puntuacio}">
-                        Editar
-                    </button>
+                <!-- Editar -->
+                <button type="button" class="btn-edit btn-open-edit"
+                        th:attr="data-matricula=${v.matricula},
+                                 data-model=${v.model},
+                                 data-descripcio=${v.descripcio},
+                                 data-preu=${v.preu},
+                                 data-puntuacio=${v.puntuacio}">
+                    Editar
+                </button>
 
-                    <!-- Eliminar -->
-                    <form th:action="@{/vehicles/eliminar}"
-                          method="post"
-                          style="display:inline;"
-                          onsubmit="return confirm('Segur que vols eliminar aquest vehicle?')">
+                <!-- Eliminar -->
+                <form th:action="@{/vehicles/eliminar}"
+                      method="post"
+                      style="display:inline;"
+                      onsubmit="return confirm('Segur que vols eliminar aquest vehicle?')">
 
-                        <input type="hidden" name="matricula" th:value="${v.matricula}">
-                        <button type="submit" class="btn-delete">Eliminar</button>
+                    <input type="hidden" name="matricula" th:value="${v.matricula}">
+                    <button type="submit" class="btn-delete">Eliminar</button>
+                </form>
 
-                    </form>
-
-                </div>
+            </div>
         </div>
 
     </div>
 
 </main>
+
 
 <!-- Modal editar vehicle -->
 <div id="editVehicleModal" class="modal-overlay" aria-hidden="true">
