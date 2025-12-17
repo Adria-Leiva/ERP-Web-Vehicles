@@ -25,9 +25,8 @@ public class VehicleController {
         this.localitzacioRepository = localitzacioRepository;
     }
 
-    // =========================
-    // FORMULARI NOU VEHICLE
-    // =========================
+    //Formulari nou vehicle
+
     @GetMapping("/nou")
     public String formulariVehicle(Model model) {
 
@@ -37,9 +36,7 @@ public class VehicleController {
         return "vehicles/form";
     }
 
-    // =========================
-    // GUARDAR VEHICLE
-    // =========================
+    //Guardar vehicle
     @PostMapping("/guardar")
     public String guardarVehicle(
             @ModelAttribute Vehicle vehicle,
@@ -51,24 +48,20 @@ public class VehicleController {
         return "redirect:/vehicles/gestio";
     }
 
-    // =========================
-    // GESTIÓ VEHICLES (AMB DADES DE PROVA)
-    // =========================
+    //Gestio de vehicles (Amb vehicle hard-coded per proves)
     @GetMapping("/gestio")
     public String gestioVehicles(Model model) {
 
-        // 🔹 TEMPORAL: dades de prova
+        // Temporal: dades de prova
         carregarVehiclesDeProva(model);
 
-        // 🔹 Quan la BD funcioni, substitueix la línia de dalt per:
+        // Quan la BD funcioni, substitueix la línia de dalt per:
         // model.addAttribute("vehicles", vehicleService.llistarVehicles());
 
         return "vehicles/gestio";
     }
 
-    // =========================
-    // MÈTODE COMPARTIT: VEHICLE DE PROVA
-    // =========================
+    //Vehicle de prova
     private void carregarVehiclesDeProva(Model model) {
 
         Vehicle v = new Vehicle();
@@ -84,7 +77,7 @@ public class VehicleController {
 
         model.addAttribute("vehicles", vehicles);
     }
-    
+
     @PostMapping("/disponible")
     public String canviarDisponibilitat(
             @RequestParam String matricula,

@@ -9,9 +9,7 @@
 </head>
 <body>
 
-<!-- =========================
-     HEADER
-     ========================= -->
+<!-- Header-->
 <header class="main-header">
     <div class="top-nav">
         <div class="app-title">Nothingan Pri</div>
@@ -31,9 +29,7 @@
     </div>
 </header>
 
-<!-- =========================
-     BARRA DE BUSQUEDA / FILTROS
-     ========================= -->
+<!-- Barra de busquedes i filtres -->
 <div class="search-bar-container">
     <form th:action="@{/gestioVehicles}" method="get" class="filter-form">
         <input type="text" name="llocRecollida" placeholder="Lloc de Recollida - Devolució"
@@ -55,16 +51,12 @@
     </form>
 </div>
 
-<!-- =========================
-     BARRA D'ACCIONS
-     ========================= -->
+<!-- Barra d'accions -->
 <div class="actions-bar">
     <a href="/vehicles/nou" class="btn-add">Afegir vehicle</a>
 </div>
 
-<!-- =========================
-     LLISTA DE VEHICLES
-     ========================= -->
+<!-- Llista de vehicles -->
 <main class="vehicle-list-container">
 
     <div class="vehicle-card" th:each="v : ${vehicles}">
@@ -96,7 +88,7 @@
 
                     <div class="price" th:text="${v.preu} + ' €'">40 €</div>
 
-                    <!-- DISPONIBLE -->
+                    <!-- Disponible -->
                     <form th:action="@{/vehicles/disponible}" method="post" style="display:inline;">
                         <input type="hidden" name="matricula" th:value="${v.matricula}">
                         <label>
@@ -108,7 +100,7 @@
                         </label>
                     </form>
 
-                                        <!-- EDITAR -->
+                                        <!-- editar -->
                     <button type="button" class="btn-edit btn-open-edit"
                             th:attr="data-matricula=${v.matricula},
                                     data-model=${v.model},
@@ -118,7 +110,7 @@
                         Editar
                     </button>
 
-                    <!-- ELIMINAR -->
+                    <!-- Eliminar -->
                     <form th:action="@{/vehicles/eliminar}"
                           method="post"
                           style="display:inline;"
@@ -129,16 +121,14 @@
 
                     </form>
 
-                </div> <!-- price-and-reserve -->
-        </div> <!-- vehicle-details -->
+                </div>
+        </div>
 
     </div>
 
 </main>
 
-<!-- =========================
-     MODAL: EDITAR VEHICLE
-     ========================= -->
+<!-- Modal editar vehicle -->
 <div id="editVehicleModal" class="modal-overlay" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 
@@ -181,9 +171,7 @@
     </div>
 </div>
 
-<!-- =========================
-     JS: Modal editar vehicle
-     ========================= -->
+<!-- JS: Modal editar vehicle -->
 <script>
     const modalOverlay = document.getElementById('editVehicleModal');
     const modalClose = document.getElementById('modalClose');

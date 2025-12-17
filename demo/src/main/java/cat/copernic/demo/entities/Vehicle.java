@@ -48,7 +48,7 @@ public class Vehicle {
     @Column(nullable = true)
     private byte[] fotoVehicle;
 
-    // RELACIONS
+    // Relacions
     @JsonIgnore
     @OneToMany(mappedBy = "vehicle")
     private List<Reserva> reserves;
