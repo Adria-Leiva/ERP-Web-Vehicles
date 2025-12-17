@@ -84,4 +84,20 @@ public class VehicleController {
 
         model.addAttribute("vehicles", vehicles);
     }
+    
+    @PostMapping("/disponible")
+    public String canviarDisponibilitat(
+            @RequestParam String matricula,
+            @RequestParam(required = false) Boolean disponible
+    ) {
+        System.out.println("Disponibilitat canviada: " + matricula + " → " + disponible);
+        return "redirect:/vehicles/gestio";
+    }
+
+    @PostMapping("/eliminar")
+    public String eliminarVehicle(@RequestParam String matricula) {
+        System.out.println("Eliminar vehicle: " + matricula);
+        return "redirect:/vehicles/gestio";
+    }
+
 }

@@ -60,7 +60,6 @@
      ========================= -->
 <div class="actions-bar">
     <a href="/vehicles/nou" class="btn-add">Afegir vehicle</a>
-    <button class="btn-delete-global" id="btn-delete-global">Eliminar vehicle</button>
 </div>
 
 <!-- =========================
@@ -69,11 +68,6 @@
 <main class="vehicle-list-container">
 
     <div class="vehicle-card" th:each="v : ${vehicles}">
-
-        <!-- Eliminar vehicle -->
-        <form th:action="@{'/vehicles/eliminar/' + ${v.matricula}}" method="post" style="display:inline;">
-            <button class="delete-x" type="submit" title="Eliminar">✕</button>
-        </form>
 
         <!-- Puntuació -->
         <div class="score-badge" th:text="${v.puntuacio}">8.0</div>
@@ -98,28 +92,45 @@
                 </ul>
             </div>
 
-            <div class="price-and-reserve">
-                <div class="price"
-                     th:text="${v.preu != null ? v.preu + ' €' : '40 €'}">
-                    40 €
-                </div>
+                <div class="price-and-reserve">
 
-                <button type="button"
-                        class="btn-edit btn-open-edit"
-                        th:attr="data-matricula=${v.matricula},
-                                 data-model=${v.model},
-                                 data-descripcio=${v.descripcio},
-                                 data-preu=${v.preu},
-                                 data-puntuacio=${v.puntuacio}">
-                    Editar
-                </button>
+                    <div class="price" th:text="${v.preu} + ' €'">40 €</div>
 
-                <form th:action="@{'/reserves/nou?matricula=' + ${v.matricula}}"
-                      method="get" style="display:inline;">
-                    <button type="submit" class="btn-reserve">Fer reserva</button>
-                </form>
-            </div>
-        </div>
+                    <!-- DISPONIBLE -->
+                    <form th:action="@{/vehicles/disponible}" method="post" style="display:inline;">
+                        <input type="hidden" name="matricula" th:value="${v.matricula}">
+                        <label>
+                            <input type="checkbox"
+                                name="disponible"
+                                th:checked="${v.disponible}"
+                                onchange="this.form.submit()">
+                            Disponible
+                        </label>
+                    </form>
+
+                                        <!-- EDITAR -->
+                    <button type="button" class="btn-edit btn-open-edit"
+                            th:attr="data-matricula=${v.matricula},
+                                    data-model=${v.model},
+                                    data-descripcio=${v.descripcio},
+                                    data-preu=${v.preu},
+                                    data-puntuacio=${v.puntuacio}">
+                        Editar
+                    </button>
+
+                    <!-- ELIMINAR -->
+                    <form th:action="@{/vehicles/eliminar}"
+                          method="post"
+                          style="display:inline;"
+                          onsubmit="return confirm('Segur que vols eliminar aquest vehicle?')">
+
+                        <input type="hidden" name="matricula" th:value="${v.matricula}">
+                        <button type="submit" class="btn-delete">Eliminar</button>
+
+                    </form>
+
+                </div> <!-- price-and-reserve -->
+        </div> <!-- vehicle-details -->
 
     </div>
 
@@ -166,6 +177,7 @@
                 </button>
             </div>
         </form>
+
     </div>
 </div>
 
