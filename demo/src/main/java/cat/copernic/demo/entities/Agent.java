@@ -45,8 +45,6 @@ public class Agent {
 
     public RolAgent getRolAgent() { return rolAgent; } 
     public void setRolAgent(RolAgent rolAgent) { this.rolAgent = rolAgent; }
-    public void setLocalitzacio(Localitzacio localitzacio) { this.localitzacio = localitzacio; }
-    public Localitzacio getLocalitzacio() { return this.localitzacio; }
 
 
     // ROL
