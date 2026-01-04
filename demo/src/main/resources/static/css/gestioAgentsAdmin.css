@@ -156,18 +156,16 @@ body {
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
     margin-top: 15px;
 }
 
 .form-grid input, .form-grid select {
-    /* La doble declaració de width: 100% i width: 90% hauria d'estar simplificada a 100% o 90%. 
-       Mantenim 100% per defecte per omplir la cel·la del grid. */
     width: 100%;
-    padding: 10px;
-    border: 1px solid var(--color-input-border);
-    border-radius: 3px;
+    padding: 6px 8px;      /* antes 10px */
+    font-size: 0.9em;      /* más compacto */
+    box-sizing: border-box; /* MUY IMPORTANTE */
 }
 
 .form-grid label {
