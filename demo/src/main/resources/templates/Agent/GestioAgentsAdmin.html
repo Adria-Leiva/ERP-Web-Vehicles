@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="ca" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Nothingan Pri - Gestió d'Agents</title>
 
     <link rel="stylesheet" th:href="@{/css/gestioAgentsAdmin.css}">
-
 </head>
-<body>
 
+<body>
     <header class="main-header">
+
         <div class="top-row">
             <div class="app-title">Nothingan Pri</div>
 
@@ -26,33 +27,50 @@
             <a th:href="@{/gestioReserves}">Gestió Reserves</a>
             <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
         </nav>
+
     </header>
 
+    <!-- =========        CONTINGUT        ========= -->
     <main class="admin-content-container">
         
+        <!-- =========   FORMULARI DE CERCA   ========= -->
+        <!-- Formulari per filtrar agents per nom, DNI o localització -->
         <div class="search-form-agent">
+
             <div class="input-group">
                 <label for="searchNom">Nom Agent</label>
                 <input type="text" id="searchNom" name="nomAgent" placeholder="Ex: Alex Garcia Martinez">
             </div>
+
             <div class="input-group">
                 <label for="searchDni">DNI</label>
                 <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
             </div>
+
             <div class="input-group">
                 <label for="searchLocalitzacio">Localització</label>
                 <input type="text" id="searchLocalitzacio" name="localitzacio" placeholder="Ex: Eivissa">
             </div>
+
+            <!-- Botó per executar la cerca -->
             <button type="button" class="btn-search">Buscar</button>
             
+            <!-- Botó per mostrar el formulari d'alta d'agent -->
             <button type="button" class="btn-add-agent" id="toggleAddAgent">Afegir Agent</button>
+
         </div>
 
+
+
+        <!-- =========   FORMULARI NOU AGENT   ========= -->
+        <!-- Targeta amb el formulari per crear un nou agent -->
         <div id="newAgentCard" class="new-agent-form-card">
             <h3>Dades del Nou Agent</h3>
+
             <form th:action="@{/agents/afegir}" th:object="${agentNou}" method="post">
                 <div class="form-grid">
                     
+                    <!-- DNI de l'agent -->
                     <div>
                         <label for="new_dni">DNI:</label>
                         <input type="text" 
@@ -64,6 +82,7 @@
                             placeholder="12345678A"/>
                     </div>
                     
+                    <!-- Nom Complet -->
                     <div>
                         <label for="new_nom">Nom Complet:</label>
                         <input type="text" 
@@ -75,6 +94,7 @@
                             placeholder="Maria Soler Pons"/>
                     </div>
                     
+                    <!-- Email -->
                     <div>
                         <label for="new_email">Email (Usuari):</label>
                         <input type="email" 
@@ -86,6 +106,7 @@
                             placeholder="usuari@domini.cat"/>
                     </div>
                     
+                    <!-- Contrasenya -->
                     <div>
                         <label for="new_password">Contrasenya:</label>
                         <input type="password" 
@@ -97,6 +118,7 @@
                             placeholder="Mín. 8 ctrs: Maj, min, num"/>
                     </div>
 
+                    <!-- Rol de l'agent -->
                     <div>
                         <label for="new_rolAgent">Rol:</label>
                         <select id="new_rolAgent" th:field="*{rolAgent}" required>
@@ -108,16 +130,27 @@
 
                 </div>
                 
+                <!-- Botó per guardar i crear l'agent -->
                 <button type="submit" class="btn-save-agent">Guardar i Crear Agent</button>
             </form>
         </div>
 
+
+
+        <!-- =========   LLISTAT D'AGENTS   ========= -->
+        <!-- Contenidor amb totes les targetes d'agents -->
         <div class="agent-list-container">
             
+            <!-- Targeta individual per cada agent -->
             <div class="agent-card" th:each="agent : ${agents}">
+
+                <!-- Imatge o avatar de l'agent -->
                 <div class="agent-profile-pic"></div>
+
+                <!-- Informació principal de l'agent -->
                 <div class="agent-info">
                     <h2 class="agent-name" th:text="${agent.nom}">Nom Complet Agent</h2>
+
                     <div class="agent-details">
                         <ul>
                             <li th:text="|DNI: ${agent.DNI}|">DNI: 00000000A</li>
@@ -127,18 +160,28 @@
                         </ul>
                     </div>
                 </div>
+
+                <!-- Accions disponibles per a l'agent -->
                 <div class="agent-actions">
+
+                    <!-- Botó per editar l'agent -->
                     <button class="btn-edit">Editar</button>
                     
+
+                    <!-- FORMULARI: ELIMINAR AGENT -->
+                    <!-- Elimina definitivament l'agent segons el seu DNI -->
                     <form th:action="@{/agents/eliminar}" method="post" style="display:inline;">
                         <input type="hidden" name="dniAgent" th:value="${agent.DNI}"/>
-                        <button type="submit" class="btn-delete" th:onclick="return confirm('Estàs segur de voler eliminar l''agent amb DNI ' + [[${agent.DNI}]] + '?');">
+
+                        <button type="submit" class="btn-delete"
+                            th:onclick="return confirm('Estàs segur de voler eliminar l''agent amb DNI ' + [[${agent.DNI}]] + '?');">
                             Eliminar Agent
                         </button>
                     </form>
                 </div>
             </div>
             
+            <!-- Missatge quan no hi ha agents registrats -->
             <div th:if="${agents.isEmpty()}">
                 <p>No hi ha agents registrats al sistema.</p>
             </div>
@@ -146,9 +189,12 @@
         </div>
 
     </main>
+
+
     
+    <!-- =========        SCRIPTS        ========= -->
+    <!-- JavaScript específic de la gestió d'agents -->
     <script th:src="@{/js/gestioAgentsAdmin.js}"></script>
     
 </body>
 </html>
-
