@@ -6,5 +6,5 @@ import java.util.Optional;
 
 public interface AgentRepository extends JpaRepository<Agent, String> {
 
-    Optional<Agent> findByDni(String dni);
+    Optional<Agent> findByDNI(String DNI);
 }

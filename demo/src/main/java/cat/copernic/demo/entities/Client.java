@@ -9,7 +9,6 @@ import jakarta.persistence.*;
 public class Client extends Usuari {
 
     
-
     @OneToMany(mappedBy = "client")
     private Set<Reserva> reserves;
 

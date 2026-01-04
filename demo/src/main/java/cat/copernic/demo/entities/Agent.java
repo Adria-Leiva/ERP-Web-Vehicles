@@ -3,45 +3,55 @@ package cat.copernic.demo.entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "agents")
-@PrimaryKeyJoinColumn(name = "id")
-public class Agent extends Usuari {
+@Table(name = "agent")
+public class Agent {
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Id
+    @GeneratedValue(generator = "uuid")
+    @Column(length = 255)
+    private String id;
+
+    @Column(nullable = false, unique = true)
+    private String DNI;
+
+    private String nom;
+    private String email;
+    private String password;
+
+    @Column(name = "rol_agent")
     private RolAgent rolAgent;
 
-    // Rol
-    public enum RolAgent {
-        AGENT,
-        ADMIN
-    }
-    // Constructor vacío
+
+    // CONSTRUCTOR
     public Agent() {
-        super();
-        rolAgent = RolAgent.AGENT;
+        // Constructor vacío obligatorio para JPA
     }
 
-    public Agent (String dni, String nom, String cognoms, String email, String password, RolAgent rolAgent) {
-        super();
-        this.setDNI(dni);
-        this.setNom(nom);
-        this.setCognoms(cognoms);
-        this.setEmail(email);
-        this.setPassword(password);
-        this.rolAgent = rolAgent;
-    }
 
-    // Getters y Setters
-    //public String getDni() { return dni; }
-    //public void setDni(String dni) { this.dni = dni; }
+    // GETTERS & SETTERS
+    public String getId() { return id; }
 
-    public RolAgent getRolAgent() { return rolAgent; }
+    public String getDNI() { return DNI; } 
+    public void setDNI(String DNI) { this.DNI = DNI; } 
+
+    public String getNom() { return nom; } 
+    public void setNom(String nom) { this.nom = nom; }
+
+    public String getEmail() { return email; } 
+    public void setEmail(String email) { this.email = email; } 
+
+    public String getPassword() { return password; } 
+    public void setPassword(String password) { this.password = password; } 
+
+    public RolAgent getRolAgent() { return rolAgent; } 
     public void setRolAgent(RolAgent rolAgent) { this.rolAgent = rolAgent; }
     public void setLocalitzacio(Localitzacio localitzacio) { this.localitzacio = localitzacio; }
     public Localitzacio getLocalitzacio() { return this.localitzacio; }
 
-    //RELACIONS
-    @OneToOne(mappedBy = "agent", optional = true)
-    private Localitzacio localitzacio;
+
+    // ROL
+    public enum RolAgent {
+        ADMIN,
+        AGENT
+    }
 }

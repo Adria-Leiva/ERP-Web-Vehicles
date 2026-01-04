@@ -1,7 +1,6 @@
 package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Agent;
-import cat.copernic.demo.entities.Reserva;
 import cat.copernic.demo.service.AgentService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,18 +16,18 @@ public class AgentController {
         this.agentService = agentService;
     }
 
-    /*@GetMapping("/")
+
+    @GetMapping("/")
     public String showLandingPage(Model model) {
-        model.addAttribute("cercaDTO", new CercaVehicleDTO()); 
-        return "landingPage"; 
-    }*/
+        return "PaginaPrincipalAdmin"; 
+    }
 
     @GetMapping("/gestioAgents")
     public String showGestioAgentsAdmin(Model model) {
         List<Agent> agents = agentService.findAllAgents(); 
         model.addAttribute("agents", agents);
         model.addAttribute("agentNou", new Agent());
-        return "GestioAgentsAdmin"; 
+        return "Agent/GestioAgentsAdmin"; 
     }
     
     @GetMapping("/validarClients")
@@ -52,29 +51,28 @@ public class AgentController {
     }
 
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute("agentNou") Agent agent) {
+    public String afegirAgent(@ModelAttribute Agent agent) {
         agentService.saveAgent(agent);
         return "redirect:/gestioAgents";
+
     }
 
     @PostMapping("/agents/guardarEdicio")
-    public String guardarEdicioAgent(@ModelAttribute("agentEditat") Agent agent) {
+    public String guardarEdicioAgent(@ModelAttribute Agent agent) {
         agentService.updateAgent(agent.getDNI(), agent);
-        return "redirect:/gestioAgents"; 
+        return "redirect:/gestioAgents";
     }
 
     @PostMapping("/agents/eliminar")
-    public String eliminarAgent(@RequestParam("dniAgent") String dni) {
+    public String eliminarAgent(@RequestParam String dni) {
         agentService.deleteAgentByDni(dni);
-        return "redirect:/gestioAgents"; 
+        return "redirect:/gestioAgents";
     }
-     
-    /* Canviar per reqParameter
-    @GetMapping("/cercarVehicles")
-    public String processarCerca(@ModelAttribute("cercaDTO") CercaVehicleDTO cercaDTO, Model model) {
-        model.addAttribute("cercaDTO", cercaDTO); 
-        return "landingPage"; 
-    }*/
+    
+    
+
+
+    
 
     /*
     @GetMapping("/reserves")
