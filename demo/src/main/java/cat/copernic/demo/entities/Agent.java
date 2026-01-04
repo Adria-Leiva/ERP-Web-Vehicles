@@ -3,6 +3,7 @@ package cat.copernic.demo.entities;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "agent")
 public class Agent {
 
     @Id

@@ -48,7 +48,7 @@
             <button type="button" class="btn-add-agent" id="toggleAddAgent">Afegir Agent</button>
         </div>
 
-        <div id="newAgentCard" class="new-agent-form-card" style="display: none;">
+        <div id="newAgentCard" class="new-agent-form-card">
             <h3>Dades del Nou Agent</h3>
             <form th:action="@{/agents/afegir}" th:object="${agentNou}" method="post">
                 <div class="form-grid">
@@ -56,45 +56,45 @@
                     <div>
                         <label for="new_dni">DNI:</label>
                         <input type="text" 
-                               id="new_dni" 
-                               th:field="*{DNI}" 
-                               required
-                               pattern="[0-9]{8}[A-Z]"
-                               title="El DNI ha de tenir 8 números i una lletra majúscula final (Ex: 12345678A)"
-                               placeholder="12345678A"/>
+                            id="new_dni" 
+                            th:field="*{DNI}" 
+                            required
+                            pattern="^[0-9]{8}[A-Z]$"
+                            title="El DNI ha de tenir 8 números i una lletra majúscula final (Ex: 12345678A)"
+                            placeholder="12345678A"/>
                     </div>
                     
                     <div>
                         <label for="new_nom">Nom Complet:</label>
                         <input type="text" 
-                               id="new_nom" 
-                               th:field="*{nom}" 
-                               required
-                               pattern="[A-Za-zÀ-ÿ\s]{3,}"
-                               title="Introdueix un nom vàlid amb un mínim de 3 caràcters."
-                               placeholder="Maria Soler Pons"/>
+                            id="new_nom" 
+                            th:field="*{nom}" 
+                            required
+                            pattern="^([A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?\s){1,2}[A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?$"
+                            title="Introdueix 2 o 3 paraules, cada una amb la primera lletra en majúscula. Els guions són permesos. Ex: Maria Soler-Pons"
+                            placeholder="Maria Soler Pons"/>
                     </div>
                     
                     <div>
                         <label for="new_email">Email (Usuari):</label>
                         <input type="email" 
-                               id="new_email" 
-                               th:field="*{email}" 
-                               required
-                               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-                               title="Introdueix un format d'email vàlid (Ex: usuari@domini.cat)"
-                               placeholder="nothingan@pri.com"/>
+                            id="new_email" 
+                            th:field="*{email}" 
+                            required
+                            pattern=^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]+$
+                            title="Introdueix un email vàlid amb format: usuari@domini.cat"
+                            placeholder="usuari@domini.cat"/>
                     </div>
                     
                     <div>
                         <label for="new_password">Contrasenya:</label>
                         <input type="password" 
-                               id="new_password" 
-                               th:field="*{password}" 
-                               required
-                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                               title="Mínim 8 caràcters, una majúscula, una minúscula i un número."
-                               placeholder="Mín. 8 ctrs: Maj, min, num"/>
+                            id="new_password" 
+                            th:field="*{password}" 
+                            required
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                            title="Mínim 8 caràcters, amb almenys una majúscula, una minúscula i un número"
+                            placeholder="Mín. 8 ctrs: Maj, min, num"/>
                     </div>
 
                     <div>

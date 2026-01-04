@@ -15,17 +15,4 @@ public class DemoApplication {
         SpringApplication.run(DemoApplication.class, args);
     }
 
-    @Bean
-    public CommandLineRunner run(AgentService agentService) {
-        return args -> {
-            Agent agent = new Agent();
-            agent.setDNI("12345274A");
-            agent.setNom("Juanito");
-            agent.setEmail("jun@email.com");
-            agent.setPassword("1345678Ammm");
-            agent.setRolAgent(Agent.RolAgent.ADMIN);
-
-            agentService.saveAgent(agent);
-        };
-    }
 }

@@ -53,19 +53,20 @@ public class AgentController {
     @PostMapping("/agents/afegir")
     public String afegirAgent(@ModelAttribute Agent agent) {
         agentService.saveAgent(agent);
-        return "redirect:/gestioAgents"; 
+        return "redirect:/gestioAgents";
+
     }
 
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute Agent agent) {
         agentService.updateAgent(agent.getDNI(), agent);
-        return "redirect:/gestioAgents"; 
+        return "redirect:/gestioAgents";
     }
 
     @PostMapping("/agents/eliminar")
     public String eliminarAgent(@RequestParam String dni) {
         agentService.deleteAgentByDni(dni);
-        return "redirect:/gestioAgents"; 
+        return "redirect:/gestioAgents";
     }
     
     
