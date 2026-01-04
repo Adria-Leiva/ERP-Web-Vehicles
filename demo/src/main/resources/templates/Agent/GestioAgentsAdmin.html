@@ -170,14 +170,13 @@
 
                     <!-- FORMULARI: ELIMINAR AGENT -->
                     <!-- Elimina definitivament l'agent segons el seu DNI -->
-                    <form th:action="@{/agents/eliminar}" method="post" style="display:inline;">
-                        <input type="hidden" name="dniAgent" th:value="${agent.DNI}"/>
-
-                        <button type="submit" class="btn-delete"
-                            th:onclick="return confirm('Estàs segur de voler eliminar l''agent amb DNI ' + [[${agent.DNI}]] + '?');">
-                            Eliminar Agent
-                        </button>
-                    </form>
+                    <button class="btn-delete"
+                            type="button"
+                            th:attr="data-dni=${agent.DNI},
+                                    data-nom=${agent.nom},
+                                    data-email=${agent.email}">
+                        Eliminar Agent
+                    </button>
                 </div>
             </div>
             
@@ -188,10 +187,25 @@
             
         </div>
 
+        <!-- MODAL DE CONFIRMACIÓ D'ELIMINACIÓ -->
+        <div id="deleteAgentModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Confirmar eliminació d'agent</h3>
+                <p id="modalAgentInfo">Estàs segur de voler eliminar aquest agent?</p>
+
+                <form th:action="@{/agents/eliminar}" method="post">
+                    <input type="hidden" name="dni" id="modalDniInput">
+                    <button type="submit" class="btn-confirm">Confirmar eliminació</button>
+                    <button type="button" class="btn-cancel">Cancel·lar</button>
+                </form>
+            </div>
+        </div>
+
     </main>
 
 
-    
+
     <!-- =========        SCRIPTS        ========= -->
     <!-- JavaScript específic de la gestió d'agents -->
     <script th:src="@{/js/gestioAgentsAdmin.js}"></script>
