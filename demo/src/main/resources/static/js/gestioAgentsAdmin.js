@@ -45,7 +45,6 @@ deleteButtons.forEach(button => {
 
 
 // =========   TANCAR MODAL   =========
-
 // Tancar el modal amb la X
 modalClose.addEventListener('click', () => {
     modal.style.display = 'none';
@@ -60,5 +59,42 @@ modalCancel.addEventListener('click', () => {
 window.addEventListener('click', (event) => {
     if (event.target === modal) {
         modal.style.display = 'none';
+    }
+});
+
+
+// =========   MODAL: EDITAR AGENT   =========
+const editButtons = document.querySelectorAll('.btn-edit');
+const editModal = document.getElementById('editAgentModal');
+const editClose = editModal.querySelector('.close');
+
+// Abrir modal y rellenar datos
+editButtons.forEach(button => {
+    button.addEventListener('click', function() {
+        const card = this.closest('.agent-card');
+
+        const dni = card.querySelector('li:nth-child(1)').textContent.split(': ')[1];
+        const nom = card.querySelector('h2.agent-name').textContent;
+        const email = card.querySelector('li:nth-child(2)').textContent.split(': ')[1];
+        const rol = card.querySelector('li:nth-child(3)').textContent.split(': ')[1];
+
+        document.getElementById('editDniInput').value = dni;
+        document.getElementById('editNomInput').value = nom;
+        document.getElementById('editEmailInput').value = email;
+        document.getElementById('editRolInput').value = rol;
+
+        editModal.style.display = 'block';
+    });
+});
+
+// Cerrar modal con la X
+editClose.addEventListener('click', () => {
+    editModal.style.display = 'none';
+});
+
+// Cerrar modal si clic fuera del contenido
+window.addEventListener('click', (event) => {
+    if (event.target === editModal) {
+        editModal.style.display = 'none';
     }
 });
