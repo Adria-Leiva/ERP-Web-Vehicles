@@ -33,7 +33,7 @@ class LocalitzacioRepositoryTest {
         Agent agent = new Agent();
         agent.setDNI("77777777A");
         agent.setNom("Marc");
-        agent.setCognoms("Garcia");
+        //agent.setCognoms("Garcia");
         agent.setEmail("agent@test.com");
         agent.setPassword("1234");
         agent.setRolAgent(Agent.RolAgent.AGENT);
