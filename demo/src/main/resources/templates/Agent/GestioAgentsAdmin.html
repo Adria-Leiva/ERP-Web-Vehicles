@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="ca" xmlns:th="http://www.thymeleaf.org">
 
+<!-- =========        HEAD        ========= -->
 <head>
     <meta charset="UTF-8">
     <title>Nothingan Pri - Gestió d'Agents</title>
 
+    <!-- Full d'estils de la gestió d'agents -->
     <link rel="stylesheet" th:href="@{/css/gestioAgentsAdmin.css}">
 </head>
 
 <body>
+
+    <!-- =========        CAPÇALERA        ========= -->
     <header class="main-header">
 
+        <!-- Fila superior: títol de l'aplicació i perfil d'usuari -->
         <div class="top-row">
             <div class="app-title">Nothingan Pri</div>
 
@@ -20,6 +25,7 @@
             </div>
         </div>
         
+        <!-- Navegació secundària d'administració -->
         <nav class="nav-links-secondary">
             <a th:href="@{/validarClients}">Validar Clients</a>
             <a th:href="@{/gestioAgents}" style="background-color: #555;">Gestió d'Agents</a> 
@@ -30,7 +36,8 @@
 
     </header>
 
-    <!-- =========        CONTINGUT        ========= -->
+
+    <!-- =========        CONTINGUT PRINCIPAL        ========= -->
     <main class="admin-content-container">
         
         <!-- =========   FORMULARI DE CERCA   ========= -->
@@ -61,7 +68,6 @@
         </div>
 
 
-
         <!-- =========   FORMULARI NOU AGENT   ========= -->
         <!-- Targeta amb el formulari per crear un nou agent -->
         <div id="newAgentCard" class="new-agent-form-card">
@@ -82,7 +88,7 @@
                             placeholder="12345678A"/>
                     </div>
                     
-                    <!-- Nom Complet -->
+                    <!-- Nom complet -->
                     <div>
                         <label for="new_nom">Nom Complet:</label>
                         <input type="text" 
@@ -136,7 +142,6 @@
         </div>
 
 
-
         <!-- =========   LLISTAT D'AGENTS   ========= -->
         <!-- Contenidor amb totes les targetes d'agents -->
         <div class="agent-list-container">
@@ -167,9 +172,8 @@
                     <!-- Botó per editar l'agent -->
                     <button class="btn-edit">Editar</button>
                     
-
-                    <!-- FORMULARI: ELIMINAR AGENT -->
-                    <!-- Elimina definitivament l'agent segons el seu DNI -->
+                    <!-- BOTÓ: ELIMINAR AGENT -->
+                    <!-- Mostra el modal de confirmació d'eliminació -->
                     <button class="btn-delete"
                             type="button"
                             th:attr="data-dni=${agent.DNI},
@@ -187,7 +191,8 @@
             
         </div>
 
-        <!-- MODAL DE CONFIRMACIÓ D'ELIMINACIÓ -->
+
+        <!-- =========   MODAL: CONFIRMACIÓ D'ELIMINACIÓ   ========= -->
         <div id="deleteAgentModal" class="modal" style="display:none;">
             <div class="modal-content">
                 <span class="close">&times;</span>
@@ -202,8 +207,47 @@
             </div>
         </div>
 
-    </main>
 
+        <!-- =========   MODAL: EDICIÓ D'AGENT   ========= -->
+        <div id="editAgentModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Editar Agent</h3>
+
+                <form th:action="@{/agents/guardarEdicio}" method="post">
+                    <input type="hidden" name="DNI" id="editDniInput">
+
+                    <div class="form-grid">
+                        <div>
+                            <label for="editNomInput">Nom:</label>
+                            <input type="text" id="editNomInput" name="nom" required>
+                        </div>
+
+                        <div>
+                            <label for="editEmailInput">Email:</label>
+                            <input type="email" id="editEmailInput" name="email" required>
+                        </div>
+
+                        <div>
+                            <label for="editPasswordInput">Contrasenya:</label>
+                            <input type="password" id="editPasswordInput" name="password" placeholder="Deixa en blanc si no canvia">
+                        </div>
+
+                        <div>
+                            <label for="editRolInput">Rol:</label>
+                            <select id="editRolInput" name="rolAgent" required>
+                                <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}"
+                                        th:value="${rol}" th:text="${rol}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-save-agent">Guardar Canvis</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
 
 
     <!-- =========        SCRIPTS        ========= -->
