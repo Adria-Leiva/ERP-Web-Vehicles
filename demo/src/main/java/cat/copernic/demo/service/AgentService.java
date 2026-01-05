@@ -28,10 +28,19 @@ public class AgentService {
     // RF12: Modificació d'agent
     public void updateAgent(String DNI, Agent agentData) {
         agentRepository.findByDNI(DNI).ifPresent(agent -> {
+            agent.setNom(agentData.getNom());
+            agent.setEmail(agentData.getEmail());
             agent.setRolAgent(agentData.getRolAgent());
+            
+            // Actualiza la contraseña solo si no está vacía
+            if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
+                agent.setPassword(agentData.getPassword());
+            }
+
             agentRepository.save(agent);
         });
     }
+
 
     // RF13: Llistar agents
     public List<Agent> findAllAgents() {
