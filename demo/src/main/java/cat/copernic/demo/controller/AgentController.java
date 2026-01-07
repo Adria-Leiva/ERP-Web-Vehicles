@@ -23,11 +23,20 @@ public class AgentController {
     }
 
     @GetMapping("/gestioAgents")
-    public String showGestioAgentsAdmin(Model model) {
-        List<Agent> agents = agentService.findAllAgents(); 
+    public String showGestioAgentsAdmin(@RequestParam(value = "dni", required = false) String dni, Model model) {
+
+        List<Agent> agents;
+
+        if (dni == null || dni.isBlank()) {
+            agents = agentService.findAllAgents();
+        } else {
+            agents = agentService.findAgentsByDni(dni);
+        }
+
         model.addAttribute("agents", agents);
         model.addAttribute("agentNou", new Agent());
-        return "Agent/GestioAgentsAdmin"; 
+        model.addAttribute("dniFiltre", dni);
+        return "Agent/GestioAgentsAdmin";
     }
     
     @GetMapping("/validarClients")

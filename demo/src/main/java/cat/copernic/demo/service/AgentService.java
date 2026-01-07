@@ -42,7 +42,15 @@ public class AgentService {
     }
 
     // RF14: Buscar agent per DNI
-    public List<Agent> findAllAgents() {
+    public List<Agent> findAllAgents() { // Llistar tots els agents
         return agentRepository.findAll();
+    }
+
+    public List<Agent> findAgentsByDni(String dni) { // Llistar agents filtrant per DNI
+        
+        if (dni == null || dni.isBlank()) {
+            return agentRepository.findAll();
+        }
+        return agentRepository.findByDNIContaining(dni);
     }
 }
