@@ -41,20 +41,20 @@
     <main class="admin-content-container">
         
             <!-- =========   FORMULARI DE CERCA PER DNI   ========= -->
-            <div class="search-form-agent">
-
+            <form th:action="@{/gestioAgents}" method="get" class="search-form-agent">
+                
                 <div class="input-group">
                     <label for="searchDni">DNI</label>
                     <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
                 </div>
 
                 <!-- Botó per executar la cerca -->
-                <button type="button" class="btn    -search" id="btnSearchDni">Buscar</button>
+                <button type="submit" class="btn-search">Buscar</button>
 
                 <!-- Botó per mostrar el formulari d'alta d'agent -->
                 <button type="button" class="btn-add-agent" id="toggleAddAgent">Afegir Agent</button>
 
-            </div>
+            </form>
 
 
         <!-- =========   FORMULARI NOU AGENT   ========= -->
