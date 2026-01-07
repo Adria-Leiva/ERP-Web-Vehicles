@@ -40,32 +40,21 @@
     <!-- =========        CONTINGUT PRINCIPAL        ========= -->
     <main class="admin-content-container">
         
-        <!-- =========   FORMULARI DE CERCA   ========= -->
-        <!-- Formulari per filtrar agents per nom, DNI o localització -->
-        <div class="search-form-agent">
+            <!-- =========   FORMULARI DE CERCA PER DNI   ========= -->
+            <form th:action="@{/gestioAgents}" method="get" class="search-form-agent">
+                
+                <div class="input-group">
+                    <label for="searchDni">DNI</label>
+                    <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
+                </div>
 
-            <div class="input-group">
-                <label for="searchNom">Nom Agent</label>
-                <input type="text" id="searchNom" name="nomAgent" placeholder="Ex: Alex Garcia Martinez">
-            </div>
+                <!-- Botó per executar la cerca -->
+                <button type="submit" class="btn-search">Buscar</button>
 
-            <div class="input-group">
-                <label for="searchDni">DNI</label>
-                <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
-            </div>
+                <!-- Botó per mostrar el formulari d'alta d'agent -->
+                <button type="button" class="btn-add-agent" id="toggleAddAgent">Afegir Agent</button>
 
-            <div class="input-group">
-                <label for="searchLocalitzacio">Localització</label>
-                <input type="text" id="searchLocalitzacio" name="localitzacio" placeholder="Ex: Eivissa">
-            </div>
-
-            <!-- Botó per executar la cerca -->
-            <button type="button" class="btn-search">Buscar</button>
-            
-            <!-- Botó per mostrar el formulari d'alta d'agent -->
-            <button type="button" class="btn-add-agent" id="toggleAddAgent">Afegir Agent</button>
-
-        </div>
+            </form>
 
 
         <!-- =========   FORMULARI NOU AGENT   ========= -->
