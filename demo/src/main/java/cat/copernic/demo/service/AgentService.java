@@ -41,8 +41,7 @@ public class AgentService {
         });
     }
 
-
-    // RF13: Llistar agents
+    // RF14: Buscar agent per DNI
     public List<Agent> findAllAgents() {
         return agentRepository.findAll();
     }
