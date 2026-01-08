@@ -25,10 +25,10 @@ public class ClientController {
     }
 
     // Llistar totes les reserves del client
-    @GetMapping("/{dni}/reserves")
+   /*Revisar .getReserves no tolera Optional Clients  @GetMapping("/{dni}/reserves")
     public Set<Reserva> getReserves(@PathVariable String dni) {
         return clientService.getReserves(dni);
-    }
+    }*/
 
     // Crear una reserva
     @PostMapping("/{dni}/reserves")

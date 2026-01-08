@@ -388,6 +388,9 @@ body {
 #newAgentCard {
     display: none;
 }
+#newClientCard {
+    display: none;
+}
 
 
 /* =========   MODAL: EDITAR AGENT   ========= */
