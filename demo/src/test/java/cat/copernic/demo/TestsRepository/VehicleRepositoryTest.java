@@ -43,14 +43,6 @@ class VehicleRepositoryTest {
          * 2. CREATE Vehicle (requiere Localitzacio)
          */
         Vehicle v = new Vehicle(
-                "1234ABC",
-                true,
-                loc,
-                4,
-                "Seat Leon",
-                95000,
-                "Vehicle en buen estado",
-                "foto demo".getBytes()
         );
 
         v.setLocalitzacio(loc);

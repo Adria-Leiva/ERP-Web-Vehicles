@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Afegir Vehicle</title>
+
+    <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
+</head>
+<body>
+
+<h2>Afegir nou vehicle</h2>
+
+<form th:action="@{/vehicles/guardar}"
+      th:object="${vehicle}"
+      method="post"
+      enctype="multipart/form-data">
+
+    <label>Matrícula</label>
+    <input type="text" th:field="*{matricula}" required>
+
+    <label>Model</label>
+    <input type="text" th:field="*{model}" required>
+
+    <label>Descripció</label>
+    <textarea th:field="*{descripcio}" required></textarea>
+
+    <label>Preu (€)</label>
+    <input type="number" step="0.01" th:field="*{preu}" required>
+
+    <label>Puntuació</label>
+    <input type="number" min="0" max="10" th:field="*{puntuacio}" required>
+
+    <label>Kilometratge</label>
+    <input type="number" th:field="*{kilometratge}" required>
+
+    <label>Localització</label>
+    <select name="localitzacioId" required>
+        <option value="">-- Selecciona --</option>
+        <option th:each="l : ${localitzacions}"
+                th:value="${l.id}"
+                th:text="${l.nom}">
+        </option>
+    </select>
+
+    <label>Foto del vehicle</label>
+    <input type="file" name="fotoFile" accept="image/*">
+
+    <br><br>
+
+    <button type="submit">Guardar vehicle</button>
+    <a href="/vehicles/gestio">Cancel·lar</a>
+
+</form>
+
+</body>
+</html>
