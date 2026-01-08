@@ -12,7 +12,7 @@ public class Agent {
     private String id;
 
     @Column(nullable = false, unique = true)
-    private String DNI;
+    private String dni;
 
     private String nom;
     private String email;
@@ -31,8 +31,8 @@ public class Agent {
     // GETTERS & SETTERS
     public String getId() { return id; }
 
-    public String getDNI() { return DNI; } 
-    public void setDNI(String DNI) { this.DNI = DNI; } 
+    public String getDni() { return dni; } 
+    public void setDni(String dni) { this.dni = dni; } 
 
     public String getNom() { return nom; } 
     public void setNom(String nom) { this.nom = nom; }

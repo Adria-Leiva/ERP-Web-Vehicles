@@ -36,7 +36,7 @@ public class Reserva {
     private Vehicle vehicle;
 
     @ManyToOne(optional = true)
-    @JoinColumn(name = "DNI", nullable = false)
+    @JoinColumn(name = "dni", nullable = false)
     private Client client;
 
 

@@ -1,25 +1,31 @@
 package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Agent;
+import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.service.AgentService;
+import cat.copernic.demo.service.ClientService;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
+
 public class AgentController {
 
     private final AgentService agentService;
+    private final ClientService clientService;
 
-    public AgentController(AgentService agentService) {
+    public AgentController(AgentService agentService, ClientService clientService) {
         this.agentService = agentService;
+        this.clientService = clientService;
     }
 
 
     @GetMapping("/")
     public String showLandingPage(Model model) {
-        return "PaginaPrincipalAdmin"; 
+        return "Agent/PaginaPrincipalBase"; 
     }
 
     @GetMapping("/gestioAgents")
@@ -31,9 +37,39 @@ public class AgentController {
     }
     
     @GetMapping("/validarClients")
-    public String showValidarClients() {
-        return "ValidarClientsAdmin"; 
+    public String showValidarClients(Model model) {
+        List<Client> clients = clientService.obtenirTotsElsClients(); 
+        System.out.println("DEBUG: Se han cargado " + clients.size() + " clientes de la BD.");
+        model.addAttribute("clients", clients);
+        model.addAttribute("clientNou", new Client());
+        return "Agent/ValidarClientsAgent"; 
     }
+
+    @PostMapping("/agent/clients/afegir")
+    public String afegirClient(@ModelAttribute Client client) {
+        System.out.println("LOG: Intentant afegir client: " + client.getNom());
+        clientService.saveClient(client);
+        return "redirect:/validarClients";
+
+    }
+    @PostMapping("/agent/clients/editarClient")
+    public String guardarEdicioClient(@ModelAttribute("client") Client client) {
+        System.out.println("LOG: Intentant editar client amb DNI: " + client.getDni());
+        clientService.updateClient(client.getDni(), client);
+        return "redirect:/validarClients";
+    }
+
+    @PostMapping("/agent/clients/validar")
+    public String validarCliente(@RequestParam("dni") String dni) {
+        clientService.validarClient(dni); 
+        return "redirect:/validarClients";
+    }
+
+    @PostMapping("/agent/clients/eliminar") 
+    public String eliminarClient(@RequestParam("dni") String dni) {
+    clientService.eliminarClient(dni);
+    return "redirect:/validarClients";
+}
 
     @GetMapping("/gestioIncidencies")
     public String showGestioIncidencies() {
@@ -59,7 +95,7 @@ public class AgentController {
 
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute Agent agent) {
-        agentService.updateAgent(agent.getDNI(), agent);
+        agentService.updateAgent(agent.getDni(), agent);
         return "redirect:/gestioAgents";
     }
 

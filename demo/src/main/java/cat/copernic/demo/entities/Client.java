@@ -19,9 +19,8 @@ public class Client extends Usuari {
     // Constructor con parámetros
     public Client(String dni, String nom, String cognoms, String email, String password) {
         super();
-        this.setDNI(dni);
+        this.setDni(dni);
         this.setNom(nom);
-        this.setCognoms(cognoms);
         this.setEmail(email);
         this.setPassword(password);
     }

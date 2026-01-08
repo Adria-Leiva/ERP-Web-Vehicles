@@ -36,7 +36,7 @@ class ReservaRepositoryTest {
         // === DEPENDENCIAS ===
         // === CREATE Agent primero ===
         Agent agent = new Agent();
-        agent.setDNI("77777777A");
+        agent.setDni("77777777A");
         agent.setNom("Marc");
         //agent.setCognoms("Garcia");
         agent.setEmail("agent@test.com");
@@ -59,9 +59,8 @@ class ReservaRepositoryTest {
         vehicle = vehicleRepo.save(vehicle);
 
         Client client = new Client();
-        client.setDNI("87654321B");
+        client.setDni("87654321B");
         client.setNom("Client Test Reserva");
-        client.setCognoms("Perez");
         client.setEmail("client@test.com");
         client.setPassword("abcd");
         client = clientRepo.save(client);
@@ -97,9 +96,9 @@ class ReservaRepositoryTest {
         // === DELETE ===
         reservaRepo.deleteById(updated.getId());
         vehicleRepo.deleteById(vehicle.getMatricula());
-        clientRepo.deleteById(client.getDNI());
+        clientRepo.deleteById(client.getDni());
         localitzacioRepo.deleteById(loc.getCodiPostal());
-        agentRepo.deleteById(agent.getDNI());
+        agentRepo.deleteById(agent.getDni());
 
         assertThat(reservaRepo.existsById(updated.getId())).isFalse();
     }

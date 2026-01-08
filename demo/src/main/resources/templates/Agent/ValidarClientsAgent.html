@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+
+<!-- =========        HEAD        ========= -->
+<head>
+    <meta charset="UTF-8">
+    <title>Nothingan Pri - Gestió d'Agents</title>
+
+    <!-- Full d'estils de la gestió d'agents -->
+    <link rel="stylesheet" th:href="@{/css/gestioAgentsAdmin.css}">
+</head>
+
+<body>
+
+    <!-- =========        CAPÇALERA        ========= -->
+    <header class="main-header">
+
+        <!-- Fila superior: títol de l'aplicació i perfil d'usuari -->
+        <div class="top-row">
+            <div class="app-title">Nothingan Pri</div>
+
+            <div class="user-profile">
+                <span>Nom Admin</span>
+                <i class="fas fa-user-circle">👤</i>
+            </div>
+        </div>
+        
+        <!-- Navegació secundària d'administració -->
+        <nav class="nav-links-secondary">
+            <a th:href="@{/validarClients}" style="background-color: #555;">Validar Clients</a>
+            <a th:href="@{/gestioAgents}" >Gestió d'Agents</a>
+            <a th:href="@{/gestioIncidencies}">Gestió Incidències</a>
+            <a th:href="@{/gestioReserves}">Gestió Reserves</a>
+            <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =========        CONTINGUT PRINCIPAL        ========= -->
+    <main class="admin-content-container">
+        
+        <!-- =========   FORMULARI DE CERCA   ========= -->
+        <!-- Formulari per filtrar agents per nom, DNI o localització -->
+        <div class="search-form-agent">
+
+            <div class="input-group">
+                <label for="searchNom">Nom Client</label>
+                <input type="text" id="searchNom" name="nomClient" placeholder="Ex: Alex Garcia Martinez">
+            </div>
+
+            <div class="input-group">
+                <label for="searchDni">DNI</label>
+                <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
+            </div>
+
+            <!-- Borrar abans de fer push
+            <div class="input-group">
+                <label for="searchLocalitzacio">Localització</label>
+                <input type="text" id="searchLocalitzacio" name="localitzacio" placeholder="Ex: Eivissa">
+            </div>-->
+
+            <!-- Botó per executar la cerca -->
+            <button type="button" class="btn-search">Buscar</button>
+            
+            <!-- Botó per mostrar el formulari d'alta d'client -->
+            <button type="button" class="btn-add-agent" id="toggleAddClient">Afegir Client</button>
+
+        </div>
+
+
+        <!-- =========   FORMULARI NOU CLIENT   ========= -->
+        <!-- Targeta amb el formulari per crear un nou client -->
+        <div id="newClientCard" class="new-agent-form-card">
+            <h3>Dades del Nou Client</h3>
+
+            <form th:action="@{/agent/clients/afegir}" th:object="${clientNou}" method="post">
+                <div class="form-grid">
+                    
+                    <!-- DNI de l'agent -->
+                    <div>
+                        <label for="new_dni">DNI:</label>
+                        <input type="text" 
+                            id="new_dni" 
+                            th:field="*{dni}" 
+                            required
+                            pattern="^[0-9]{8}[A-Z]$"
+                            title="El DNI ha de tenir 8 números i una lletra majúscula final (Ex: 12345678A)"
+                            placeholder="12345678A"/>
+                    </div>
+                    
+                    <!-- Nom complet -->
+                    <div>
+                        <label for="new_nom">Nom Complet:</label>
+                        <input type="text" 
+                            id="new_nom" 
+                            th:field="*{nom}" 
+                            required
+                            pattern="^([A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?\s){1,2}[A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?$"
+                            title="Introdueix 2 o 3 paraules, cada una amb la primera lletra en majúscula. Els guions són permesos. Ex: Maria Soler-Pons"
+                            placeholder="Maria Soler Pons"/>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div>
+                        <label for="new_email">Email (Usuari):</label>
+                        <input type="email" 
+                            id="new_email" 
+                            th:field="*{email}" 
+                            required
+                            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]+$"
+                            title="Introdueix un email vàlid amb format: usuari@domini.cat"
+                            placeholder="usuari@domini.cat"/>
+                    </div>
+                    
+                    <!-- Contrasenya -->
+                    <div>
+                        <label for="new_password">Contrasenya:</label>
+                        <input type="password" 
+                            id="new_password" 
+                            th:field="*{password}" 
+                            required
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                            title="Mínim 8 caràcters, amb almenys una majúscula, una minúscula i un número"
+                            placeholder="Mín. 8 ctrs: Maj, min, num"/>
+                    </div>
+
+                    <!-- Rol client, revisar si cal -->
+                    <!--<div>
+                        <label for="new_rolAgent">Rol:</label>
+                        <select id="new_rolAgent" th:field="*{rol}" required>
+                            <option th:each="rol : ${T(cat.copernic.demo.entities.Client.Rol)}" 
+                                    th:value="${rol}" 
+                                    th:text="${rol}">Rol</option>
+                        </select>
+                    </div>-->
+
+                </div>
+                
+                <!-- Botó per guardar i crear l'agent -->
+                <button type="submit" class="btn-save-agent">Guardar i Crear Client</button>
+            </form>
+        </div>
+
+
+        <!-- =========   LLISTAT Clients   ========= -->
+        <!-- Contenidor amb totes les targetes d'agents -->
+        <div class="agent-list-container">
+            
+            <!-- Targeta individual per cada agent -->
+            <div class="agent-card" th:each="client : ${clients}">
+
+                <!-- Imatge o avatar de l'agent -->
+                <div class="agent-profile-pic"></div>
+
+                <!-- Informació principal de l'agent -->
+                <div class="agent-info">
+                    <h2 class="agent-name" th:text="${client.nom}">Nom Complet Client</h2>
+
+                    <div class="agent-details">
+                        <ul>
+                            <li th:text="|DNI: ${client.dni}|">DNI: 00000000A</li>
+                            <li th:text="|Email: ${client.email}|">Email: client@domini.cat</li>
+                            <!-- <li th:text="|Rol: ${client.rolClient.name()}|">Rol: Client</li> -->
+                            <li>Localització: Pendent de dades</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Accions disponibles per a l'agent -->
+                <div class="agent-actions">
+
+                    <!-- Botó per editar l'agent -->
+                    <button class="btn-edit"
+                        th:attr="
+                            data-dni=${client.dni},
+                            data-nom=${client.nom},
+                            data-email=${client.email},
+                            data-rol=${client.rol}">
+                        Editar
+                    </button>
+                    
+                    <!-- BOTÓ: ELIMINAR AGENT -->
+                    <!-- Mostra el modal de confirmació d'eliminació -->
+                    <button class="btn-delete"
+                            type="button"
+                            th:attr="data-dni=${client.dni},
+                                    data-nom=${client.nom},
+                                    data-email=${client.email}">
+                        Eliminar Client
+                    </button>
+
+                    <!-- BOTÓ: VALIDAR AGENT -->
+                    <!-- Envia la sol·licitud de validació de l'agent -->
+                    <form th:if="${client.rol != 'CLIENT'}" th:action="@{/agent/clients/validar}" 
+                        method="post" style="display:inline;">
+        
+                        <input type="hidden" name="dni" th:value="${client.dni}">
+        
+                        <button type="submit" class="btn-validate">
+                            Validar
+                        </button>
+                    </form>
+                         <span th:if="${client.rol == 'CLIENT'}" class="badge-validated" style="color: green;">
+                                ✅ Validat
+                         </span>
+                </div>
+            </div>
+            
+            <!-- Missatge quan no hi ha clients registrats -->
+            <div th:if="${clients.isEmpty()}">
+                <p>No hi ha clients registrats al sistema.</p>
+            </div>
+            
+        </div>
+
+
+        <!-- =========   MODAL: CONFIRMACIÓ D'ELIMINACIÓ   ========= -->
+        <div id="deleteAgentModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Confirmar eliminació de client</h3>
+                <p id="modalAgentInfo">Estàs segur de voler eliminar aquest client?</p>
+
+                <form th:action="@{/agent/clients/eliminar}" method="post">
+                    <input type="hidden" name="dni" id="modalDniInput">
+                    <button type="submit" class="btn-confirm">Confirmar eliminació</button>
+                    <button type="button" class="btn-cancel">Cancel·lar</button>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- =========   MODAL: EDICIÓ D'AGENT   ========= -->
+        <div id="editAgentModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Editar Client</h3>
+
+                <form th:action="@{/agent/clients/editarClient}" method="post">
+                    <input type="hidden" name="dni" id="editDniInput">
+
+                    <div class="form-grid">
+                        <div>
+                            <label for="editNomInput">Nom:</label>
+                            <input type="text" id="editNomInput" name="nom" required>
+                        </div>
+
+                        <div>
+                            <label for="editEmailInput">Email:</label>
+                            <input type="email" id="editEmailInput" name="email" required>
+                        </div>
+
+                        <div>
+                            <label for="editPasswordInput">Contrasenya:</label>
+                            <input type="password" id="editPasswordInput" name="password" placeholder="Deixa en blanc si no canvia">
+                        </div>
+
+                        <!-- mirar com assignar rol client
+                         <div>
+                            <label for="editRolInput">Rol:</label>
+                            <select id="editRolInput" name="rolAgent" required>
+                                <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}"
+                                        th:value="${rol}" th:text="${rol}"></option>
+                            </select>
+                        </div>-->
+                    </div>
+
+                    <button type="submit" class="btn-save-agent">Guardar Canvis</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- =========        SCRIPTS        ========= -->
+    <!-- JavaScript específic de la gestió de clients -->
+    <script th:src="@{/js/gestioClientsAgent.js}"></script>
+    
+</body>
+</html>

@@ -31,7 +31,7 @@ class LocalitzacioRepositoryTest {
 
         // === CREATE Agent primero ===
         Agent agent = new Agent();
-        agent.setDNI("77777777A");
+        agent.setDni("77777777A");
         agent.setNom("Marc");
         //agent.setCognoms("Garcia");
         agent.setEmail("agent@test.com");
@@ -55,7 +55,7 @@ class LocalitzacioRepositoryTest {
         assertThat(found).isNotNull();
         assertThat(found.getNom()).isEqualTo("Zona Poblenou");
         assertThat(found.getAgent()).isNotNull();
-        assertThat(found.getAgent().getDNI()).isEqualTo("77777777A");
+        assertThat(found.getAgent().getDni()).isEqualTo("77777777A");
 
         // === UPDATE ===
         found.setNom("Zona Poblenou Updated");
@@ -66,7 +66,7 @@ class LocalitzacioRepositoryTest {
 
         // === DELETE ===
         localitzacioRepo.deleteById("08005");
-        agentRepo.deleteById(agent.getDNI());
+        agentRepo.deleteById(agent.getDni());
         assertThat(localitzacioRepo.existsById("08005")).isFalse();
     }
 }

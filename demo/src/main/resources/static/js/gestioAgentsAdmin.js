@@ -2,14 +2,12 @@
 // Controla la visualització del formulari per afegir un nou agent
 document.getElementById('toggleAddAgent').addEventListener('click', function() {
     const card = document.getElementById('newAgentCard');
-    const isHidden = card.style.display === 'none';
-    
-    if (isHidden) {
+    if (card.style.display !== 'block') {
         card.style.display = 'block';
         this.textContent = 'Ocultar Formulari';
     } else {
         card.style.display = 'none';
-        this.textContent = 'Afegir Agent';
+        this.textContent = 'Afegir Client';
     }
 }); 
 
