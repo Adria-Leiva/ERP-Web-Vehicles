@@ -16,6 +16,8 @@ public class AgentService {
 
     // RF10: Alta d'Agent
     public Agent saveAgent(Agent agent) {
+        //aquesta linea inferior es temporal fins que s'implementi la pujada de fotos
+        agent.setFoto(new byte[0]);
         return agentRepository.save(agent);
     }
 
