@@ -162,7 +162,6 @@
                     <button class="btn-edit">Editar</button>
                     
                     <!-- BOTÓ: ELIMINAR AGENT -->
-                    <!-- Mostra el modal de confirmació d'eliminació -->
                     <button class="btn-delete"
                             type="button"
                             th:attr="data-dni=${agent.DNI},
@@ -170,6 +169,17 @@
                                     data-email=${agent.email}">
                         Eliminar Agent
                     </button>
+
+                    <!-- BOTÓN: VEURE DETALLS -->
+                    <button class="btn-view-details"
+                            type="button"
+                            th:attr="data-dni=${agent.DNI},
+                                     data-nom=${agent.nom},
+                                     data-email=${agent.email},
+                                     data-rol=${agent.rolAgent.name()}">
+                        Veure Detalls
+                    </button>
+
                 </div>
             </div>
             
@@ -233,6 +243,19 @@
 
                     <button type="submit" class="btn-save-agent">Guardar Canvis</button>
                 </form>
+            </div>
+        </div>
+
+
+        <!-- =========   MODAL: VEURE DETALLS AGENT   ========= -->
+        <div id="viewAgentModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Detalls de l'Agent</h3>
+                <div id="agentDetailsContent">
+                    <!-- Aquí se llenará toda la info del agent -->
+                </div>
+                <button type="button" class="btn-cancel">Tancar</button>
             </div>
         </div>
 

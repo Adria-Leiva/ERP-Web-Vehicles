@@ -446,3 +446,82 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+
+
+/* =========   BOTÓN VEURE DETALLS   ========= */
+.btn-view-details {
+    background-color: #5dade2; /* azul celeste */
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-view-details:hover {
+    background-color: #3498db;
+    transform: scale(1.05);
+}
+
+
+/* =========   MODAL: VEURE DETALLS AGENT ========= */
+#viewAgentModal {
+    display: none;
+    position: fixed;
+    z-index: 1150; /* más alto que editar/eliminar para estar arriba */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#viewAgentModal .modal-content {
+    background-color: #ffffff;
+    margin: 5% auto;
+    padding: 30px 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    text-align: left; /* para que la info se vea como tarjeta */
+    position: relative;
+    transform: scale(0.8);
+    animation: scaleUp 0.3s forwards;
+}
+
+#viewAgentModal .close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+#viewAgentModal .close:hover {
+    color: #000;
+    transform: rotate(90deg);
+}
+
+#viewAgentModal .btn-cancel {
+    background-color: #7f8c8d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95em;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#viewAgentModal .btn-cancel:hover {
+    background-color: #626f70;
+    transform: scale(1.05);
+}

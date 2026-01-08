@@ -98,3 +98,50 @@ window.addEventListener('click', (event) => {
         editModal.style.display = 'none';
     }
 });
+
+
+// =========   MODAL: VEURE DETALLS AGENT   =========
+const viewButtons = document.querySelectorAll('.btn-view-details');
+const viewModal = document.getElementById('viewAgentModal');
+const viewClose = viewModal.querySelector('.close');
+const viewCancel = viewModal.querySelector('.btn-cancel');
+const agentDetailsContent = document.getElementById('agentDetailsContent');
+
+viewButtons.forEach(button => {
+    button.addEventListener('click', function() {
+        const card = this.closest('.agent-card');
+
+        const dni = card.querySelector('li:nth-child(1)').textContent.split(': ')[1];
+        const nom = card.querySelector('h2.agent-name').textContent;
+        const email = card.querySelector('li:nth-child(2)').textContent.split(': ')[1];
+        const rol = card.querySelector('li:nth-child(3)').textContent.split(': ')[1];
+        const localitzacio = card.querySelector('li:nth-child(4)').textContent.split(': ')[1];
+
+        agentDetailsContent.innerHTML = `
+            <p><strong>DNI:</strong> ${dni}</p>
+            <p><strong>Nom:</strong> ${nom}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Rol:</strong> ${rol}</p>
+            <p><strong>Localització:</strong> ${localitzacio}</p>
+        `;
+
+        viewModal.style.display = 'block';
+    });
+});
+
+// Cerrar modal con la X
+viewClose.addEventListener('click', () => {
+    viewModal.style.display = 'none';
+});
+
+// Cerrar modal con el botón Tancar
+viewCancel.addEventListener('click', () => {
+    viewModal.style.display = 'none';
+});
+
+// Cerrar modal si clic fuera del contenido
+window.addEventListener('click', (event) => {
+    if (event.target === viewModal) {
+        viewModal.style.display = 'none';
+    }
+});
