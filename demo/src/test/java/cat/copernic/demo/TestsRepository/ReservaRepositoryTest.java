@@ -38,7 +38,6 @@ class ReservaRepositoryTest {
         Agent agent = new Agent();
         agent.setDni("77777777A");
         agent.setNom("Marc");
-        //agent.setCognoms("Garcia");
         agent.setEmail("agent@test.com");
         agent.setPassword("1234");
         agent.setRolAgent(Agent.RolAgent.AGENT);

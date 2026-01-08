@@ -3,11 +3,15 @@ package cat.copernic.demo.controller;
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.service.AgentService;
+
 import cat.copernic.demo.service.ClientService;
+import cat.copernic.demo.entities.Vehicle;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -29,12 +33,22 @@ public class AgentController {
     }
 
     @GetMapping("/gestioAgents")
-    public String showGestioAgentsAdmin(Model model) {
-        List<Agent> agents = agentService.findAllAgents(); 
+    public String showGestioAgentsAdmin(@RequestParam(required = false) String dni, Model model) {
+
+        List<Agent> agents;
+
+        if(dni == null || dni.isBlank()) {
+            agents = agentService.findAllAgents();
+        } 
+        else {
+            agents = agentService.findAgentsByDni(dni);
+        }
+        
         model.addAttribute("agents", agents);
         model.addAttribute("agentNou", new Agent());
-        return "Agent/GestioAgentsAdmin"; 
+        return "Agent/GestioAgentsAdmin";
     }
+
     
     @GetMapping("/validarClients")
     public String showValidarClients(Model model) {
@@ -82,8 +96,24 @@ public class AgentController {
     }
     
     @GetMapping("/gestioVehicles")
-    public String showGestioVehicles() {
-        return "GestioVehiclesAdmin"; 
+    public String showGestioVehicles(Model model) {
+        carregarVehiclesDeProva(model);
+        return "Vehicles/gestio"; 
+    }
+
+    private void carregarVehiclesDeProva(Model model) {
+        List<Vehicle> llista = new ArrayList<>();
+
+        Vehicle v1 = new Vehicle();
+        v1.setMatricula("1234-BBB");
+        v1.setModel("TOYOTA COROLLA");
+        v1.setPuntuacio(9);
+        v1.setPreu(45); 
+        v1.setDescripcio("Un cotxe fantàstic per a la ciutat.");
+
+        llista.add(v1);
+
+        model.addAttribute("vehicles", llista);
     }
 
     @PostMapping("/agents/afegir")

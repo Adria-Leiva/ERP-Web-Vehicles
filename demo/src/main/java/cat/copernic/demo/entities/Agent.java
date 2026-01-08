@@ -3,49 +3,49 @@ package cat.copernic.demo.entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "agent")
-public class Agent {
+@Table(name = "agents")
+@PrimaryKeyJoinColumn(name = "id")
+public class Agent extends Usuari {
 
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @Column(length = 255)
-    private String id;
-
-    @Column(nullable = false, unique = true)
-    private String dni;
-
-    private String nom;
-    private String email;
-    private String password;
-
-    @Column(name = "rol_agent")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private RolAgent rolAgent;
 
+    //RELACIONS
+    @OneToOne(mappedBy = "agent", optional = true)
+    private Localitzacio localitzacio;
 
     // CONSTRUCTOR
     public Agent() {
-        // Constructor vacío obligatorio para JPA
+        super();
+        rolAgent = RolAgent.AGENT;
     }
 
+    // GETTERS & SETTERS CORRECTOS
+    public RolAgent getRolAgent() {
+        return rolAgent;
+    }
 
-    // GETTERS & SETTERS
-    public String getId() { return id; }
+    public void setRolAgent(RolAgent rolAgent) {
+        this.rolAgent = rolAgent;
+    }
 
-    public String getDni() { return dni; } 
-    public void setDni(String dni) { this.dni = dni; } 
+    public void setLocalitzacio(Localitzacio localitzacio) {
+        this.localitzacio = localitzacio;
+    }
 
-    public String getNom() { return nom; } 
-    public void setNom(String nom) { this.nom = nom; }
+    public Localitzacio getLocalitzacio() {
+        return this.localitzacio;
+    }
 
-    public String getEmail() { return email; } 
-    public void setEmail(String email) { this.email = email; } 
-
-    public String getPassword() { return password; } 
-    public void setPassword(String password) { this.password = password; } 
-
-    public RolAgent getRolAgent() { return rolAgent; } 
-    public void setRolAgent(RolAgent rolAgent) { this.rolAgent = rolAgent; }
-
+    public Agent(String dni, String nom, String email, String password, RolAgent rolAgent) {
+        super();
+        this.setDni(dni);
+        this.setNom(nom);
+        this.setEmail(email);
+        this.setPassword(password);
+        this.rolAgent = rolAgent;
+    }
 
     // ROL
     public enum RolAgent {

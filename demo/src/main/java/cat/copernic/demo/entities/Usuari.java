@@ -31,7 +31,7 @@ public class Usuari {
     public Usuari() {}
 
     // Getters y Setters
-    public String getDni() { return dni; }
+    public String getDni() { return dni;}
     public void setDni(String dni) { this.dni = dni; }
 
     public String getNom() { return nom; }
