@@ -14,9 +14,6 @@ public class Usuari {
     @Column(nullable = false)
     private String nom;
 
-    @Column(nullable = false)
-    private String Cognoms;
-
     @Lob
     @Column(nullable = false)
     private byte[] foto;
@@ -34,14 +31,11 @@ public class Usuari {
     public Usuari() {}
 
     // Getters y Setters
-    public String getDNI() { return dni; }
-    public void setDNI(String dni) { this.dni = dni; }
+    public String getDni() { return dni;}
+    public void setDni(String dni) { this.dni = dni; }
 
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
-
-    public String getCognoms() { return Cognoms; }
-    public void setCognoms(String Cognoms) { this.Cognoms = Cognoms; }
 
     public byte[] getFoto() { return foto; }
     public void setFoto(byte[] foto) { this.foto = foto; }

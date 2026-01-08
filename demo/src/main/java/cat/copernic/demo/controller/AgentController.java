@@ -69,7 +69,7 @@ public class AgentController {
 
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute Agent agent) {
-        agentService.updateAgent(agent.getDNI(), agent);
+        agentService.updateAgent(agent.getDni(), agent);
         return "redirect:/gestioAgents";
     }
 

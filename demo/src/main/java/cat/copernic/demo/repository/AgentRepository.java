@@ -9,9 +9,9 @@ import java.util.Optional;
 public interface AgentRepository extends JpaRepository<Agent, String> {
 
     // Buscar un agent per DNI exacte (necessari per edit/delete)
-    Optional<Agent> findByDNI(String DNI);
+    Optional<Agent> findByDni(String dni);
 
     // Buscar agents per coincidència parcial del DNI (per filtrar)
-    List<Agent> findByDNIContaining(String DNI);
+    List<Agent> findByDniContaining(String dni);
     
 }

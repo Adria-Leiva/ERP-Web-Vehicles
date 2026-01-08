@@ -33,7 +33,7 @@ public class UsuariController {
 
     @PutMapping("/{id}")
     public Usuari update(@RequestBody Usuari usuari, @PathVariable String id) {
-        usuari.setDNI(id);
+        usuari.setDni(id);
         return usuariService.save(usuari);
     }
 

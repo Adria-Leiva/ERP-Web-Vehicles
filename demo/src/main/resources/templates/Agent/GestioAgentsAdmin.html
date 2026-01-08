@@ -70,7 +70,7 @@
                         <label for="new_dni">DNI:</label>
                         <input type="text" 
                             id="new_dni" 
-                            th:field="*{DNI}" 
+                            th:field="*{dni}" 
                             required
                             pattern="^[0-9]{8}[A-Z]$"
                             title="El DNI ha de tenir 8 números i una lletra majúscula final (Ex: 12345678A)"
@@ -147,7 +147,7 @@
 
                     <div class="agent-details">
                         <ul>
-                            <li th:text="|DNI: ${agent.DNI}|">DNI: 00000000A</li>
+                            <li th:text="|DNI: ${agent.dni}|">DNI: 00000000A</li>
                             <li th:text="|Email: ${agent.email}|">Email: agent@empresa.com</li>
                             <li th:text="|Rol: ${agent.rolAgent.name()}|">Rol: Agent/Admin</li>
                             <li>Localització: Pendent de dades</li>
@@ -164,7 +164,7 @@
                     <!-- BOTÓ: ELIMINAR AGENT -->
                     <button class="btn-delete"
                             type="button"
-                            th:attr="data-dni=${agent.DNI},
+                            th:attr="data-dni=${agent.dni},
                                     data-nom=${agent.nom},
                                     data-email=${agent.email}">
                         Eliminar Agent
@@ -173,7 +173,7 @@
                     <!-- BOTÓN: VEURE DETALLS -->
                     <button class="btn-view-details"
                             type="button"
-                            th:attr="data-dni=${agent.DNI},
+                            th:attr="data-dni=${agent.dni},
                                      data-nom=${agent.nom},
                                      data-email=${agent.email},
                                      data-rol=${agent.rolAgent.name()}">
@@ -214,7 +214,7 @@
                 <h3>Editar Agent</h3>
 
                 <form th:action="@{/agents/guardarEdicio}" method="post">
-                    <input type="hidden" name="DNI" id="editDniInput">
+                    <input type="hidden" name="dni" id="editDniInput">
 
                     <div class="form-grid">
                         <div>

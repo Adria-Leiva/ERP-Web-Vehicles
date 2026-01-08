@@ -20,14 +20,14 @@ public class AgentService {
     }
 
     // RF11: Baixa d'agent
-    public void deleteAgentByDni(String DNI) {
-        agentRepository.findByDNI(DNI)
+    public void deleteAgentByDni(String dni) {
+        agentRepository.findByDni(dni)
                        .ifPresent(agentRepository::delete);
     }
 
     // RF12: Modificació d'agent
-    public void updateAgent(String DNI, Agent agentData) {
-        agentRepository.findByDNI(DNI).ifPresent(agent -> {
+    public void updateAgent(String dni, Agent agentData) {
+        agentRepository.findByDni(dni).ifPresent(agent -> {
             agent.setNom(agentData.getNom());
             agent.setEmail(agentData.getEmail());
             agent.setRolAgent(agentData.getRolAgent());
@@ -41,16 +41,16 @@ public class AgentService {
         });
     }
 
-    // RF14: Buscar agent per DNI
+    // RF14: Buscar agent per dni
     public List<Agent> findAllAgents() { // Llistar tots els agents
         return agentRepository.findAll();
     }
 
-    public List<Agent> findAgentsByDni(String dni) { // Llistar agents filtrant per DNI
+    public List<Agent> findAgentsByDni(String dni) { // Llistar agents filtrant per dni
         
         if (dni == null || dni.isBlank()) {
             return agentRepository.findAll();
         }
-        return agentRepository.findByDNIContaining(dni);
+        return agentRepository.findByDniContaining(dni);
     }
 }
