@@ -461,7 +461,19 @@ body {
 
 .btn-view-details:hover {
     background-color: #3498db;
-    transform: scale(1.05);
+}
+
+/* =========   ANIMACIÓN DE LOS 3 BOTONES ========= */
+.btn-edit,
+.btn-delete,
+.btn-view-details { 
+    transition: transform 0.2s ease; /* animación suave de escalado */
+}
+
+.btn-edit:hover,
+.btn-delete:hover,
+.btn-view-details:hover { 
+    transform: scale(1.05); /* mismo efecto de ampliación para los tres botones */
 }
 
 
