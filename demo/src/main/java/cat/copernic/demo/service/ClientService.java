@@ -32,9 +32,27 @@ public class ClientService {
         return clientRepository.findTotsClients();
     }
 
-    public Optional<Client> obtenirClientPerDni(String dni) {
-    return clientRepository.findByDni(dni);
-}
+    /* Esta a mitjes d'implementar mirar en conversa Gemini
+
+    public List <Client> buscarClients(String nom, String dni) {
+    // Si no hi ha filtres, tornem la llista sencera de clients (rol CLIENT o '')
+    if ((nom == null || nom.isEmpty()) && (dni == null || dni.isEmpty())) {
+        return clientRepository.findAll();
+    }
+
+    if(dni != null && !dni.isEmpty()) {
+        Optional<Client> clientOpt = clientRepository.findByDni(dni);
+        if(clientOpt.isPresent()) {
+            return List.of(clientOpt.get());
+        } else {
+            return List.of(); // Retorna llista buida si no es troba cap client amb aquest DNI
+        }
+    } else {
+        // Només filtre per nom
+        return clientRepository.findAll().stream()
+                .filter(client -> client.getNom() != null && client.getNom().toLowerCase().contains(nom.toLowerCase()))
+                .toList();}
+    }*/
 
     // Veure catàleg de vehicles
     public List<Vehicle> veureCataleg() {

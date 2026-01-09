@@ -51,9 +51,14 @@ public class AgentController {
 
     
     @GetMapping("/validarClients")
-    public String showValidarClients(Model model) {
-        List<Client> clients = clientService.obtenirTotsElsClients(); 
-        System.out.println("DEBUG: Se han cargado " + clients.size() + " clientes de la BD.");
+    public String showValidarClients(@RequestPart(required = false) String nom, @RequestPart(required = false) String dni,
+    Model model) {
+        // Obtén la llista de tots els clients
+        //List<Client> clients = clientService.obtenirTotsElsClients(); 
+
+        //obtenir clients segons filtres
+        List<Client> clients = clientService.buscarClients(nom, dni);
+        
         model.addAttribute("clients", clients);
         model.addAttribute("clientNou", new Client());
         return "Agent/ValidarClientsAgent"; 
