@@ -42,11 +42,11 @@
         
         <!-- =========   FORMULARI DE CERCA   ========= -->
         <!-- Formulari per filtrar agents per nom, DNI o localització -->
-        <div class="search-form-agent">
+        <form th:action="@{/validarClients}" method="get" class="search-form-agent">
 
             <div class="input-group">
                 <label for="searchNom">Nom Client</label>
-                <input type="text" id="searchNom" name="nomClient" placeholder="Ex: Alex Garcia Martinez">
+                <input type="text" id="searchNom" name="nom" placeholder="Ex: Alex Garcia Martinez">
             </div>
 
             <div class="input-group">
@@ -54,19 +54,11 @@
                 <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
             </div>
 
-            <!-- Borrar abans de fer push
-            <div class="input-group">
-                <label for="searchLocalitzacio">Localització</label>
-                <input type="text" id="searchLocalitzacio" name="localitzacio" placeholder="Ex: Eivissa">
-            </div>-->
-
-            <!-- Botó per executar la cerca -->
-            <button type="button" class="btn-search">Buscar</button>
+            <button type="submit" class="btn-search">Buscar</button>
             
-            <!-- Botó per mostrar el formulari d'alta d'client -->
             <button type="button" class="btn-add-agent" id="toggleAddClient">Afegir Client</button>
 
-        </div>
+        </form>
 
 
         <!-- =========   FORMULARI NOU CLIENT   ========= -->
