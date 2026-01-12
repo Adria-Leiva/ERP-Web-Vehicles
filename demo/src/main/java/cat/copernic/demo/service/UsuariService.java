@@ -28,8 +28,8 @@ public class UsuariService {
 
     // Crear o guardar usuari
     public Usuari save(Usuari usuari) {
-        encodePassword(usuari); // Codificar la contrasenya abans de guardar
-        return usuariRepository.save(usuari); // Guardar usuari a la base de dades
+        encodePassword(usuari);                 // Codificar la contrasenya abans de guardar
+        return usuariRepository.save(usuari);   // Guardar usuari a la base de dades
     }
     
     // Registrar un nou usuari amb validació d'email duplicat
@@ -39,8 +39,8 @@ public class UsuariService {
             throw new Exception("Aquest email ja està registrat");
         }
 
-        encodePassword(usuari);                  // Codificar la contrasenya abans de guardar
-        return usuariRepository.save(usuari);   // Guardar usuari a la base de dades
+        encodePassword(usuari);                     // Codificar la contrasenya abans de guardar
+        return usuariRepository.save(usuari);       // Guardar usuari a la base de dades
     }
 
     // Buscar usuari per ID
