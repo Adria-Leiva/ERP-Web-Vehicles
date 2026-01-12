@@ -21,14 +21,14 @@ public class UsuariService {
 
     // Crear o guardar usuari
     public Usuari save(Usuari usuari) {
-        // Hashea la contraseña si no está ya hasheada
+        // Hash de la contrasenya si no ho està ja
         if (usuari.getPassword() != null && !usuari.getPassword().startsWith("$2a$")) { 
             usuari.setPassword(passwordEncoder.encode(usuari.getPassword()));
         }
 
         return usuariRepository.save(usuari);
     }
-    
+
     // Buscar usuari per ID
     public Usuari findById(String id) {
         return usuariRepository.findById(id).orElse(null);
