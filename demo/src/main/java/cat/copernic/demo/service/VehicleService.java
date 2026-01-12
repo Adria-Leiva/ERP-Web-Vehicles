@@ -70,4 +70,31 @@ public class VehicleService {
         // Save to DB
         vehicleRepository.save(vehicle);
     }
+        public void actualitzarVehicleFormulari(
+            Vehicle vehicle,
+            MultipartFile fotoFile,
+            String localitzacioId
+    ) throws Exception {
+
+        // 1. Get the existing car from DB to keep the old photo if no new one is uploaded
+        Vehicle vehicleExistent = vehicleRepository.findById(vehicle.getMatricula())
+                .orElseThrow(() -> new Exception("Vehicle no trobat"));
+
+        // 2. Handle the photo
+        if (fotoFile != null && !fotoFile.isEmpty()) {
+            vehicle.setFotoVehicle(fotoFile.getBytes());
+        } else {
+            // Keep the old photo if they didn't upload a new one
+            vehicle.setFotoVehicle(vehicleExistent.getFotoVehicle());
+        }
+
+        // 3. Set the location
+        Localitzacio localitzacio = localitzacioRepository.findById(localitzacioId)
+                .orElseThrow(() -> new Exception("Localització no trobada"));
+        vehicle.setLocalitzacio(localitzacio);
+
+        // 4. Save (JPA will update because the Matricula ID matches)
+        vehicleRepository.save(vehicle);
+    }
+
 }

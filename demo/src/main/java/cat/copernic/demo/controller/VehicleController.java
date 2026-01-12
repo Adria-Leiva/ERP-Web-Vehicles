@@ -3,6 +3,9 @@ package cat.copernic.demo.controller;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -23,6 +26,19 @@ public class VehicleController {
                              LocalitzacioRepository localitzacioRepository) {
         this.vehicleService = vehicleService;
         this.localitzacioRepository = localitzacioRepository;
+    }
+
+    // Serveix la foto del vehicle des de la base de dades
+    @GetMapping("/foto/{matricula}")
+    @ResponseBody
+    public ResponseEntity<byte[]> getFoto(@PathVariable String matricula) {
+        Vehicle v = vehicleService.getVehicleByMatricula(matricula);
+        if (v != null && v.getFotoVehicle() != null) {
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
+                    .body(v.getFotoVehicle());
+        }
+        return ResponseEntity.notFound().build();
     }
 
     // Formulari nou vehicle
@@ -93,5 +109,17 @@ public class VehicleController {
         vehicleService.eliminarPerMatricula(matricula);
         return "redirect:/vehicles/gestio";
     }
-
+    @PostMapping("/editar")
+    public String editarVehicle(
+            @ModelAttribute Vehicle vehicle,
+            @RequestParam(value = "fotoFile", required = false) MultipartFile fotoFile,
+            @RequestParam("localitzacioId") String localitzacioId
+    ) {
+        try {
+            vehicleService.actualitzarVehicleFormulari(vehicle, fotoFile, localitzacioId);
+        } catch (Exception e) {
+            return "redirect:/vehicles/gestio?error";
+        }
+        return "redirect:/vehicles/gestio";
+    }
 }
