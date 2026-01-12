@@ -11,27 +11,28 @@
 
 <!-- Header-->
 <header class="main-header">
-    <div class="top-nav">
+    <div class="top-row">
         <div class="app-title">Nothingan Pri</div>
-
-        <nav class="nav-links">
-            <a href="/validarClients">Validar Clients</a>
-            <a href="/gestioAgents">Gestió d'Agents</a>
-            <a href="/gestioIncidencies">Gestió Incidències</a>
-            <a href="/gestioReserves">Gestió Reserves</a>
-            <a href="/gestioVehicles" aria-current="page">Gestió Vehicles</a>
-        </nav>
 
         <div class="user-profile">
             <span>Nom Admin</span>
             <i>👤</i>
         </div>
     </div>
+
+    <nav class="nav-links-secondary">
+        <a href="/validarClients">Validar Clients</a>
+        <a href="/gestioAgents">Gestió d'Agents</a>
+        <a href="/gestioIncidencies">Gestió Incidències</a>
+        <a href="/gestioReserves">Gestió Reserves</a>
+        <a th:href="@{/vehicles/gestio}" aria-current="page">Gestió Vehicles</a>
+    </nav>
 </header>
+
 
 <!-- Barra de busquedes i filtres -->
 <div class="search-bar-container">
-    <form th:action="@{/gestioVehicles}" method="get" class="filter-form">
+    <form th:action="@{/vehicles/gestio}" method="get" class="filter-form">
         <input type="text" name="llocRecollida" placeholder="Lloc de Recollida - Devolució"
                th:value="${param.llocRecollida}">
 
@@ -53,7 +54,7 @@
 
 <!-- Barra d'accions -->
 <div class="actions-bar">
-    <a href="/vehicles/nou" class="btn-add">Afegir vehicle</a>
+    <a th:href="@{/vehicles/nou}" class="btn-add">Afegir vehicle</a>
 </div>
 
 <!-- Llista de vehicles -->
@@ -63,10 +64,10 @@
 
         <!-- Imatge -->
         <div class="vehicle-image">
-            <img th:if="${v.foto != null}"
+            <img th:if="${v.fotoVehicle != null}"
                  th:src="@{'/vehicles/foto/' + ${v.matricula}}"
                  alt="Foto vehicle">
-            <div th:if="${v.foto == null}">No image</div>
+            <div th:if="${v.fotoVehicle == null}">No image</div>
         </div>
 
         <!-- Detalls -->
@@ -140,7 +141,7 @@
         <h3 id="modalTitle">Editar vehicle</h3>
 
         <form id="modalForm"
-              th:action="@{/vehicles/editar}"
+              th:action="@{/vehicles/guardar}"
               method="post"
               enctype="multipart/form-data">
 
@@ -160,6 +161,9 @@
 
             <label for="modalFoto">Canviar foto</label>
             <input type="file" id="modalFoto" name="fotoFile" accept="image/*">
+
+            <!-- Hidden field for location if editing needs to preserve it -->
+            <input type="hidden" name="localitzacioId" value="1"> 
 
             <div class="modal-actions">
                 <button type="button" class="modal-btn-cancel" id="modalCancel">

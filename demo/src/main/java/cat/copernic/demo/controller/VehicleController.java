@@ -25,45 +25,45 @@ public class VehicleController {
         this.localitzacioRepository = localitzacioRepository;
     }
 
-    //Formulari nou vehicle
-
+    // Formulari nou vehicle
     @GetMapping("/nou")
     public String formulariVehicle(Model model) {
-
         model.addAttribute("vehicle", new Vehicle());
         model.addAttribute("localitzacions", localitzacioRepository.findAll());
-
         return "vehicles/form";
     }
 
-    //Guardar vehicle
+    // Guardar vehicle amb gestió d'errors
     @PostMapping("/guardar")
     public String guardarVehicle(
             @ModelAttribute Vehicle vehicle,
             @RequestParam("fotoFile") MultipartFile fotoFile,
             @RequestParam("localitzacioId") String localitzacioId
-    ) throws Exception {
-
-        vehicleService.guardarVehicleFormulari(vehicle, fotoFile, localitzacioId);
+    ) {
+        try {
+            vehicleService.guardarVehicleFormulari(vehicle, fotoFile, localitzacioId);
+        } catch (Exception e) {
+            return "redirect:/vehicles/nou?error";
+        }
         return "redirect:/vehicles/gestio";
     }
 
-    //Gestio de vehicles (Amb vehicle hard-coded per proves)
+    // Gestio de vehicles (Dades reals o de prova si està buit)
     @GetMapping("/gestio")
     public String gestioVehicles(Model model) {
-
-        // Temporal: dades de prova
-        carregarVehiclesDeProva(model);
-
-        // Quan la BD funcioni, substitueix la línia de dalt per:
-        // model.addAttribute("vehicles", vehicleService.llistarVehicles());
+        List<Vehicle> llista = vehicleService.llistarVehicles();
+        
+        if (llista == null || llista.isEmpty()) {
+            carregarVehiclesDeProva(model);
+        } else {
+            model.addAttribute("vehicles", llista);
+        }
 
         return "vehicles/gestio";
     }
 
-    //Vehicle de prova
+    // Mètode per carregar dades si la BD està buida
     private void carregarVehiclesDeProva(Model model) {
-
         Vehicle v = new Vehicle();
         v.setMatricula("TEST-123");
         v.setModel("Toyota Corolla");
@@ -74,22 +74,23 @@ public class VehicleController {
 
         List<Vehicle> vehicles = new ArrayList<>();
         vehicles.add(v);
-
         model.addAttribute("vehicles", vehicles);
     }
 
+    // Canviar disponibilitat a la base de dades
     @PostMapping("/disponible")
     public String canviarDisponibilitat(
             @RequestParam String matricula,
             @RequestParam(required = false) Boolean disponible
     ) {
-        System.out.println("Disponibilitat canviada: " + matricula + " → " + disponible);
+        vehicleService.actualitzarEstatDisponibilitat(matricula, disponible != null && disponible);
         return "redirect:/vehicles/gestio";
     }
 
+    // Eliminar vehicle de la base de dades
     @PostMapping("/eliminar")
     public String eliminarVehicle(@RequestParam String matricula) {
-        System.out.println("Eliminar vehicle: " + matricula);
+        vehicleService.eliminarPerMatricula(matricula);
         return "redirect:/vehicles/gestio";
     }
 
