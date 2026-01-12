@@ -20,7 +20,7 @@ public class UsuariController {
     @GetMapping("/registre")
     public String mostraFormulariRegistre(Model model) {
         model.addAttribute("usuari", new Usuari());
-        return "register";
+        return "register.html";
     }
 
     // PROCESSAR REGISTRE D'USUARI
@@ -30,11 +30,11 @@ public class UsuariController {
             usuariService.registrarUsuari(usuari);
         } catch (Exception e) {
             model.addAttribute("error", e.getMessage());
-            return "register";
+            return "register.html";
         }
         return "redirect:/PaginaPrincipalBase";
     }
-
+    
     // LLISTAR TOTS ELS USUARIS (API REST)
     @GetMapping("/api/usuaris")
     @ResponseBody
