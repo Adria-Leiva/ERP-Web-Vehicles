@@ -55,7 +55,7 @@ class IncidenciaRepositoryTest {
         v.setModel("Toyota Corolla");
         v.setKilometratge(50000);
         v.setDescripcio("Vehicle de prova");
-        v.setFoto("foto".getBytes());
+        v.setFotoVehicle("foto".getBytes());
         v.setLocalitzacio(loc);
 
         v = vehicleRepo.save(v);

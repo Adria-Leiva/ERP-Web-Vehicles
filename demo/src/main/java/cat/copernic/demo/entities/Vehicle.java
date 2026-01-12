@@ -18,7 +18,7 @@ public class Vehicle {
     private double preu;
 
     @Column(nullable = false)
-    private int puntuacio; // Change to double if you want 4.5 stars!
+    private int puntuacio; 
 
     @Column(nullable = false)
     private String model;
@@ -32,7 +32,8 @@ public class Vehicle {
 
     @Lob
     @Basic(fetch = FetchType.LAZY)
-    @Column(nullable = true)
+    /* We upgraded this to LONGBLOB so your 5MB photos actually fit! */
+    @Column(nullable = true, columnDefinition = "LONGBLOB")
     private byte[] fotoVehicle;
 
     // Relacions
