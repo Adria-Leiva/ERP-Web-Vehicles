@@ -32,9 +32,9 @@ public class UsuariController {
             model.addAttribute("error", e.getMessage());
             return "register.html";
         }
-        return "redirect:/PaginaPrincipalBase";
+        return "redirect:/register.html";
     }
-    
+
     // LLISTAR TOTS ELS USUARIS (API REST)
     @GetMapping("/api/usuaris")
     @ResponseBody
