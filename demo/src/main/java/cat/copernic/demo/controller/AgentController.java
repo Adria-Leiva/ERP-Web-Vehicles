@@ -97,7 +97,6 @@ public class AgentController {
     
     @GetMapping("/gestioVehicles")
     public String showGestioVehicles(Model model) {
-        carregarVehiclesDeProva(model);
         return "Vehicles/gestio"; 
     }
 
