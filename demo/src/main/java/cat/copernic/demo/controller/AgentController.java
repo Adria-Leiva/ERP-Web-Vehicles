@@ -94,11 +94,6 @@ public class AgentController {
     public String showGestioReserves() {
         return "GestioReservesAdmin"; 
     }
-    
-    @GetMapping("/gestioVehicles")
-    public String showGestioVehicles(Model model) {
-        return "Vehicles/gestio"; 
-    }
 
     @PostMapping("/agents/afegir")
     public String afegirAgent(@ModelAttribute Agent agent) {

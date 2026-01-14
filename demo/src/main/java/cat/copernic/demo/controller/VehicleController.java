@@ -1,6 +1,5 @@
 package cat.copernic.demo.controller;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.HttpHeaders;
@@ -16,7 +15,7 @@ import cat.copernic.demo.repository.LocalitzacioRepository;
 import cat.copernic.demo.service.VehicleService;
 
 @Controller
-@RequestMapping("/vehicles")
+/* Class-level RequestMapping removed to allow root-level access for teammates */
 public class VehicleController {
 
     private final VehicleService vehicleService;
@@ -28,8 +27,16 @@ public class VehicleController {
         this.localitzacioRepository = localitzacioRepository;
     }
 
-    // Serveix la foto del vehicle des de la base de dades
-    @GetMapping("/foto/{matricula}")
+    // THE MAIN HUB: Matches your teammates' links exactly
+    @GetMapping("/gestioVehicles")
+    public String gestioVehicles(Model model) {
+        model.addAttribute("vehicles", vehicleService.llistarVehicles());
+        model.addAttribute("localitzacions", localitzacioRepository.findAll());
+        return "vehicles/gestio";
+    }
+
+    // Serveix la foto del vehicle
+    @GetMapping("/vehicles/foto/{matricula}")
     @ResponseBody
     public ResponseEntity<byte[]> getFoto(@PathVariable String matricula) {
         Vehicle v = vehicleService.getVehicleByMatricula(matricula);
@@ -42,15 +49,15 @@ public class VehicleController {
     }
 
     // Formulari nou vehicle
-    @GetMapping("/nou")
+    @GetMapping("/vehicles/nou")
     public String formulariVehicle(Model model) {
         model.addAttribute("vehicle", new Vehicle());
         model.addAttribute("localitzacions", localitzacioRepository.findAll());
         return "vehicles/form";
     }
 
-    // Guardar vehicle amb gestió d'errors
-    @PostMapping("/guardar")
+    // Guardar vehicle (Creació)
+    @PostMapping("/vehicles/guardar")
     public String guardarVehicle(
             @ModelAttribute Vehicle vehicle,
             @RequestParam("fotoFile") MultipartFile fotoFile,
@@ -61,55 +68,11 @@ public class VehicleController {
         } catch (Exception e) {
             return "redirect:/vehicles/nou?error";
         }
-        return "redirect:/vehicles/gestio";
+        return "redirect:/gestioVehicles";
     }
 
-    // Gestio de vehicles (Dades reals o de prova si està buit)
-    @GetMapping("/gestio")
-    public String gestioVehicles(Model model) {
-        List<Vehicle> llista = vehicleService.llistarVehicles();
-        
-        if (llista == null || llista.isEmpty()) {
-            carregarVehiclesDeProva(model);
-        } else {
-            model.addAttribute("vehicles", llista);
-        }
-
-        return "vehicles/gestio";
-    }
-
-    // Mètode per carregar dades si la BD està buida
-    private void carregarVehiclesDeProva(Model model) {
-        Vehicle v = new Vehicle();
-        v.setMatricula("TEST-123");
-        v.setModel("Toyota Corolla");
-        v.setDescripcio("Vehicle de prova · 5 places · Manual");
-        v.setPreu(40.0);
-        v.setPuntuacio(8);
-        v.setDisponible(true);
-
-        List<Vehicle> vehicles = new ArrayList<>();
-        vehicles.add(v);
-        model.addAttribute("vehicles", vehicles);
-    }
-
-    // Canviar disponibilitat a la base de dades
-    @PostMapping("/disponible")
-    public String canviarDisponibilitat(
-            @RequestParam String matricula,
-            @RequestParam(required = false) Boolean disponible
-    ) {
-        vehicleService.actualitzarEstatDisponibilitat(matricula, disponible != null && disponible);
-        return "redirect:/vehicles/gestio";
-    }
-
-    // Eliminar vehicle de la base de dades
-    @PostMapping("/eliminar")
-    public String eliminarVehicle(@RequestParam String matricula) {
-        vehicleService.eliminarPerMatricula(matricula);
-        return "redirect:/vehicles/gestio";
-    }
-    @PostMapping("/editar")
+    // Editar vehicle (Actualització)
+    @PostMapping("/vehicles/editar")
     public String editarVehicle(
             @ModelAttribute Vehicle vehicle,
             @RequestParam(value = "fotoFile", required = false) MultipartFile fotoFile,
@@ -118,8 +81,25 @@ public class VehicleController {
         try {
             vehicleService.actualitzarVehicleFormulari(vehicle, fotoFile, localitzacioId);
         } catch (Exception e) {
-            return "redirect:/vehicles/gestio?error";
+            return "redirect:/gestioVehicles?error";
         }
-        return "redirect:/vehicles/gestio";
+        return "redirect:/gestioVehicles";
+    }
+
+    // Canviar disponibilitat
+    @PostMapping("/vehicles/disponible")
+    public String canviarDisponibilitat(
+            @RequestParam String matricula,
+            @RequestParam(required = false) Boolean disponible
+    ) {
+        vehicleService.actualitzarEstatDisponibilitat(matricula, disponible != null && disponible);
+        return "redirect:/gestioVehicles";
+    }
+
+    // Eliminar vehicle
+    @PostMapping("/vehicles/eliminar")
+    public String eliminarVehicle(@RequestParam String matricula) {
+        vehicleService.eliminarPerMatricula(matricula);
+        return "redirect:/gestioVehicles";
     }
 }
