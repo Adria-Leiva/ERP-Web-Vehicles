@@ -1,0 +1,135 @@
+/* Configuració global del document */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica', Arial, sans-serif;
+}
+
+/* Fons de pantalla completa amb la imatge aclarida */
+.page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    /* Capa blanca de 0.4 d'opacitat sobre la imatge de cotxes */
+    background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), 
+                url('../img/ImagenCoches.jpg') center/cover no-repeat fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estructura de la targeta blanca */
+.card-container {
+    background-color: #ffffff;
+    width: 450px;
+    position: relative; /* Permet el posicionament absolut del títol negre */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Imatge superior interna de la targeta */
+.image-header {
+    width: 100%;
+    height: 140px;
+    background: url('../img/ImagenCoches.jpg') center/cover;
+}
+
+/* El bloc negre del títol amb el vora blanca afegit */
+.black-title-box {
+    background-color: #2D2D2D;
+    color: #ffffff;
+    width: 70%;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    
+    /* Posicionament absolut respecte a la targeta */
+    position: absolute;
+    top: 115px; 
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+
+    /* Afegeix un vora blanc continu al voltant del rectangle negre */
+    border: 4px solid #ffffff;
+    
+    /* Opcional: outline si es vol que el vora no ocupi espai en el model de caixa */
+    /* outline: 2px solid #ffffff; */
+}
+
+/* Secció del formulari amb padding superior per deixar espai al títol */
+.form-section {
+    padding: 70px 45px 30px 45px;
+}
+
+/* Contenidors de cada camp d'entrada */
+.field-wrapper {
+    margin-bottom: 30px;
+}
+
+/* Etiquetes en negre intens i majúscules */
+.field-wrapper label {
+    display: block;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #000000;
+    margin-bottom: 8px;
+}
+
+/* Inputs sense vora lateral/superior, només línia inferior gruixuda */
+.field-wrapper input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #333333;
+    padding: 8px 0;
+    font-size: 0.95rem;
+    outline: none;
+    color: #555555;
+    background: transparent;
+}
+
+/* Estil del placeholder en gris clar */
+.field-wrapper input::placeholder {
+    color: #cccccc;
+}
+
+/* Contenidor del botó per centrar-lo i donar-li aire */
+.button-wrapper {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Botó negre rectangular exactament com el de la captura */
+.btn-black {
+    background-color: #2D2D2D;
+    color: #ffffff;
+    border: none;
+    padding: 14px 0;
+    width: 55%; /* Amplada proporcional al disseny */
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Text del peu de pàgina */
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #333333;
+}
+
+/* Enllaç blau característic del disseny */
+.footer-text a {
+    color: #3182ce;
+    text-decoration: none;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
