@@ -2,89 +2,42 @@
 <html lang="ca" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Nothingan Pri - Registre</title>
-
-    <!-- CSS -->
+    <title>Enregistrament - Nothingan Pri</title>
     <link rel="stylesheet" th:href="@{/css/register.css}">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <div class="page-wrapper">
+        <div class="card-container">
+            
+            <div class="image-header"></div>
 
-<div class="register-container">
-
-    <div class="register-header">
-        <div class="logo">Nothingan Pri</div>
-    </div>
-
-    <div class="register-card">
-
-        <div class="register-title">ENREGISTRAMENT</div>
-
-        <!-- MISSATGE D'ERROR -->
-        <p th:if="${error}" th:text="${error}" style="color:red;"></p>
-
-        <!-- FORMULARI DE REGISTRE -->
-        <form th:action="@{/registre}"
-              method="post"
-              th:object="${usuari}"
-              class="register-form">
-
-            <!-- DNI -->
-            <div class="input-group">
-                <label for="dni">DNI</label>
-                <input type="text"
-                       id="dni"
-                       th:field="*{dni}"
-                       placeholder="Introdueix el teu DNI"
-                       required>
+            <div class="black-title-box">
+                ENREGISTRAMENT
             </div>
 
-            <!-- NOM -->
-            <div class="input-group">
-                <label for="nom">NOM</label>
-                <input type="text"
-                       id="nom"
-                       th:field="*{nom}"
-                       placeholder="Introdueix el teu nom"
-                       required>
+            <div class="form-section">
+                <form th:action="@{/register}" method="post">
+                    
+                    <div class="field-wrapper">
+                        <label>EMAIL</label>
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="field-wrapper">
+                        <label>PASSWORD</label>
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+
+                    <div class="button-wrapper">
+                        <button type="submit" class="btn-black">CONTINUAR</button>
+                    </div>
+                </form>
+
+                <div class="footer-text">
+                    Ja estàs registrat/ada? <a th:href="@{/login}">Inicia sessió</a>
+                </div>
             </div>
-
-            <!-- EMAIL -->
-            <div class="input-group">
-                <label for="email">EMAIL</label>
-                <input type="email"
-                       id="email"
-                       th:field="*{email}"
-                       placeholder="Introdueix el teu email"
-                       required>
-            </div>
-
-            <!-- PASSWORD -->
-            <div class="input-group">
-                <label for="password">PASSWORD</label>
-                <input type="password"
-                       id="password"
-                       th:field="*{password}"
-                       placeholder="Introdueix la teva contrasenya"
-                       required>
-            </div>
-
-            <button type="submit" class="btn-continuar">
-                CONTINUAR
-            </button>
-
-        </form>
-
-        <div class="register-footer">
-            <p>Ja tens un compte?
-                <a th:href="@{/login}">Inicia sessió</a>
-            </p>
         </div>
-
     </div>
-
-</div>
-
 </body>
 </html>
