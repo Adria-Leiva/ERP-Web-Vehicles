@@ -137,21 +137,32 @@ body {
     padding: 0 10px;
 }
 
+.btn-search, .btn-reserve, .btn-edit, .btn-delete, .btn-add, .btn-delete-global {
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s ease;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-search, .btn-reserve {
+    background-color: var(--color-medium-green-border);
+    color: var(--color-text-dark);
+}
+
+.btn-search:hover, .btn-reserve:hover {
+    background-color: var(--btn-hover-green);
+}
+
 .btn-add {
     background: #c1e6b7;
-    padding: 9px 16px;
-    border-radius: 5px;
-    text-decoration: none;
     color: #0b2b0b;
-    font-weight: 700;
 }
 
 .btn-delete-global {
     background: #f3b7b7;
-    padding: 9px 16px;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
 }
 
 /* 4. LLISTAT DE VEHICLES */
@@ -257,21 +268,11 @@ body {
 .btn-edit {
     background: var(--accent-green);
     color: #2f2f2f;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 700;
 }
 
 .btn-delete {
     background: var(--accent-red);
     color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 700;
 }
 
 /* 6. MODAL - EDITAR VEHICLES (NEW) */
@@ -314,6 +315,7 @@ body {
     border: 1px solid var(--color-input-border);
     border-radius: 5px;
     margin-bottom: 10px;
+    box-sizing: border-box;
 }
 
 .modal-actions {
