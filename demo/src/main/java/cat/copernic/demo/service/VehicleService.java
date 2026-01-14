@@ -70,31 +70,34 @@ public class VehicleService {
         // Save to DB
         vehicleRepository.save(vehicle);
     }
-        public void actualitzarVehicleFormulari(
+    public void actualitzarVehicleFormulari(
             Vehicle vehicle,
             MultipartFile fotoFile,
             String localitzacioId
     ) throws Exception {
 
-        // 1. Get the existing car from DB to keep the old photo if no new one is uploaded
-        Vehicle vehicleExistent = vehicleRepository.findById(vehicle.getMatricula())
+        // 1. Find the car that's already in the garage
+        Vehicle target = vehicleRepository.findById(vehicle.getMatricula())
                 .orElseThrow(() -> new Exception("Vehicle no trobat"));
 
-        // 2. Handle the photo
+        // 2. Update ONLY the fields from the modal
+        target.setModel(vehicle.getModel());
+        target.setDescripcio(vehicle.getDescripcio());
+        target.setPreu(vehicle.getPreu());
+        target.setPuntuacio(vehicle.getPuntuacio());
+        
+        // 3. Handle the photo (only if a new one was picked)
         if (fotoFile != null && !fotoFile.isEmpty()) {
-            vehicle.setFotoVehicle(fotoFile.getBytes());
-        } else {
-            // Keep the old photo if they didn't upload a new one
-            vehicle.setFotoVehicle(vehicleExistent.getFotoVehicle());
+            target.setFotoVehicle(fotoFile.getBytes());
         }
 
-        // 3. Set the location
-        Localitzacio localitzacio = localitzacioRepository.findById(localitzacioId)
+        // 4. Update the location (using the ID from the modal)
+        Localitzacio loc = localitzacioRepository.findById(localitzacioId)
                 .orElseThrow(() -> new Exception("Localització no trobada"));
-        vehicle.setLocalitzacio(localitzacio);
+        target.setLocalitzacio(loc);
 
-        // 4. Save (JPA will update because the Matricula ID matches)
-        vehicleRepository.save(vehicle);
+        // 5. Save the updated original
+        vehicleRepository.save(target);
     }
 
 }

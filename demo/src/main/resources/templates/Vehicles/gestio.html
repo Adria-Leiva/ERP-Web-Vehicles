@@ -133,50 +133,46 @@
 
 
 <!-- Modal editar vehicle -->
-<div id="editVehicleModal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
+<div id="editVehicleModal" class="modal-overlay">
+    <div class="modal-box">
         <span class="modal-close" id="modalClose">✖</span>
+        <h3>Editar vehicle</h3>
 
-        <h3 id="modalTitle">Editar vehicle</h3>
-
-        <form id="modalForm"
-              th:action="@{/vehicles/editar}"
-              method="post"
-              enctype="multipart/form-data">
-
+        <form id="modalForm" th:action="@{/vehicles/editar}" method="post" enctype="multipart/form-data">
+            <!-- CRUCIAL: The ID must be sent! -->
             <input type="hidden" name="matricula" id="modalMatricula">
 
-            <label for="modalModel">Model</label>
+            <label>Model</label>
             <input type="text" id="modalModel" name="model" required>
 
-            <label for="modalDescripcio">Descripció</label>
+            <label>Descripció</label>
             <textarea id="modalDescripcio" name="descripcio" rows="4"></textarea>
 
-            <label for="modalPreu">Preu (€)</label>
-            <input type="number" id="modalPreu" name="preu" step="0.01" min="0">
+            <label>Preu (€)</label>
+            <input type="number" id="modalPreu" name="preu" step="0.01">
 
-            <label for="modalPuntuacio">Puntuació</label>
+            <label>Puntuació</label>
             <input type="number" id="modalPuntuacio" name="puntuacio" min="0" max="10">
 
-            <label for="modalFoto">Canviar foto</label>
-            <input type="file" id="modalFoto" name="fotoFile" accept="image/*">
+            <label>Localització</label>
+            <select name="localitzacioId" id="modalLocalitzacio" required>
+                <option th:each="l : ${localitzacions}" 
+                        th:value="${l.CodiPostal}" 
+                        th:text="${l.nom}">
+                </option>
+            </select>
 
-            <!-- Hidden field for location if editing needs to preserve it -->
-            <input type="hidden" name="localitzacioId" value="1"> 
+            <label>Canviar foto</label>
+            <input type="file" name="fotoFile" accept="image/*">
 
             <div class="modal-actions">
-                <button type="button" class="modal-btn-cancel" id="modalCancel">
-                    Cancel·lar
-                </button>
-                <button type="submit" class="modal-btn-save">
-                    Guardar i sortir
-                </button>
+                <button type="button" class="modal-btn-cancel" id="modalCancel">Cancel·lar</button>
+                <button type="submit" class="modal-btn-save">Guardar canvis</button>
             </div>
         </form>
-
     </div>
 </div>
+
 
 <!-- JS: Modal editar vehicle -->
 <script>
