@@ -408,3 +408,27 @@ body {
         width: 90%;
     }
 }
+/* Stacks the price and location with a tiny bit of air */
+.price-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px; /* Just enough to keep them separate */
+}
+
+/* Styles the location text so it looks like a sub-label */
+.vehicle-location {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 500;
+    /* Removed the negative margin to stop the "squish" */
+    margin-top: 0; 
+}
+
+/* Keeps everything centered when the card goes vertical on mobile */
+@media (max-width: 768px) {
+    .price-container {
+        align-items: center;
+        margin-bottom: 5px;
+    }
+}
