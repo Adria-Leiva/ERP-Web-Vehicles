@@ -57,6 +57,15 @@ body {
     font-size: 14px;
 }
 
+/* Updated for the new user image */
+.user-profile img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-left: 8px;
+}
+
 .user-profile i {
     background-color: white;
     color: var(--color-dark-header);
@@ -82,6 +91,11 @@ body {
 
 .nav-links-secondary a:last-child {
     border-right: none;
+}
+
+/* Highlight for the active page (Gestio Vehicles) */
+.nav-links-secondary a[aria-current="page"] {
+    background-color: #444;
 }
 
 /* 2. BARRA DE CERCA I FILTRES */
@@ -153,7 +167,7 @@ body {
 }
 
 .btn-search:hover, .btn-reserve:hover {
-    background-color: var(--btn-hover-green);
+    background-color: #79b02a;
 }
 
 .btn-add {
@@ -221,6 +235,12 @@ body {
     margin: 0;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--color-text-dark);
+}
+
+.description-section h3 {
+     margin-top: 15px;
+     margin-bottom: 5px;
+     font-size: 1.1em;
 }
 
 .description-section ul {
@@ -386,5 +406,29 @@ body {
     }
     .modal-box {
         width: 90%;
+    }
+}
+/* Stacks the price and location with a tiny bit of air */
+.price-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px; /* Just enough to keep them separate */
+}
+
+/* Styles the location text so it looks like a sub-label */
+.vehicle-location {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 500;
+    /* Removed the negative margin to stop the "squish" */
+    margin-top: 0; 
+}
+
+/* Keeps everything centered when the card goes vertical on mobile */
+@media (max-width: 768px) {
+    .price-container {
+        align-items: center;
+        margin-bottom: 5px;
     }
 }
