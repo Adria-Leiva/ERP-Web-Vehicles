@@ -1,6 +1,8 @@
 package cat.copernic.demo.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "usuaris")
@@ -8,20 +10,25 @@ import jakarta.persistence.*;
 public class Usuari {
 
     @Id
-    @Column(nullable = false,unique = true)
+    @Column(nullable = false, unique = true)
+    @NotBlank(message = "El DNI és obligatori")
     private String dni;
 
     @Column(nullable = false)
+    @NotBlank(message = "El nom és obligatori")
     private String nom;
 
     @Lob
-    @Column(nullable = false)
+    @Column(nullable = true) // foto pot ser null
     private byte[] foto;
 
     @Column(nullable = false, unique = true)
+    @NotBlank(message = "L'email és obligatori")
+    @Email(message = "El format de l'email és incorrecte")
     private String email;
 
     @Column(nullable = false)
+    @NotBlank(message = "La contrasenya és obligatòria")
     private String password;
 
     @Column
