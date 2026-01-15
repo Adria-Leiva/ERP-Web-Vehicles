@@ -16,47 +16,65 @@ public class UsuariController {
         this.usuariService = usuariService;
     }
 
-    // MOSTRAR FORMULARI DE REGISTRE
+    // MOSTRAR FORMULARI DE REGISTRE INICIAL (Email i Password)
     @GetMapping("/registre")
     public String mostraFormulariRegistre(Model model) {
         model.addAttribute("usuari", new Usuari());
         return "Usuari/register";
     }
 
-    // PROCESSAR REGISTRE D'USUARI
-    @PostMapping("/registre")
-    public String processaRegistre(@ModelAttribute Usuari usuari, Model model) {
-        try {
-            usuariService.registrarUsuari(usuari);
-        } catch (Exception e) {
-            model.addAttribute("error", e.getMessage());
-            return "Usuari/register";
-        }
-        return "redirect:/Usuari/register";
+    @PostMapping("/validar-primer-pas")
+    public String processaPrimerPas(@ModelAttribute Usuari usuari) {
+        // Escric a la consola per confirmar que el botó ha funcionat
+        System.out.println("He entrat a validar-primer-pas!");
+        
+        // OPCIÓ SEGURA: Comenta temporalment el service per descartar errors de DB
+        // usuariService.registrarUsuari(usuari); 
+
+        // El 'redirect:' indica al navegador que ha de canviar de URL
+        return "redirect:/infoRegister"; 
     }
 
-    // LLISTAR TOTS ELS USUARIS (API REST)
+    @GetMapping("/infoRegister")
+    public String mostraInfoRegister() {
+        System.out.println("Estic carregant infoRegister.html");
+        return "Usuari/infoRegister"; // Ha de coincidir amb la ruta del fitxer
+    }
+
+    // PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ
+    @PostMapping("/finalitzarRegistre")
+    public String finalitzarRegistre(@RequestParam String dni, @RequestParam String nomComplet) {
+        // Lògica per actualitzar l'usuari amb el DNI i el Nom Complet
+        // usuariService.completarPerfil(dni, nomComplet);
+        return "redirect:/esperaValidacio";
+    }
+
+    // MOSTRAR PÀGINA D'ESPERA DE VALIDACIÓ
+    @GetMapping("/esperaValidacio")
+    public String mostraEsperaValidacio() {
+        return "Usuari/esperaValidacio";
+    }
+
+
+    // --- API REST (Es mantenen igual) ---
     @GetMapping("/api/usuaris")
     @ResponseBody
     public List<Usuari> getAll() {
         return usuariService.findAll();
     }
 
-    // OBTENIR USUARI PER ID (API REST)
     @GetMapping("/api/usuaris/{id}")
     @ResponseBody
     public Usuari getById(@PathVariable String id) {
         return usuariService.findById(id);
     }
 
-    // CREAR USUARI (API REST)
     @PostMapping("/api/usuaris")
     @ResponseBody
     public Usuari create(@RequestBody Usuari usuari) {
         return usuariService.save(usuari);
     }
 
-    // ACTUALITZAR USUARI PER ID (API REST)
     @PutMapping("/api/usuaris/{id}")
     @ResponseBody
     public Usuari update(@RequestBody Usuari usuari, @PathVariable String id) {
@@ -64,7 +82,6 @@ public class UsuariController {
         return usuariService.save(usuari);
     }
 
-    // ELIMINAR USUARI PER ID (API REST)
     @DeleteMapping("/api/usuaris/{id}")
     @ResponseBody
     public void delete(@PathVariable String id) {

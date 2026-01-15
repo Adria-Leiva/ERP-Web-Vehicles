@@ -133,3 +133,67 @@
 .footer-text a:hover {
     text-decoration: underline;
 }
+
+/* Configuració per a la targeta de dades (més ampla que la de login) */
+.info-card {
+    max-width: 800px; /* Amplada superior per encabir dues columnes */
+}
+
+/* Sistema de graella per dividir el formulari en dues parts */
+.grid-container {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estil visual per als llocs on aniran les fotos */
+.photo-placeholder {
+    border: 1px dashed #ccc;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Cantonades decoratives per a la secció de fotos */
+.photo-placeholder::before, .photo-placeholder::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #333;
+}
+
+/* Cantonada superior esquerra i inferior dreta */
+.photo-placeholder::before { top: -5px; left: -5px; border-right: none; border-bottom: none; }
+.photo-placeholder::after { bottom: -5px; right: -5px; border-left: none; border-top: none; }
+
+/* Dibuixa les cantonades negres del visor de foto */
+.corners {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.corners::before, .corners::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #333;
+}
+/* Cantonada superior esquerra */
+.corners::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+/* Cantonada inferior dreta */
+.corners::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dades de Contacte - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="card-container info-card">
+            
+            <div class="image-header"></div>
+
+            <div class="black-title-box">
+                DADES DE CONTACTE
+            </div>
+
+            <div class="form-section">
+                <form th:action="@{/finalitzarRegistre}" method="post">
+                    
+                    <div class="grid-container">
+                        <div class="column">
+                            <div class="field-wrapper">
+                                <label>Nom Complet</label>
+                                <input type="text" name="nomComplet" placeholder="Nom Complet" required>
+                            </div>
+                            <div class="field-wrapper">
+                                <label>DNI</label>
+                                <input type="text" name="dni" placeholder="DNI" required>
+                            </div>
+                        </div>
+
+                        <div class="column">
+                            <div class="photo-placeholder">
+                                <span>Foto DNI</span>
+                                <div class="corners"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-wrapper">
+                        <button type="submit" class="btn-black">SIGN IN</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
