@@ -2,9 +2,11 @@ package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.service.AgentService;
 
 import cat.copernic.demo.service.ClientService;
+import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.entities.Vehicle;
 
 import org.springframework.stereotype.Controller;
@@ -20,10 +22,12 @@ public class AgentController {
 
     private final AgentService agentService;
     private final ClientService clientService;
+    private final UsuariService usuariService;
 
-    public AgentController(AgentService agentService, ClientService clientService) {
+    public AgentController(AgentService agentService, ClientService clientService, UsuariService usuariService) {
         this.agentService = agentService;
         this.clientService = clientService;
+        this.usuariService = usuariService;
     }
 
 
@@ -125,7 +129,12 @@ public class AgentController {
 
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute Agent agent) {
-        agentService.updateAgent(agent.getDni(), agent);
+        // Busco l'usuari pel DNI de l'agent que m'arriba del formulari
+        Usuari usuariAmbRol = usuariService.findById(agent.getDni()); 
+        
+        // Passo l'agent i l'usuari trobat al service
+        agentService.updateAgent(agent.getDni(), agent, usuariAmbRol);
+        
         return "redirect:/gestioAgents";
     }
 

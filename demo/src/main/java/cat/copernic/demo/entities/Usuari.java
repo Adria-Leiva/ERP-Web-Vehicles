@@ -10,44 +10,45 @@ import jakarta.validation.constraints.NotBlank;
 public class Usuari {
 
     @Id
-    @Column(nullable = false, unique = true)
+    @Column(nullable = true, unique = true)
     private String dni;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String nom;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String dataCaducitatDni;
 
     @Lob
     @Column(nullable = true) // foto pot ser null
     private byte[] foto;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String tipusLlicencia;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String dataCaducitatLlicencia;
     
     @Lob
     @Column(nullable = true) // fotoLlicencia pot ser null
     private byte[] fotoLlicencia;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = true)
     private String numeroTargetaCredit;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String adrecaDomicili;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = true, unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String password;
 
-    @Column
-    private String rol; // CLIENT, AGENT, ADMIN
-
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Rol rol; // CLIENT, AGENT, ADMIN
+    
     // Constructor vacío
     public Usuari() {}
 
@@ -85,6 +86,13 @@ public class Usuari {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
-    public String getRol() { return rol; }
-    public void setRol(String rol) { this.rol = rol; }
+    public Rol getRol() { return rol; }
+    public void setRol(Rol rol) { this.rol = rol; }
+
+    // ROL
+    public enum Rol {
+        ADMIN,
+        AGENT,
+        CLIENT
+    }   
 }   

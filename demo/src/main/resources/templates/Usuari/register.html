@@ -20,12 +20,22 @@
                     
                     <div class="field-wrapper">
                         <label>EMAIL</label>
-                        <input type="email" name="email" placeholder="Email" required>
+                        <input type="email" 
+                            name="email" 
+                            placeholder="exemple@correu.com" 
+                            pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" 
+                            title="L'email ha de tenir un format vàlid (exemple@domini.com)"
+                            required>
                     </div>
 
                     <div class="field-wrapper">
                         <label>PASSWORD</label>
-                        <input type="password" name="password" placeholder="Password" required>
+                        <input type="password" 
+                            name="password" 
+                            placeholder="Password" 
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                            title="Mín. 8 caràcters: ha d'incloure majúscules, minúscules i números"
+                            required>
                     </div>
 
                     <div class="button-wrapper">

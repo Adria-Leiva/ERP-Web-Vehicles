@@ -91,12 +91,11 @@
                     
                     <!-- Email -->
                     <div>
-                        <label for="new_email">Email (Usuari):</label>
+                        <label for="new_email">Email:</label>
                         <input type="email" 
                             id="new_email" 
                             th:field="*{email}" 
-                            required
-                            pattern=^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]+$
+                            required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]+$"
                             title="Introdueix un email vàlid amb format: usuari@domini.cat"
                             placeholder="usuari@domini.cat"/>
                     </div>
@@ -115,9 +114,10 @@
 
                     <!-- Rol de l'agent -->
                     <div>
-                        <label for="new_rolAgent">Rol:</label>
-                        <select id="new_rolAgent" th:field="*{rolAgent}" required>
-                            <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}" 
+                        <label for="new_rol">Rol:</label>
+                        <select id="new_rol" th:field="*{rol}" required>
+                            <option th:each="rol : ${T(cat.copernic.demo.entities.Usuari.Rol).values()}"
+                                    th:if="${rol.name() != 'CLIENT'}" 
                                     th:value="${rol}" 
                                     th:text="${rol}">Rol</option>
                         </select>
@@ -149,7 +149,7 @@
                         <ul>
                             <li th:text="|DNI: ${agent.dni}|">DNI: 00000000A</li>
                             <li th:text="|Email: ${agent.email}|">Email: agent@empresa.com</li>
-                            <li th:text="|Rol: ${agent.rolAgent.name()}|">Rol: Agent/Admin</li>
+                            <li th:text="|Rol: ${agent.rol.name()}|">Rol: Agent/Admin</li>
                             <li>Localització: Pendent de dades</li>
                         </ul>
                     </div>
@@ -171,15 +171,14 @@
                     </button>
 
                     <!-- BOTÓN: VEURE DETALLS -->
-                    <button class="btn-view-details"
-                            type="button"
-                            th:attr="data-dni=${agent.dni},
-                                     data-nom=${agent.nom},
-                                     data-email=${agent.email},
-                                     data-rol=${agent.rolAgent.name()}">
+                    <button class="btn-view-details" 
+                        type="button" 
+                        th:attr="data-dni=${agent.dni}, 
+                                 data-nom=${agent.nom},  
+                                 data-email=${agent.email}, 
+                                 data-rol=${agent.rol.name()}">
                         Veure Detalls
                     </button>
-
                 </div>
             </div>
             
@@ -235,8 +234,10 @@
                         <div>
                             <label for="editRolInput">Rol:</label>
                             <select id="editRolInput" name="rolAgent" required>
-                                <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}"
-                                        th:value="${rol}" th:text="${rol}"></option>
+                                <option th:each="rol : ${T(cat.copernic.demo.entities.Usuari$Rol).values()}"
+                                        th:if="${rol.name() != 'CLIENT'}"
+                                        th:value="${rol}" 
+                                        th:text="${rol}">Rol</option>
                             </select>
                         </div>
                     </div>

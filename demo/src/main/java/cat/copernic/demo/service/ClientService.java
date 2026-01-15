@@ -3,6 +3,7 @@ package cat.copernic.demo.service;
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.ClientRepository;
 import cat.copernic.demo.repository.ReservaRepository;
@@ -82,47 +83,44 @@ public class ClientService {
                        .ifPresent(clientRepository::delete);
     }
 
-   public void updateClient(String DNI, Client clientData) {
-    clientRepository.findByDni(DNI).ifPresent(client -> {
-        client.setNom(clientData.getNom());
-        client.setEmail(clientData.getEmail());
-        
-        // IMPORTANTE: Solo actualizamos el rol si recibimos uno nuevo.
-        // Si viene null (desde la modal), mantenemos el que ya tenía en la BD.
-        if (clientData.getRol() != null && !clientData.getRol().isEmpty()) {
-            client.setRol(clientData.getRol());
-        }
-        
-        // Actualiza la contraseña solo si no está vacía
-        if (clientData.getPassword() != null && !clientData.getPassword().isBlank()) {
-            client.setPassword(clientData.getPassword());
-        }
+    public void updateClient(String DNI, Client clientData) {
+        clientRepository.findByDni(DNI).ifPresent(client -> {
+            // Actualitzo les meves dades bàsiques
+            client.setNom(clientData.getNom());
+            client.setEmail(clientData.getEmail());
+            
+            // El rol ara és un Enum, no un String
+            if (clientData.getRol() != null) {
+                client.setRol(clientData.getRol());
+            }
+            
+            // Només canvio la meva contrasenya si s'ha omplert el camp
+            if (clientData.getPassword() != null && !clientData.getPassword().isBlank()) {
+                client.setPassword(clientData.getPassword());
+            }
 
-        // Evitamos errores de SQL si estos campos son NOT NULL en BD
-        if (client.getNom() == null) client.setNom("");
-        if (client.getFoto() == null) client.setFoto(new byte[0]);
+            // Evito nuls en camps obligatoris
+            if (client.getNom() == null) client.setNom("");
+            if (client.getFoto() == null) client.setFoto(new byte[0]);
 
-        clientRepository.save(client);
-    });
-}
+            clientRepository.save(client);
+        });
+    }
 
     //Aquesta funcio es cridada en el moment de validar un client des de l'AgentController
     public void validarClient(String dni) {
-    clientRepository.findByDni(dni).ifPresent(client -> {
-        // 1. Assignem rol de CLIENT ja registrat
-        client.setRol("CLIENT");
-        
-        // 2. Blindamos campos obligatorios que podrían estar nulos
-        if (client.getNom() == null) client.setNom("");
-
-        //comprovacio temporal fins que tractem la foto en el formulari
-        if (client.getFoto() == null) client.setFoto(new byte[0]);
-        
-        // 3. Guardamos
-        clientRepository.save(client);
-    });
-}
-
+        clientRepository.findByDni(dni).ifPresent(client -> {
+            client.setRol(Usuari.Rol.CLIENT); // 1. Assignem rol de CLIENT ja registrat
+            
+            if (client.getNom() == null) client.setNom("");// 2. Blindem camps obligatoris que podrien estar nuls
+            
+            // Comprovació temporal fins que tractem la foto en el formulari
+            if (client.getFoto() == null) client.setFoto(new byte[0]);
+            
+            clientRepository.save(client); // 3. Guardem
+        });
+    }
+    
     public void eliminarClient(String dni) {
         // Buscamos si existe antes de borrar
         if (clientRepository.existsById(dni)) {
