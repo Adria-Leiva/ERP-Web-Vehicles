@@ -5,6 +5,7 @@ import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.service.AgentService;
 
 import cat.copernic.demo.service.ClientService;
+import cat.copernic.demo.service.LocalitzacioService;
 import cat.copernic.demo.entities.Vehicle;
 
 import org.springframework.stereotype.Controller;
@@ -20,10 +21,12 @@ public class AgentController {
 
     private final AgentService agentService;
     private final ClientService clientService;
+    private final LocalitzacioService localitzacioService;
 
-    public AgentController(AgentService agentService, ClientService clientService) {
+    public AgentController(AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService) {
         this.agentService = agentService;
         this.clientService = clientService;
+        this.localitzacioService = localitzacioService;
     }
 
 
@@ -43,9 +46,13 @@ public class AgentController {
         else {
             agents = agentService.findAgentsByDni(dni);
         }
-        
+
         model.addAttribute("agents", agents);
         model.addAttribute("agentNou", new Agent());
+
+        // Afegir llista de localitzacions disponibles
+        model.addAttribute("localitzacions", localitzacioService.llistarTotes());
+
         return "Agent/GestioAgentsAdmin";
     }
 
@@ -96,10 +103,9 @@ public class AgentController {
     }
 
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute Agent agent) {
-        agentService.saveAgent(agent);
+    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam("localitzacio") String codiPostal) {
+        agentService.saveAgent(agent, codiPostal);
         return "redirect:/gestioAgents";
-
     }
 
     @PostMapping("/agents/guardarEdicio")
