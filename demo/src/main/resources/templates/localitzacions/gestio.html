@@ -28,7 +28,7 @@
 <main class="vehicle-list-container">
     <div class="vehicle-card" th:each="l : ${localitzacions}">
         <div class="vehicle-details">
-            <h2 class="vehicle-name" th:text="${l.nom} + ' (' + ${l.CodiPostal} + ')'">SEU</h2>
+            <h2 class="vehicle-name" th:text="${l.nom} + ' (' + ${l.CodiPostal} + ')'">Localitzacio</h2>
             <p th:text="${l.adreca}">Adreça</p>
             <p th:text="'Coordenades: ' + ${l.latitud} + ', ' + ${l.longitud}">Coords</p>
             <p><strong>Agent assignat:</strong></p>
@@ -38,12 +38,11 @@
                 <form th:action="@{/localitzacions/disponible}" method="post">
                     <input type="hidden" name="codiPostal" th:value="${l.CodiPostal}">
                     <label>
-                        <!-- El name="estat" ha de coincidir amb el @RequestParam del controlador -->
                         <input type="checkbox" name="estat" th:checked="${l.disponible}" onchange="this.form.submit()">
-                        Seu Oberta
+                        Localitzacio Oberta
                     </label>
                 </form>
-                <a th:href="@{'/localitzacions/editar/' + ${l.CodiPostal}}" class="btn-edit">Editar Seu</a>
+                <a th:href="@{'/localitzacions/editar/' + ${l.CodiPostal}}" class="btn-edit">Editar Localitzacio</a>
             </div>
         </div>
     </div>
