@@ -45,9 +45,12 @@ public class Usuari {
     @Column(nullable = true)
     private String password;
 
+    @Column(nullable = true)
+    private String telefon;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Rol rol; // CLIENT, AGENT, ADMIN
+    private Rol rol = Rol.NO_REGISTRAT; // NO_REGISTRAT, CLIENT, AGENT, ADMIN
     
     // Constructor vacío
     public Usuari() {}
@@ -86,6 +89,9 @@ public class Usuari {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
+    public String getTelefon() { return telefon; }
+    public void setTelefon(String telefon) { this.telefon = telefon; }
+
     public Rol getRol() { return rol; }
     public void setRol(Rol rol) { this.rol = rol; }
 
@@ -93,6 +99,7 @@ public class Usuari {
     public enum Rol {
         ADMIN,
         AGENT,
-        CLIENT
+        CLIENT,
+        NO_REGISTRAT
     }   
 }   

@@ -197,3 +197,40 @@
 .corners::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
 /* Cantonada inferior dreta */
 .corners::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+.btn-white, .btn-black {
+    flex: 1;
+    padding: 14px 0;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.btn-white {
+    background-color: #ffffff;
+    color: #2D2D2D;
+    border: 2px solid #2D2D2D;
+}
+
+.info-card {
+    width: 850px;
+}
+
+.field-wrapper select {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #333333;
+    padding: 8px 0;
+    background: transparent;
+    outline: none;
+}
+
+/* Assegura que les columnes tinguin la mateixa alçada per alinear les fotos */
+.column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
