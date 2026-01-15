@@ -82,6 +82,7 @@ public class VehicleService {
 
         // 2. Update ONLY the fields from the modal
         target.setModel(vehicle.getModel());
+        target.setTipus(vehicle.getTipus());
         target.setDescripcio(vehicle.getDescripcio());
         target.setPreu(vehicle.getPreu());
         target.setPuntuacio(vehicle.getPuntuacio());
@@ -99,5 +100,9 @@ public class VehicleService {
         // 5. Save the updated original
         vehicleRepository.save(target);
     }
+        public List<Vehicle> filtrarVehicles(String locId, String mat, Boolean disp, String tipus, Integer minPunts) {
+        return vehicleRepository.filtrarVehicles(locId, mat, disp, tipus, minPunts);
+    }
+
 
 }
