@@ -11,7 +11,6 @@ public class Agent extends Usuari {
     @Column(nullable = false)
     private RolAgent rolAgent;
 
-    //RELACIONS
     @OneToOne(mappedBy = "agent", optional = true)
     private Localitzacio localitzacio;
 
@@ -30,13 +29,8 @@ public class Agent extends Usuari {
         this.rolAgent = rolAgent;
     }
 
-    public void setLocalitzacio(Localitzacio localitzacio) {
-        this.localitzacio = localitzacio;
-    }
-
-    public Localitzacio getLocalitzacio() {
-        return this.localitzacio;
-    }
+    public Localitzacio getLocalitzacio() { return localitzacio; }
+    public void setLocalitzacio(Localitzacio localitzacio) { this.localitzacio = localitzacio; }
 
     public Agent(String dni, String nom, String email, String password, RolAgent rolAgent) {
         super();
