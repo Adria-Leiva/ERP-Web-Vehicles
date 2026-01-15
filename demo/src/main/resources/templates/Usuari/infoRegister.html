@@ -49,11 +49,10 @@
                         <div class="column">
                             <div class="field-wrapper">
                                 <label>TIPUS LLICÈNCIA</label>
-                                <div style="display: flex; gap: 20px; padding: 10px 0; border-bottom: 2px solid #333333;">
-                                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
-                                        <input type="checkbox" name="tipusLlicencia" value="B" style="width: auto; margin: 0;"> B
-                                    </label>
-                                </div>
+                                <select name="tipusLlicencia" required>
+                                    <option value="" disabled selected>Selecciona un permís</option>
+                                    <option value="B">B</option>
+                                </select>
                             </div>
 
                             <div class="field-wrapper">

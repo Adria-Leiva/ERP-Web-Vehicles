@@ -1,5 +1,10 @@
 package cat.copernic.demo.entities;
 
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -17,7 +22,8 @@ public class Usuari {
     private String nom;
 
     @Column(nullable = true)
-    private String dataCaducitatDni;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private java.time.LocalDate dataCaducitatDni;
 
     @Lob
     @Column(nullable = true) // foto pot ser null
@@ -27,7 +33,8 @@ public class Usuari {
     private String tipusLlicencia;
 
     @Column(nullable = true)
-    private String dataCaducitatLlicencia;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private java.time.LocalDate dataCaducitatLlicencia;
     
     @Lob
     @Column(nullable = true) // fotoLlicencia pot ser null
@@ -62,8 +69,8 @@ public class Usuari {
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
 
-    public String getDataCaducitatDni() { return dataCaducitatDni; }
-    public void setDataCaducitatDni(String dataCaducitatDni) { this.dataCaducitatDni = dataCaducitatDni; }
+    public LocalDate getDataCaducitatDni() { return dataCaducitatDni; }
+    public void setDataCaducitatDni(LocalDate dataCaducitatDni) { this.dataCaducitatDni = dataCaducitatDni; }
 
     public byte[] getFoto() { return foto; }
     public void setFoto(byte[] foto) { this.foto = foto; }
@@ -71,8 +78,8 @@ public class Usuari {
     public String getTipusLlicencia() { return tipusLlicencia; }
     public void setTipusLlicencia(String tipusLlicencia) { this.tipusLlicencia = tipusLlicencia; }
 
-    public String getDataCaducitatLlicencia() { return dataCaducitatLlicencia; }
-    public void setDataCaducitatLlicencia(String dataCaducitatLlicencia) { this.dataCaducitatLlicencia = dataCaducitatLlicencia; }
+    public LocalDate getDataCaducitatLlicencia() { return dataCaducitatLlicencia; }
+    public void setDataCaducitatLlicencia(LocalDate dataCaducitatLlicencia) { this.dataCaducitatLlicencia = dataCaducitatLlicencia; }
 
     public byte[] getFotoLlicencia() { return fotoLlicencia; }
     public void setFotoLlicencia(byte[] fotoLlicencia) { this.fotoLlicencia = fotoLlicencia; }

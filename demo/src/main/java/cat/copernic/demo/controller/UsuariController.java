@@ -37,22 +37,23 @@ public class UsuariController {
 
     @GetMapping("/infoRegister")
     public String mostraInfoRegister() {
-        System.out.println("Estic carregant infoRegister.html");
-        return "Usuari/infoRegister"; // Ha de coincidir amb la ruta del fitxer
+        return "Usuari/infoRegister";
     }
 
     // PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ
     @PostMapping("/finalitzarRegistre")
-    public String finalitzarRegistre(@RequestParam String dni, @RequestParam String nomComplet) {
+    public String finalitzarRegistre(@RequestParam String dni, @RequestParam String nom) {
         // Lògica per actualitzar l'usuari amb el DNI i el Nom Complet
-        // usuariService.completarPerfil(dni, nomComplet);
+        // usuariService.completarPerfil(dni, nom);
         return "redirect:/esperaValidacio";
     }
 
     // MOSTRAR PÀGINA D'ESPERA DE VALIDACIÓ
     @GetMapping("/esperaValidacio")
-    public String mostraEsperaValidacio() {
-        return "Usuari/esperaValidacio";
+    public String mostraEsperaValidacio(Model model) {
+        model.addAttribute("clientNou", new Usuari());
+
+        return "Agent/ValidarClientsAgent";
     }
 
 
