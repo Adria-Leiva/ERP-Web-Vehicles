@@ -11,24 +11,38 @@ public class Usuari {
 
     @Id
     @Column(nullable = false, unique = true)
-    @NotBlank(message = "El DNI és obligatori")
     private String dni;
 
     @Column(nullable = false)
-    @NotBlank(message = "El nom és obligatori")
     private String nom;
+
+    @Column(nullable = false)
+    private String dataCaducitatDni;
 
     @Lob
     @Column(nullable = true) // foto pot ser null
     private byte[] foto;
 
+    @Column(nullable = false)
+    private String tipusLlicencia;
+
+    @Column(nullable = false)
+    private String dataCaducitatLlicencia;
+    
+    @Lob
+    @Column(nullable = true) // fotoLlicencia pot ser null
+    private byte[] fotoLlicencia;
+
     @Column(nullable = false, unique = true)
-    @NotBlank(message = "L'email és obligatori")
-    @Email(message = "El format de l'email és incorrecte")
+    private String numeroTargetaCredit;
+
+    @Column(nullable = false)
+    private String adrecaDomicili;
+
+    @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
-    @NotBlank(message = "La contrasenya és obligatòria")
     private String password;
 
     @Column
