@@ -12,13 +12,17 @@
         <div class="app-title">Nothingan Pri</div>
     </div>
     <nav class="nav-links-secondary">
-        <a th:href="@{/gestioVehicles}">Tornar a Vehicles</a>
-        <a th:href="@{/localitzacions/gestio}" aria-current="page">Gestió Seus</a>
+        <a href="/validarClients">Validar Clients</a>
+        <a href="/gestioAgents">Gestió d'Agents</a>
+        <a href="/gestioIncidencies">Gestió Incidències</a>
+        <a href="/gestioReserves">Gestió Reserves</a>
+        <a th:href="@{/gestioVehicles}" >Gestió Vehicles</a>
+        <a th:href="@{/localitzacions/gestio}" aria-current="page">Gestió Localitzacions</a>
     </nav>
 </header>
 
 <div class="actions-bar">
-    <a th:href="@{/localitzacions/nou}" class="btn-add">Afegir Nova Seu</a>
+    <a th:href="@{/localitzacions/nou}" class="btn-add">Afegir Nova Localitzacio</a>
 </div>
 
 <main class="vehicle-list-container">
@@ -27,12 +31,14 @@
             <h2 class="vehicle-name" th:text="${l.nom} + ' (' + ${l.CodiPostal} + ')'">SEU</h2>
             <p th:text="${l.adreca}">Adreça</p>
             <p th:text="'Coordenades: ' + ${l.latitud} + ', ' + ${l.longitud}">Coords</p>
-            <p><strong>Agent: </strong> <span th:text="${l.agent.nom}">Agent</span></p>
+            <p><strong>Agent assignat:</strong></p>
+            <p th:text="${l.agent != null ? l.agent.nom : 'Cap agent assignat'}">Nom Agent</p>
             
             <div class="price-and-reserve">
                 <form th:action="@{/localitzacions/disponible}" method="post">
                     <input type="hidden" name="codiPostal" th:value="${l.CodiPostal}">
                     <label>
+                        <!-- El name="estat" ha de coincidir amb el @RequestParam del controlador -->
                         <input type="checkbox" name="estat" th:checked="${l.disponible}" onchange="this.form.submit()">
                         Seu Oberta
                     </label>

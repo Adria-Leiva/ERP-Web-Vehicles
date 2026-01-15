@@ -28,8 +28,9 @@ public class Localitzacio {
     @OneToMany(mappedBy = "localitzacio")
     private List<Vehicle> vehicles;
 
-    @OneToMany(mappedBy = "localitzacio", cascade = CascadeType.ALL)
-    private List<Agent> agents;
+    @OneToOne(optional = false)
+    @JoinColumn(name = "agent_id", nullable = false)
+    private Agent agent;
 
     @Column(nullable = false)
     private Boolean disponible = true;
@@ -72,7 +73,7 @@ public class Localitzacio {
 
     public void setVehicles(List<Vehicle> vehicles) { this.vehicles = vehicles; }
 
-    public List<Agent> getAgents() { return agents; }
-    public void setAgents(Agent agent) { this.agents = (List<Agent>) agent; }
+    public Agent getAgent() { return agent; }
+    public void setAgent(Agent agent) { this.agent = agent; }
 }
  

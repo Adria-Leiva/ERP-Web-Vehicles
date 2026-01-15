@@ -3,6 +3,9 @@ package cat.copernic.demo.controller;
 import cat.copernic.demo.entities.Localitzacio;
 import cat.copernic.demo.repository.AgentRepository;
 import cat.copernic.demo.service.LocalitzacioService;
+
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -43,10 +46,10 @@ public class LocalitzacioController {
         return "localitzacions/form";
     }
 
-    // Toggle availability
     @PostMapping("/disponible")
-    public String canviarEstat(@RequestParam String codiPostal, @RequestParam Boolean estat) {
-        localitzacioService.actualitzarEstat(codiPostal, estat);
+    public String canviarEstat(@RequestParam String codiPostal, @RequestParam(required = false) Boolean estat) {
+        // Si el checkbox està desmarcat, el navegador no envia res (null), així que posem false per defecte
+        localitzacioService.actualitzarEstat(codiPostal, estat != null && estat);
         return "redirect:/localitzacions/gestio";
     }
 
@@ -55,8 +58,10 @@ public class LocalitzacioController {
         try {
             localitzacioService.guardar(localitzacio, agentId);
         } catch (Exception e) {
-            return "redirect:/localitzacions/gestio?error";
+            // Si la base de dades es queixa (ID o Agent repetit), tornem al formulari amb un avís
+            return "redirect:/localitzacions/nou?error=conflict";
         }
         return "redirect:/localitzacions/gestio";
     }
+
 }

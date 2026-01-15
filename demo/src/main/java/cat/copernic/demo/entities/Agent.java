@@ -11,8 +11,7 @@ public class Agent extends Usuari {
     @Column(nullable = false)
     private RolAgent rolAgent;
 
-    @ManyToOne
-    @JoinColumn(name = "localitzacio_id")
+    @OneToOne(mappedBy = "agent", optional = true)
     private Localitzacio localitzacio;
 
     // CONSTRUCTOR
