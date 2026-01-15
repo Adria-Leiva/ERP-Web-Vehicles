@@ -24,3 +24,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cardInput) cardInput.addEventListener('input', (e) => formatCard(e.target));
     if (phoneInput) phoneInput.addEventListener('input', (e) => formatPhone(e.target));
 });
+
+// Estableixo la data mínima per als camps de caducitat (demà)
+document.addEventListener('DOMContentLoaded', () => {
+    // Calculo la data de demà
+    const avui = new Date();
+    const dema = new Date(avui);
+    dema.setDate(avui.getDate() + 1);
+
+    // Li dono format YYYY-MM-DD que és el que accepta l'input date
+    const dataMinima = dema.toISOString().split('T')[0];
+
+    // Aplico la restricció als dos inputs
+    const inputCadLlicencia = document.getElementById('caducitat-llicencia');
+    const inputCadDni = document.getElementById('caducitat-dni');
+
+    if (inputCadLlicencia) inputCadLlicencia.min = dataMinima;
+    if (inputCadDni) inputCadDni.min = dataMinima;
+});
