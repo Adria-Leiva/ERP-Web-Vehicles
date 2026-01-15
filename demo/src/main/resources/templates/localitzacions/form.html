@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Afegir Localització - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
+</head>
+<body>
+
+<div class="form-container-full">
+    <h2>Afegir nova localització</h2>
+
+    <form th:action="@{/localitzacions/guardar}" th:object="${localitzacio}" method="post">
+        <div class="filter-form" style="display: flex; flex-direction: column; align-items: flex-start;">
+                        
+            <label>Codi Postal (ID)</label>
+            <!-- Use CodiPostal with a capital C to match your Entity -->
+            <input type="text" th:field="*{CodiPostal}" placeholder="Ex: 08001" required>
+
+            <label>Nom de la localitzacio</label>
+            <input type="text" th:field="*{nom}" placeholder="Ex: Garatge Central" required>
+
+            <label>Adreça completa</label>
+            <input type="text" th:field="*{adreca}" placeholder="Carrer, número, ciutat..." required>
+
+            <label>Latitud</label>
+            <input type="number" step="any" th:field="*{latitud}" placeholder="Ex: 41.3851">
+
+            <label>Longitud</label>
+            <input type="number" step="any" th:field="*{longitud}" placeholder="Ex: 2.1734">
+
+            <label>Agent Responsable</label>
+            <select name="agentId" required>
+                <option value="">-- Selecciona un agent --</option>
+                <option th:each="a : ${agents}" 
+                        th:value="${a.dni}" 
+                        th:text="${a.dni} + ' - ' + ${a.rolAgent}">
+                </option>
+            </select>
+
+            <div class="form-actions-row">
+                <button type="submit" class="btn-search">Guardar Localitzacion</button>
+                <a th:href="@{/gestioVehicles}" class="modal-btn-cancel" style="text-decoration: none;">Tornar</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
