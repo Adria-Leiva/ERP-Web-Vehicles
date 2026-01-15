@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestió Seus - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="top-row">
+        <div class="app-title">Nothingan Pri</div>
+    </div>
+    <nav class="nav-links-secondary">
+        <a th:href="@{/gestioVehicles}">Tornar a Vehicles</a>
+        <a th:href="@{/localitzacions/gestio}" aria-current="page">Gestió Seus</a>
+    </nav>
+</header>
+
+<div class="actions-bar">
+    <a th:href="@{/localitzacions/nou}" class="btn-add">Afegir Nova Seu</a>
+</div>
+
+<main class="vehicle-list-container">
+    <div class="vehicle-card" th:each="l : ${localitzacions}">
+        <div class="vehicle-details">
+            <h2 class="vehicle-name" th:text="${l.nom} + ' (' + ${l.CodiPostal} + ')'">SEU</h2>
+            <p th:text="${l.adreca}">Adreça</p>
+            <p th:text="'Coordenades: ' + ${l.latitud} + ', ' + ${l.longitud}">Coords</p>
+            <p><strong>Agent: </strong> <span th:text="${l.agent.nom}">Agent</span></p>
+            
+            <div class="price-and-reserve">
+                <form th:action="@{/localitzacions/disponible}" method="post">
+                    <input type="hidden" name="codiPostal" th:value="${l.CodiPostal}">
+                    <label>
+                        <input type="checkbox" name="estat" th:checked="${l.disponible}" onchange="this.form.submit()">
+                        Seu Oberta
+                    </label>
+                </form>
+                <a th:href="@{'/localitzacions/editar/' + ${l.CodiPostal}}" class="btn-edit">Editar Seu</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

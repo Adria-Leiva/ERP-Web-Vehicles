@@ -19,17 +19,44 @@ public class LocalitzacioController {
         this.agentRepository = agentRepository;
     }
 
-    @GetMapping("/nou")
+        @GetMapping("/nou")
     public String novaLocalitzacio(Model model) {
+        // This creates the blank object for the form to fill out
         model.addAttribute("localitzacio", new Localitzacio());
-        // Necessitem els agents per poder-ne triar un!
+        // This provides the agents for the dropdown
         model.addAttribute("agents", agentRepository.findAll());
         return "localitzacions/form";
     }
 
+    // List all locations
+    @GetMapping("/gestio")
+    public String gestioLocalitzacions(Model model) {
+        model.addAttribute("localitzacions", localitzacioService.llistarTotes());
+        return "localitzacions/gestio";
+    }
+
+    // Edit form
+    @GetMapping("/editar/{id}")
+    public String editarLocalitzacio(@PathVariable String id, Model model) {
+        model.addAttribute("localitzacio", localitzacioService.buscarPerId(id));
+        model.addAttribute("agents", agentRepository.findAll());
+        return "localitzacions/form";
+    }
+
+    // Toggle availability
+    @PostMapping("/disponible")
+    public String canviarEstat(@RequestParam String codiPostal, @RequestParam Boolean estat) {
+        localitzacioService.actualitzarEstat(codiPostal, estat);
+        return "redirect:/localitzacions/gestio";
+    }
+
     @PostMapping("/guardar")
     public String guardarLocalitzacio(@ModelAttribute Localitzacio localitzacio, @RequestParam String agentId) {
-        localitzacioService.guardar(localitzacio, agentId);
-        return "redirect:/gestioVehicles"; // Tornem al hub principal
+        try {
+            localitzacioService.guardar(localitzacio, agentId);
+        } catch (Exception e) {
+            return "redirect:/localitzacions/gestio?error";
+        }
+        return "redirect:/localitzacions/gestio";
     }
 }

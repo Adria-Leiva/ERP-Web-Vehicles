@@ -14,8 +14,9 @@
         <div class="filter-form" style="display: flex; flex-direction: column; align-items: flex-start;">
                         
             <label>Codi Postal (ID)</label>
-            <!-- Use CodiPostal with a capital C to match your Entity -->
-            <input type="text" th:field="*{CodiPostal}" placeholder="Ex: 08001" required>
+            <input type="text" th:field="*{CodiPostal}" 
+                th:readonly="${localitzacio.CodiPostal != null}" 
+                placeholder="Ex: 08001" required>
 
             <label>Nom de la localitzacio</label>
             <input type="text" th:field="*{nom}" placeholder="Ex: Garatge Central" required>

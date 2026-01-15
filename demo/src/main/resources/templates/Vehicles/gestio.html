@@ -22,6 +22,7 @@
         <a href="/gestioIncidencies">Gestió Incidències</a>
         <a href="/gestioReserves">Gestió Reserves</a>
         <a th:href="@{/gestioVehicles}" aria-current="page">Gestió Vehicles</a>
+        <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
     </nav>
 </header>
 
@@ -67,7 +68,6 @@
 
 <div class="actions-bar">
     <a th:href="@{/vehicles/nou}" class="btn-add">Afegir vehicle</a>
-    <a th:href="@{/localitzacions/nou}" class="btn-edit" style="text-decoration:none; margin-left:10px;">Gestionar Localitzacions</a>
 </div>
 
 <main class="vehicle-list-container">

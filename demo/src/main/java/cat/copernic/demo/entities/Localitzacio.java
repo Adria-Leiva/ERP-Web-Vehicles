@@ -28,10 +28,11 @@ public class Localitzacio {
     @OneToMany(mappedBy = "localitzacio")
     private List<Vehicle> vehicles;
 
-    // Una localització ha de tenir un agent assignat
-    @OneToOne(optional = false)
-    @JoinColumn(name = "agent_id")
-    private Agent agent;
+    @OneToMany(mappedBy = "localitzacio", cascade = CascadeType.ALL)
+    private List<Agent> agents;
+
+    @Column(nullable = false)
+    private Boolean disponible = true;
 
     public Localitzacio() {}
 
@@ -43,6 +44,9 @@ public class Localitzacio {
         this.longitud = longitud;
     }
 
+    // Getter and Setter
+    public Boolean getDisponible() { return disponible; }
+    public void setDisponible(Boolean disponible) { this.disponible = disponible; }
 
     public String getCodiPostal() { return CodiPostal; }
 
@@ -68,8 +72,7 @@ public class Localitzacio {
 
     public void setVehicles(List<Vehicle> vehicles) { this.vehicles = vehicles; }
 
-    public Agent getAgent() { return agent; }
-    public void setAgent(Agent agent) { this.agent = agent; }
-
+    public List<Agent> getAgents() { return agents; }
+    public void setAgents(Agent agent) { this.agents = (List<Agent>) agent; }
 }
  
