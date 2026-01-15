@@ -26,6 +26,9 @@ public class Vehicle {
     @Column(nullable = false)
     private int kilometratge;
 
+    @Column(nullable = false)
+    private String tipus;
+
     @Lob
     @Column(nullable = false, columnDefinition = "TEXT")
     private String descripcio;
@@ -140,4 +143,6 @@ public class Vehicle {
     public void setIncidencies(List<Incidencia> incidencies) {
         this.incidencies = incidencies;
     }
+    public String getTipus() { return tipus; }
+    public void setTipus(String tipus) { this.tipus = tipus; }
 }

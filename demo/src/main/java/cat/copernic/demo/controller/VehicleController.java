@@ -29,8 +29,20 @@ public class VehicleController {
 
     // THE MAIN HUB: Matches your teammates' links exactly
     @GetMapping("/gestioVehicles")
-    public String gestioVehicles(Model model) {
-        model.addAttribute("vehicles", vehicleService.llistarVehicles());
+    public String gestioVehicles(
+            @RequestParam(required = false) String localitzacioId,
+            @RequestParam(required = false) String matricula,
+            @RequestParam(required = false) Boolean disponible,
+            @RequestParam(required = false) String tipusVehicle,
+            @RequestParam(required = false) Integer puntuacioMinima,
+            Model model) {
+
+        // Si tots els filtres estan buits, llistem tot; si no, filtrem.
+        List<Vehicle> vehicles = vehicleService.filtrarVehicles(
+            localitzacioId, matricula, disponible, tipusVehicle, puntuacioMinima
+        );
+
+        model.addAttribute("vehicles", vehicles);
         model.addAttribute("localitzacions", localitzacioRepository.findAll());
         return "vehicles/gestio";
     }

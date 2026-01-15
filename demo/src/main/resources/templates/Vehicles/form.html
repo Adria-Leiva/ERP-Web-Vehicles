@@ -54,13 +54,27 @@
                 </option>
             </select>
 
+            <label>Tipus de Vehicle</label>
+            <select th:field="*{tipus}" required>
+                <option value="City">City / Turisme</option>
+                <option value="SUV">SUV</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Electric">Electric</option>
+                <option value="Van">Furgoneta</option>
+                <option value="Pickup">Pickup</option>
+                <option value="Offroad">Offroad</option>
+                <option value="Tank">Carro de combate</option>
+            </select>
+
             <label>Foto del vehicle</label>
             <input type="file" name="fotoFile" accept="image/*">
 
+            <!-- redirect back -->
             <div class="form-actions-row">
-                <button type="submit" class="btn-search" style="background-color: var(--color-medium-green-border);">Guardar vehicle</button>
-                <a th:href="@{/vehicles/gestio}" class="modal-btn-cancel" style="text-decoration: none; display: inline-block; padding: 10px 15px;">Cancel·lar</a>
+                <button type="submit" class="btn-search">Guardar vehicle</button>
+                <a th:href="@{/gestioVehicles}" class="modal-btn-cancel" style="text-decoration: none; display: inline-block; padding: 10px 15px;">Cancel·lar</a>
             </div>
+
         </div>
     </form>
 </div>
