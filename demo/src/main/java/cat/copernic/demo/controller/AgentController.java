@@ -30,6 +30,7 @@ public class AgentController {
         this.agentService = agentService;
         this.clientService = clientService;
         this.localitzacioService = localitzacioService;
+this.usuariService = usuariService;
     }
 
 

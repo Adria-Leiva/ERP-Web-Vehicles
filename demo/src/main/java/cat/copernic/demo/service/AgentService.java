@@ -2,6 +2,7 @@ package cat.copernic.demo.service;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Localitzacio;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.AgentRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
