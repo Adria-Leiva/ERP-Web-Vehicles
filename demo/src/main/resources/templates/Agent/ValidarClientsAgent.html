@@ -128,8 +128,8 @@
 
                     <!-- Rol client, revisar si cal -->
                     <!--<div>
-                        <label for="new_rolAgent">Rol:</label>
-                        <select id="new_rolAgent" th:field="*{rol}" required>
+                        <label for="new_rol">Rol:</label>
+                        <select id="new_rol" th:field="*{rol}" required>
                             <option th:each="rol : ${T(cat.copernic.demo.entities.Client.Rol)}" 
                                     th:value="${rol}" 
                                     th:text="${rol}">Rol</option>
@@ -260,7 +260,7 @@
                         <!-- mirar com assignar rol client
                          <div>
                             <label for="editRolInput">Rol:</label>
-                            <select id="editRolInput" name="rolAgent" required>
+                            <select id="editRolInput" name="rol" required>
                                 <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}"
                                         th:value="${rol}" th:text="${rol}"></option>
                             </select>

@@ -107,19 +107,14 @@ public class AgentController {
     }
 
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam("localitzacio") String codiPostal) {
+    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam(value = "localitzacio", required = false) String codiPostal) {
         agentService.saveAgent(agent, codiPostal);
         return "redirect:/gestioAgents";
     }
 
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute Agent agent) {
-        // Busco l'usuari pel DNI de l'agent que m'arriba del formulari
-        Usuari usuariAmbRol = usuariService.findById(agent.getDni()); 
-        
-        // Passo l'agent i l'usuari trobat al service
-        agentService.updateAgent(agent.getDni(), agent, usuariAmbRol);
-        
+        agentService.updateAgent(agent.getDni(), agent);
         return "redirect:/gestioAgents";
     }
 

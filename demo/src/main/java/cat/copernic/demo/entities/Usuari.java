@@ -57,7 +57,7 @@ public class Usuari {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Rol rol = Rol.NO_REGISTRAT; // NO_REGISTRAT, CLIENT, AGENT, ADMIN
+    private Rol rol; // NO_REGISTRAT, CLIENT, AGENT, ADMIN
     
     // Constructor vacío
     public Usuari() {}

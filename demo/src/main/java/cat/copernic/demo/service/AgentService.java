@@ -41,12 +41,12 @@ public class AgentService {
     }
 
     // RF12: Modificació d'agent
-    public void updateAgent(String dni, Agent agentData, Usuari rol) {
+    public void updateAgent(String dni, Agent agentData) {
         agentRepository.findByDni(dni).ifPresent(agent -> {
             // Actualizo los datos básicos del agente
             agent.setNom(agentData.getNom());
             agent.setEmail(agentData.getEmail());
-            agent.setRol(rol.getRol());
+            agent.setRol(agentData.getRol());   // <-- ahora sí usamos el rol del formulario
             
             // Actualiza la contraseña solo si no está vacía
             if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
