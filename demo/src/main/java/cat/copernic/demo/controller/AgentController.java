@@ -26,7 +26,7 @@ public class AgentController {
     private final LocalitzacioService localitzacioService;
     private final UsuariService usuariService;
 
-    public AgentController(AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService) {
+    public AgentController(AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService, UsuariService usuariService) {
         this.agentService = agentService;
         this.clientService = clientService;
         this.localitzacioService = localitzacioService;
