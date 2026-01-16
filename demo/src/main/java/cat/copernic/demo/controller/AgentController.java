@@ -6,6 +6,7 @@ import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.service.AgentService;
 
 import cat.copernic.demo.service.ClientService;
+import cat.copernic.demo.service.LocalitzacioService;
 import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.entities.Vehicle;
 
@@ -22,12 +23,13 @@ public class AgentController {
 
     private final AgentService agentService;
     private final ClientService clientService;
+    private final LocalitzacioService localitzacioService;
     private final UsuariService usuariService;
 
-    public AgentController(AgentService agentService, ClientService clientService, UsuariService usuariService) {
+    public AgentController(AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService) {
         this.agentService = agentService;
         this.clientService = clientService;
-        this.usuariService = usuariService;
+        this.localitzacioService = localitzacioService;
     }
 
 
@@ -47,9 +49,13 @@ public class AgentController {
         else {
             agents = agentService.findAgentsByDni(dni);
         }
-        
+
         model.addAttribute("agents", agents);
         model.addAttribute("agentNou", new Agent());
+
+        // Afegir llista de localitzacions disponibles
+        model.addAttribute("localitzacions", localitzacioService.llistarTotes());
+
         return "Agent/GestioAgentsAdmin";
     }
 
@@ -98,33 +104,11 @@ public class AgentController {
     public String showGestioReserves() {
         return "GestioReservesAdmin"; 
     }
-    
-    @GetMapping("/gestioVehicles")
-    public String showGestioVehicles(Model model) {
-        carregarVehiclesDeProva(model);
-        return "Vehicles/gestio"; 
-    }
-
-    private void carregarVehiclesDeProva(Model model) {
-        List<Vehicle> llista = new ArrayList<>();
-
-        Vehicle v1 = new Vehicle();
-        v1.setMatricula("1234-BBB");
-        v1.setModel("TOYOTA COROLLA");
-        v1.setPuntuacio(9);
-        v1.setPreu(45); 
-        v1.setDescripcio("Un cotxe fantàstic per a la ciutat.");
-
-        llista.add(v1);
-
-        model.addAttribute("vehicles", llista);
-    }
 
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute Agent agent) {
-        agentService.saveAgent(agent);
+    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam("localitzacio") String codiPostal) {
+        agentService.saveAgent(agent, codiPostal);
         return "redirect:/gestioAgents";
-
     }
 
     @PostMapping("/agents/guardarEdicio")

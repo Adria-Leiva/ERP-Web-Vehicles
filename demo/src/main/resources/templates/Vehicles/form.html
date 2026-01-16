@@ -3,54 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <title>Afegir Vehicle</title>
-
+    <!-- Make sure this path matches your static folder structure! -->
     <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
 </head>
 <body>
 
-<h2>Afegir nou vehicle</h2>
+<div class="form-container-full">
+    <h2>Afegir nou vehicle</h2>
 
-<form th:action="@{/vehicles/guardar}"
-      th:object="${vehicle}"
-      method="post"
-      enctype="multipart/form-data">
+    <!-- Error Message Alert -->
+    <div th:if="${param.error}" class="alert-success" style="background-color: #f3b7b7; color: #721c24; border-color: #f5c6cb; margin-bottom: 20px;">
+        Error: No s'ha pogut guardar el vehicle. Revisa si la matrícula ja existeix o si falta la localització.
+    </div>
 
-    <label>Matrícula</label>
-    <input type="text" th:field="*{matricula}" required>
+    <form th:action="@{/vehicles/guardar}"
+          th:object="${vehicle}"
+          method="post"
+          enctype="multipart/form-data">
 
-    <label>Model</label>
-    <input type="text" th:field="*{model}" required>
+        <div class="filter-form" style="display: flex; flex-direction: column; align-items: flex-start;">
+            <label>Matrícula</label>
+            <input type="text" th:field="*{matricula}" placeholder="Ex: 1234BBB" required>
 
-    <label>Descripció</label>
-    <textarea th:field="*{descripcio}" required></textarea>
+            <label>Model</label>
+            <input type="text" th:field="*{model}" placeholder="Ex: Toyota Corolla" required>
 
-    <label>Preu (€)</label>
-    <input type="number" step="0.01" th:field="*{preu}" required>
+            <label>Descripció</label>
+            <textarea th:field="*{descripcio}" rows="3" placeholder="Detalls del vehicle..." required></textarea>
 
-    <label>Puntuació</label>
-    <input type="number" min="0" max="10" th:field="*{puntuacio}" required>
+            <div style="display: flex; gap: 20px; width: 100%;">
+                <div style="flex: 1;">
+                    <label>Preu (€)</label>
+                    <input type="number" step="0.01" th:field="*{preu}" required>
+                </div>
+                <div style="flex: 1;">
+                    <label>Puntuació</label>
+                    <input type="number" min="0" max="10" th:field="*{puntuacio}" required>
+                </div>
+            </div>
 
-    <label>Kilometratge</label>
-    <input type="number" th:field="*{kilometratge}" required>
+            <label>Kilometratge</label>
+            <input type="number" th:field="*{kilometratge}" required>
 
-    <label>Localització</label>
-    <select name="localitzacioId" required>
-        <option value="">-- Selecciona --</option>
-        <option th:each="l : ${localitzacions}"
-                th:value="${l.id}"
-                th:text="${l.nom}">
-        </option>
-    </select>
+            <label>Localització</label>
+            <select name="localitzacioId" required>
+                <option value="">-- Selecciona --</option>
+                <option th:each="l : ${localitzacions}"
+                        th:value="${l.CodiPostal}"
+                        th:text="${l.nom}">
+                </option>
+            </select>
 
-    <label>Foto del vehicle</label>
-    <input type="file" name="fotoFile" accept="image/*">
+            <label>Tipus de Vehicle</label>
+            <select th:field="*{tipus}" required>
+                <option value="City">City / Turisme</option>
+                <option value="SUV">SUV</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Electric">Electric</option>
+                <option value="Van">Furgoneta</option>
+                <option value="Pickup">Pickup</option>
+                <option value="Offroad">Offroad</option>
+                <option value="Tank">Carro de combate</option>
+            </select>
 
-    <br><br>
+            <label>Foto del vehicle</label>
+            <input type="file" name="fotoFile" accept="image/*">
 
-    <button type="submit">Guardar vehicle</button>
-    <a href="/vehicles/gestio">Cancel·lar</a>
+            <!-- redirect back -->
+            <div class="form-actions-row">
+                <button type="submit" class="btn-search">Guardar vehicle</button>
+                <a th:href="@{/gestioVehicles}" class="modal-btn-cancel" style="text-decoration: none; display: inline-block; padding: 10px 15px;">Cancel·lar</a>
+            </div>
 
-</form>
+        </div>
+    </form>
+</div>
 
 </body>
 </html>

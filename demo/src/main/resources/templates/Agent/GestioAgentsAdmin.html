@@ -32,6 +32,7 @@
             <a th:href="@{/gestioIncidencies}">Gestió Incidències</a>
             <a th:href="@{/gestioReserves}">Gestió Reserves</a>
             <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
+            <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
         </nav>
 
     </header>
@@ -150,7 +151,7 @@
                             <li th:text="|DNI: ${agent.dni}|">DNI: 00000000A</li>
                             <li th:text="|Email: ${agent.email}|">Email: agent@empresa.com</li>
                             <li th:text="|Rol: ${agent.rol.name()}|">Rol: Agent/Admin</li>
-                            <li>Localització: Pendent de dades</li>
+                            <li th:text="'Localització: ' + ${agent.localitzacio != null ? agent.localitzacio.nom : 'Pendent de dades'}">Localització: Pendent de dades</li>
                         </ul>
                     </div>
                 </div>

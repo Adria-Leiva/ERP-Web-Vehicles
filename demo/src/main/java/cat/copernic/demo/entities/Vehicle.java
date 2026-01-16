@@ -1,21 +1,8 @@
-
 package cat.copernic.demo.entities;
 
-
 import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
-import jakarta.persistence.Basic;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "vehicles")
@@ -31,7 +18,7 @@ public class Vehicle {
     private double preu;
 
     @Column(nullable = false)
-    private int puntuacio;
+    private int puntuacio; 
 
     @Column(nullable = false)
     private String model;
@@ -39,22 +26,26 @@ public class Vehicle {
     @Column(nullable = false)
     private int kilometratge;
 
-    @Lob
     @Column(nullable = false)
+    private String tipus;
+
+    @Lob
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String descripcio;
 
     @Lob
     @Basic(fetch = FetchType.LAZY)
-    @Column(nullable = true)
+    /* We upgraded this to LONGBLOB so your 5MB photos actually fit! */
+    @Column(nullable = true, columnDefinition = "LONGBLOB")
     private byte[] fotoVehicle;
 
     // Relacions
     @JsonIgnore
-    @OneToMany(mappedBy = "vehicle")
+    @OneToMany(mappedBy = "vehicle", cascade = CascadeType.ALL)
     private List<Reserva> reserves;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "vehicle")
+    @OneToMany(mappedBy = "vehicle", cascade = CascadeType.ALL)
     private List<Incidencia> incidencies;
 
     @ManyToOne(optional = false)
@@ -93,8 +84,8 @@ public class Vehicle {
         return puntuacio;
     }
 
-    public void setPuntuacio(double puntuacio) {
-        this.puntuacio = (int) puntuacio;
+    public void setPuntuacio(int puntuacio) {
+        this.puntuacio = puntuacio;
     }
 
     public String getModel() {
@@ -121,11 +112,11 @@ public class Vehicle {
         this.descripcio = descripcio;
     }
 
-    public byte[] getFoto() {
+    public byte[] getFotoVehicle() {
         return fotoVehicle;
     }
 
-    public void setFoto(byte[] fotoVehicle) {
+    public void setFotoVehicle(byte[] fotoVehicle) {
         this.fotoVehicle = fotoVehicle;
     }
 
@@ -137,5 +128,21 @@ public class Vehicle {
         this.localitzacio = localitzacio;
     }
 
+    public List<Reserva> getReserves() {
+        return reserves;
+    }
 
+    public void setReserves(List<Reserva> reserves) {
+        this.reserves = reserves;
+    }
+
+    public List<Incidencia> getIncidencies() {
+        return incidencies;
+    }
+
+    public void setIncidencies(List<Incidencia> incidencies) {
+        this.incidencies = incidencies;
+    }
+    public String getTipus() { return tipus; }
+    public void setTipus(String tipus) { this.tipus = tipus; }
 }
