@@ -14,6 +14,8 @@
 
             <div class="form-section">
                 <form th:action="@{/finalitzarRegistre}" method="post">
+                    <input type="hidden" name="dni" th:value="${usuari.dni}"/>
+                    
                     <div class="grid-container">
                         <div class="column">
                             <div class="field-wrapper">

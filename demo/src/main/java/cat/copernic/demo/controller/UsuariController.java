@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -33,15 +34,20 @@ public class UsuariController {
 
     //PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO
     @PostMapping("/validar-primer-pas")
-    public String processaPrimerPas(@ModelAttribute Usuari usuari, HttpSession session) {
-        session.setAttribute("usuariEnRegistre", usuari);
-
+    public String processaPrimerPas(@ModelAttribute Usuari usuari, RedirectAttributes redirectAttrs) throws Exception {
+        usuariService.registrarUsuari(usuari);
+        redirectAttrs.addAttribute("dni", usuari.getDni()); // enviar com a param GET
         return "redirect:/infoRegister";
     }
 
     // PÀGINA SECUNDARIA D'INFO
     @GetMapping("/infoRegister")
-    public String mostraInfoRegister() {
+    public String mostraInfoRegister(HttpSession session, Model model) {
+        String dni = (String) session.getAttribute("dni");
+        
+        Usuari usuari = usuariService.findById(dni);    // Recuperar l'usuari ja creat
+        model.addAttribute("usuari", usuari);           // Fer servir ${usuari.dni} al hidden input
+
         return "Usuari/infoRegister";
     }
 
