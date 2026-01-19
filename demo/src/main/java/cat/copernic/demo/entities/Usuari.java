@@ -1,6 +1,7 @@
 package cat.copernic.demo.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "usuaris")
@@ -23,6 +24,13 @@ public class Usuari {
 
     @Column(nullable = false)
     private String password;
+
+    @Pattern( //es per aplicar una regex que validi el format del telefon
+        regexp = "^[0-9]{9}$",
+        message = "El teléfono debe tener 9 dígitos"
+    )
+    @Column(nullable = false)
+    private String telefon;
 
     @Column
     private String rol; // CLIENT, AGENT, ADMIN
@@ -48,4 +56,6 @@ public class Usuari {
 
     public String getRol() { return rol; }
     public void setRol(String rol) { this.rol = rol; }
+    public String getTelefon() { return telefon; }
+    public void setTelefon(String telefon) { this.telefon = telefon; }
 }

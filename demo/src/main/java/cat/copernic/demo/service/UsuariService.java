@@ -4,6 +4,7 @@ import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.UsuariRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -38,5 +39,27 @@ public class UsuariService {
     /** Eliminar usuari */
     public void delete(String id) {
         usuariRepository.deleteById(id);
+    }
+
+    public List<Usuari> buscarUsuaris(String apellido, String email, String telefono) {
+        
+        List<Usuari> Usuaris = usuariRepository.buscarPorEmailYTelefono(email, telefono);
+
+        
+        if (apellido == null || apellido.isBlank()) {
+            return Usuaris;
+        }
+
+        
+        List<Usuari> filtrados = new ArrayList<>();
+        for (Usuari u : Usuaris) {
+            String[] partes = u.getNom().trim().split("\\s+");
+            String apellidoPrincipal = partes[partes.length - 2] + " " + partes[partes.length - 1];  
+            if (apellidoPrincipal.toLowerCase().contains(apellido.toLowerCase())) {
+                filtrados.add(u);
+            }
+        }
+
+        return filtrados;
     }
 }

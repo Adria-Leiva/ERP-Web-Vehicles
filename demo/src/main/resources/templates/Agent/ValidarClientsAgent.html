@@ -43,31 +43,45 @@
         
         <!-- =========   FORMULARI DE CERCA   ========= -->
         <!-- Formulari per filtrar agents per nom, DNI o localització -->
-        <div class="search-form-agent">
+        <form class="search-form-agent"
+                        th:action="@{/agent/clients/buscar}"
+                        method="get">
 
-            <div class="input-group">
-                <label for="searchNom">Nom Client</label>
-                <input type="text" id="searchNom" name="nomClient" placeholder="Ex: Alex Garcia Martinez">
-            </div>
+                        <div class="input-group">
+                            <label for="searchNom">Nom Client</label>
+                            <input type="text"
+                                id="searchNom"
+                                name="cognom"
+                                placeholder="Ex: Pau Garcia Martinez">
+                        </div>
 
-            <div class="input-group">
-                <label for="searchDni">DNI</label>
-                <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
-            </div>
+                        <div class="input-group">
+                            <label for="searchDni">Email</label>
+                            <input type="text"
+                                id="searchDni"
+                                name="email"
+                                placeholder="Ex: client@email.com">
+                        </div>
 
-            <!-- Borrar abans de fer push
-            <div class="input-group">
-                <label for="searchLocalitzacio">Localització</label>
-                <input type="text" id="searchLocalitzacio" name="localitzacio" placeholder="Ex: Eivissa">
-            </div>-->
+                        <div class="input-group">
+                            <label for="searchTelefon">Telèfon</label>
+                            <input type="text"
+                                id="searchTelefon"
+                                name="telefon"
+                                placeholder="Ex: 600123456">
+                        </div>
 
-            <!-- Botó per executar la cerca -->
-            <button type="button" class="btn-search">Buscar</button>
-            
-            <!-- Botó per mostrar el formulari d'alta d'client -->
-            <button type="button" class="btn-add-agent" id="toggleAddClient">Afegir Client</button>
+                        <!-- Botó que ENVÍA el formulario -->
+                        <button type="submit" class="btn-search">Buscar</button>
 
-        </div>
+                        <!-- Botó que NO envía el formulario -->
+                        <button type="button"
+                                class="btn-add-agent"
+                                id="toggleAddClient">
+                            Afegir Client
+                        </button>
+
+        </form>
 
 
         <!-- =========   FORMULARI NOU CLIENT   ========= -->
@@ -126,15 +140,17 @@
                             placeholder="Mín. 8 ctrs: Maj, min, num"/>
                     </div>
 
-                    <!-- Rol client, revisar si cal -->
-                    <!--<div>
-                        <label for="new_rolAgent">Rol:</label>
-                        <select id="new_rolAgent" th:field="*{rol}" required>
-                            <option th:each="rol : ${T(cat.copernic.demo.entities.Client.Rol)}" 
-                                    th:value="${rol}" 
-                                    th:text="${rol}">Rol</option>
-                        </select>
-                    </div>-->
+                    <!-- Telefon-->
+                    <div>
+                        <label for="telefon">Telèfon:</label>
+                        <input type="text"
+                            id="telefon"
+                            th:field="*{telefon}"
+                            required
+                            pattern="[0-9]{9}"
+                            title="Telèfon invàlid. Ha de tenir 9 dígits, opcional +34 al principi"
+                            placeholder="Ex: 612345678"/>
+                    </div>
 
                 </div>
                 

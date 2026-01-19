@@ -1,10 +1,29 @@
 package cat.copernic.demo.repository;
 
 import cat.copernic.demo.entities.Usuari;
+
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface UsuariRepository extends JpaRepository<Usuari, String> {
 
     Usuari findByEmail(String email);
+
+    @Query("""
+    SELECT u FROM Usuari u
+    WHERE (:email IS NULL OR LOWER(u.email) LIKE LOWER(CONCAT('%', :email, '%')))
+      AND (:telefon IS NULL OR u.telefon LIKE CONCAT('%', :telefon, '%'))
+    """)
+    List<Usuari> buscarPorEmailYTelefono(
+        @Param("email") String email,
+        @Param("telefon") String telefon
+);
+
+  
+    boolean existsByDni(String dni);
+    boolean existsByEmail(String email);
 
 }
