@@ -34,8 +34,8 @@ public class UsuariService {
     
     // Registrar un nou usuari amb validació d'email duplicat
     public Usuari registrarUsuari(Usuari usuari) throws Exception {
-        // Comprovar si l'email ja està registrat
-        if (usuariRepository.findByEmail(usuari.getEmail()) != null) {
+
+        if (usuariRepository.findByEmail(usuari.getEmail()) != null) { // Comprovar si l'email ja està registrat
             throw new Exception("Aquest email ja està registrat");
         }
 

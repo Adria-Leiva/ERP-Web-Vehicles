@@ -37,6 +37,16 @@
                             title="Mín. 8 caràcters: ha d'incloure majúscules, minúscules i números"
                             required>
                     </div>
+                            
+                    <div class="field-wrapper">
+                        <label>DNI</label>
+                        <input type="text" 
+                            name="dni" 
+                            placeholder="12345678X" 
+                            pattern="[0-9]{8}[A-Z]" 
+                            title="8 números i 1 lletra majúscula" 
+                            required maxlength="9">
+                    </div>
 
                     <div class="button-wrapper">
                         <button type="submit" class="btn-black">CONTINUAR</button>

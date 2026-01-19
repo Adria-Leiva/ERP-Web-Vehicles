@@ -15,8 +15,12 @@ import jakarta.validation.constraints.NotBlank;
 public class Usuari {
 
     @Id
-    @Column(nullable = true, unique = true)
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+
+    @Column(unique = true)
     private String dni;
+
 
     @Column(nullable = true)
     private String nom;

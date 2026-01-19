@@ -234,3 +234,38 @@
     flex-direction: column;
     justify-content: space-between;
 }
+
+/* Estilos específicos para el mensaje de registro */
+.registration-message {
+    width: 100%;
+}
+
+.registration-message .greeting {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #000000;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.registration-message p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #333333;
+    font-size: 0.95rem;
+}
+
+.registration-message .signature {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    font-style: italic;
+    color: #555555;
+    font-size: 0.9rem;
+}
+
+.registration-message strong {
+    font-weight: 800;
+    color: #000000;
+}
