@@ -2,6 +2,7 @@ package cat.copernic.demo.TestsRepository;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Localitzacio;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.AgentRepository;
 import cat.copernic.demo.repository.LocalitzacioRepository;
 import org.junit.jupiter.api.Test;
@@ -36,7 +37,7 @@ class LocalitzacioRepositoryTest {
         //agent.setCognoms("Garcia");
         agent.setEmail("agent@test.com");
         agent.setPassword("1234");
-        agent.setRolAgent(Agent.RolAgent.AGENT);
+        agent.setRol(Usuari.Rol.AGENT);
         agent = agentRepo.save(agent); // Persistimos primero Agent
 
         // === CREATE Localitzacio ===

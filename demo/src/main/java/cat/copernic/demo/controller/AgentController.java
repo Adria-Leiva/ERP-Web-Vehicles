@@ -2,9 +2,11 @@ package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.service.AgentService;
 
 import cat.copernic.demo.service.ClientService;
+import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.entities.Vehicle;
 
 import org.springframework.stereotype.Controller;
@@ -20,10 +22,14 @@ public class AgentController {
 
     private final AgentService agentService;
     private final ClientService clientService;
+    private final UsuariService usuariService;
 
-    public AgentController(AgentService agentService, ClientService clientService) {
+    public AgentController(AgentService agentService, ClientService clientService,
+        UsuariService usuariService
+    ) {
         this.agentService = agentService;
         this.clientService = clientService;
+        this.usuariService = usuariService;
     }
 
 
@@ -51,16 +57,21 @@ public class AgentController {
 
     
     @GetMapping("/validarClients")
-    public String showValidarClients(@RequestPart(required = false) String nom, @RequestPart(required = false) String dni,
+    public String showValidarClients(@RequestParam(required = false) String nom, @RequestParam(required = false) String email,
+    @RequestParam(required = false) String telefon,
     Model model) {
         // Obtén la llista de tots els clients
         //List<Client> clients = clientService.obtenirTotsElsClients(); 
 
-        //obtenir clients segons filtres
-        List<Client> clients = clientService.buscarClients(nom, dni);
-        
+        try {
+        List<Usuari> clients = usuariService.buscarUsuarisFiltres(nom, email, telefon);
         model.addAttribute("clients", clients);
-        model.addAttribute("clientNou", new Client());
+        model.addAttribute("clientNou", new Usuari());
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("clients", new ArrayList<>()); // lista vacía
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("clientNou", new Usuari());
+        }
         return "Agent/ValidarClientsAgent"; 
     }
 

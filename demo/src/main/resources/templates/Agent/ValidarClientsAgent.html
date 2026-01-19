@@ -45,16 +45,35 @@
         <form th:action="@{/validarClients}" method="get" class="search-form-agent">
 
             <div class="input-group">
-                <label for="searchNom">Nom Client</label>
-                <input type="text" id="searchNom" name="nom" placeholder="Ex: Alex Garcia Martinez">
+                <label for="Nom">Nom Client</label>
+                <input type="text" 
+                       id="searchNom" 
+                       name="nom"
+                       pattern="^[A-Za-zÀ-ÿ\s'-]{2,50}$" 
+                       placeholder="Ex: Alex Garcia Martinez"
+                       title="Introdueix només lletres, espais, guions o apòstrofs">
             </div>
 
             <div class="input-group">
-                <label for="searchDni">DNI</label>
-                <input type="text" id="searchDni" name="dni" placeholder="Ex: 00000000F">
+                <label for="email">Email</label>
+                <input type="email" 
+                id="searchEmail" 
+                name="email" 
+                pattern="^[a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]*\.[a-zA-Z]{2,}$"
+                placeholder="Ex: exemple@correu.com">
+            </div>
+
+            <div class="input-group">
+                <label for="Telefon">Telèfon</label>
+                <input type="text" 
+                id="searchTelefon" 
+                name="telefon" 
+                pattern="^[0-9]{9}$"
+                placeholder="Ex: 123456789">
             </div>
 
             <button type="submit" class="btn-search">Buscar</button>
+            <div th:if="${error != null}" style="color: red;" th:text="${error}"></div>
             
             <button type="button" class="btn-add-agent" id="toggleAddClient">Afegir Client</button>
 
@@ -66,7 +85,10 @@
         <div id="newClientCard" class="new-agent-form-card">
             <h3>Dades del Nou Client</h3>
 
-            <form th:action="@{/agent/clients/afegir}" th:object="${clientNou}" method="post">
+            <form th:action="@{/agent/clients/afegir}" th:object="${clientNou}" method="post" novalidate>
+                <div th:if="${error}" class="error-msg">
+                    <p th:text="${error}"></p>
+                </div>
                 <div class="form-grid">
                     
                     <!-- DNI de l'agent -->
@@ -95,7 +117,7 @@
                     
                     <!-- Email -->
                     <div>
-                        <label for="new_email">Email (Usuari):</label>
+                        <label for="new_email">Email:</label>
                         <input type="email" 
                             id="new_email" 
                             th:field="*{email}" 
@@ -116,16 +138,18 @@
                             title="Mínim 8 caràcters, amb almenys una majúscula, una minúscula i un número"
                             placeholder="Mín. 8 ctrs: Maj, min, num"/>
                     </div>
-
-                    <!-- Rol client, revisar si cal -->
-                    <!--<div>
-                        <label for="new_rolAgent">Rol:</label>
-                        <select id="new_rolAgent" th:field="*{rol}" required>
-                            <option th:each="rol : ${T(cat.copernic.demo.entities.Client.Rol)}" 
-                                    th:value="${rol}" 
-                                    th:text="${rol}">Rol</option>
-                        </select>
-                    </div>-->
+                    <div>
+                        <label for="Telefon">Telefon:</label>
+                        <input type="text" 
+                            id="new_telefon" 
+                            th:field="*{telefon}" 
+                            required
+                            name="telefon" 
+                            pattern="^^\+?[0-9\s\-().]{7,20}$"
+                            title="Introdueïx un telefon de 9 digits numerics."
+                            placeholder="Ex: 123456789">
+                            
+                    </div>
 
                 </div>
                 
@@ -153,8 +177,7 @@
                         <ul>
                             <li th:text="|DNI: ${client.dni}|">DNI: 00000000A</li>
                             <li th:text="|Email: ${client.email}|">Email: client@domini.cat</li>
-                            <!-- <li th:text="|Rol: ${client.rolClient.name()}|">Rol: Client</li> -->
-                            <li>Localització: Pendent de dades</li>
+                            <li th:text="|Telefon: ${client.telefon}|">Telefon </li>
                         </ul>
                     </div>
                 </div>

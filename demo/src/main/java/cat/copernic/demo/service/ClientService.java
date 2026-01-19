@@ -3,6 +3,7 @@ package cat.copernic.demo.service;
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.ClientRepository;
 import cat.copernic.demo.repository.ReservaRepository;
@@ -107,7 +108,7 @@ public class ClientService {
         
         // IMPORTANTE: Solo actualizamos el rol si recibimos uno nuevo.
         // Si viene null (desde la modal), mantenemos el que ya tenía en la BD.
-        if (clientData.getRol() != null && !clientData.getRol().isEmpty()) {
+        if (clientData.getRol() != null ) {
             client.setRol(clientData.getRol());
         }
         
@@ -128,7 +129,7 @@ public class ClientService {
     public void validarClient(String dni) {
     clientRepository.findByDni(dni).ifPresent(client -> {
         // 1. Assignem rol de CLIENT ja registrat
-        client.setRol("CLIENT");
+        client.setRol(Usuari.Rol.CLIENT);
         
         // 2. Blindamos campos obligatorios que podrían estar nulos
         if (client.getNom() == null) client.setNom("");

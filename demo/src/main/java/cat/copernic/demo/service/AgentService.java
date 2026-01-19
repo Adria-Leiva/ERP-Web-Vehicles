@@ -32,7 +32,7 @@ public class AgentService {
         agentRepository.findByDni(dni).ifPresent(agent -> {
             agent.setNom(agentData.getNom());
             agent.setEmail(agentData.getEmail());
-            agent.setRolAgent(agentData.getRolAgent());
+            agent.setRol(agentData.getRol());
             
             // Actualiza la contraseña solo si no está vacía
             if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {

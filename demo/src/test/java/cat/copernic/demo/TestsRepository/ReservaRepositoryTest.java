@@ -40,7 +40,7 @@ class ReservaRepositoryTest {
         agent.setNom("Marc");
         agent.setEmail("agent@test.com");
         agent.setPassword("1234");
-        agent.setRolAgent(Agent.RolAgent.AGENT);
+        agent.setRol(Usuari.Rol.AGENT);
         agent = agentRepo.save(agent); // Persistimos primero Agent
 
         Localitzacio loc = new Localitzacio("08004", "Zona Gracia", "Carrer Gracia 10", 41.39, 2.16);
