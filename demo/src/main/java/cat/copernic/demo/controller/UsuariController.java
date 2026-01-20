@@ -34,16 +34,37 @@ public class UsuariController {
 
     //PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO
     @PostMapping("/validar-primer-pas")
-    public String processaPrimerPas(@ModelAttribute Usuari usuari, RedirectAttributes redirectAttrs) throws Exception {
+    public String processaPrimerPas(@ModelAttribute Usuari usuari, RedirectAttributes redirectAttrs, Model model) throws Exception {
+
+        //---------------- COMPROVACIONS ----------------
+        // DNI ja existeix?
+        if (usuariService.existsById(usuari.getDni())) {
+            model.addAttribute("error", "Aquest DNI ja està registrat.");
+            return "Usuari/register";
+        }
+
+        // Email ja existeix?
+        if (usuariService.existsByEmail(usuari.getEmail())) {
+            model.addAttribute("error", "Aquest email ja està registrat.");
+            return "Usuari/register";
+        }
+
+        
+        // Si tot està bé, registrar l'usuari
         usuariService.registrarUsuari(usuari);
-        redirectAttrs.addAttribute("dni", usuari.getDni()); // enviar com a param GET
+        redirectAttrs.addAttribute("dni", usuari.getDni());
+
         return "redirect:/infoRegister";
     }
 
     // PÀGINA SECUNDARIA D'INFO
     @GetMapping("/infoRegister")
     public String mostraInfoRegister(HttpSession session, Model model) {
-        String dni = (String) session.getAttribute("dni");
+
+        String dni = (String) session.getAttribute("dni"); // Recuperar DNI de sessió
+        if (dni == null) {
+            return "redirect:/usuari/register"; // Si no hi ha DNI, tornar al registre
+        }
         
         Usuari usuari = usuariService.findById(dni);    // Recuperar l'usuari ja creat
         model.addAttribute("usuari", usuari);           // Fer servir ${usuari.dni} al hidden input
@@ -54,22 +75,30 @@ public class UsuariController {
     // PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ
     @PostMapping("/finalitzarRegistre")
     public String finalitzarRegistre(
-            @RequestParam String dni,                           // DNI (ID) --> Primer Formulari
-            @RequestParam String nom,                           // Nom complet
-            @RequestParam String telefon,                       // Telèfon
-            @RequestParam String adrecaDomicili,                // Adreça del domicili
-            @RequestParam String tipusLlicencia,                // Tipus de llicència (B)
-            @RequestParam String dataCaducitatLlicencia,        // Data de caducitat de la llicència
-            @RequestParam String numeroTargetaCredit,           // Número de targeta de crèdit
-            @RequestParam String dataCaducitatDni               // Data de caducitat del DNI
-            ) throws Exception {
+        @RequestParam String dni,                           // DNI (ID) --> Primer Formulari
+        @RequestParam String nom,                           // Nom complet
+        @RequestParam String telefon,                       // Telèfon
+        @RequestParam String adrecaDomicili,                // Adreça del domicili
+        @RequestParam String tipusLlicencia,                // Tipus de llicència (B)
+        @RequestParam String dataCaducitatLlicencia,        // Data de caducitat de la llicència
+        @RequestParam String numeroTargetaCredit,           // Número de targeta de crèdit
+        @RequestParam String dataCaducitatDni,              // Data de caducitat del DNI
+        Model model) throws Exception {
 
-        // Buscar l'usuari a la BD (de moment només tenim Email, Password i DNI)
-        Usuari usuari = usuariService.findById(dni);
-
-        // Comprovació de seguretat
+                
+        //---------------- RECUPERAR USUARI ----------------
+        Usuari usuari = usuariService.findById(dni); // Buscar l'usuari a la BD (de moment només tenim Email, Password i DNI)
         if (usuari == null) { // Si l'usuari no existeix, redirigir al registre
             return "redirect:/registre";
+        }
+
+
+        //---------------- COMPROVACIONS ----------------
+        // Targeta de crèdit ja existeix?
+        if (usuariService.existsByNumeroTargetaCredit(numeroTargetaCredit)) {
+            model.addAttribute("error", "Aquesta targeta de crèdit ja està en ús.");
+            model.addAttribute("usuari", usuari);
+            return "Usuari/infoRegister";
         }
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // Convertir les dates d'String a LocalDate
