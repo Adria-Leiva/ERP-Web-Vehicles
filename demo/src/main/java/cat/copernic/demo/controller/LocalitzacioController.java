@@ -3,12 +3,11 @@ package cat.copernic.demo.controller;
 import cat.copernic.demo.entities.Localitzacio;
 import cat.copernic.demo.repository.AgentRepository;
 import cat.copernic.demo.service.LocalitzacioService;
-
-import java.util.List;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/localitzacions")
@@ -22,23 +21,19 @@ public class LocalitzacioController {
         this.agentRepository = agentRepository;
     }
 
-        @GetMapping("/nou")
+    @GetMapping("/nou")
     public String novaLocalitzacio(Model model) {
-        // This creates the blank object for the form to fill out
         model.addAttribute("localitzacio", new Localitzacio());
-        // This provides the agents for the dropdown
         model.addAttribute("agents", agentRepository.findAll());
         return "localitzacions/form";
     }
 
-    // List all locations
     @GetMapping("/gestio")
     public String gestioLocalitzacions(Model model) {
         model.addAttribute("localitzacions", localitzacioService.llistarTotes());
         return "localitzacions/gestio";
     }
 
-    // Edit form
     @GetMapping("/editar/{id}")
     public String editarLocalitzacio(@PathVariable String id, Model model) {
         model.addAttribute("localitzacio", localitzacioService.buscarPerId(id));
@@ -46,22 +41,22 @@ public class LocalitzacioController {
         return "localitzacions/form";
     }
 
-    @PostMapping("/disponible")
-    public String canviarEstat(@RequestParam String codiPostal, @RequestParam(required = false) Boolean estat) {
-        // Si el checkbox està desmarcat, el navegador no envia res (null), així que posem false per defecte
-        localitzacioService.actualitzarEstat(codiPostal, estat != null && estat);
-        return "redirect:/localitzacions/gestio";
-    }
-
     @PostMapping("/guardar")
     public String guardarLocalitzacio(@ModelAttribute Localitzacio localitzacio, @RequestParam String agentId) {
+        if (!localitzacio.getCodiPostal().matches("\\d{5}")) {
+            return "redirect:/localitzacions/nou?error=invalidPostal";
+        }
         try {
             localitzacioService.guardar(localitzacio, agentId);
         } catch (Exception e) {
-            // Si la base de dades es queixa (ID o Agent repetit), tornem al formulari amb un avís
             return "redirect:/localitzacions/nou?error=conflict";
         }
         return "redirect:/localitzacions/gestio";
     }
 
+    @PostMapping("/eliminar/{codiPostal}")
+    public String eliminarLocalitzacio(@PathVariable String codiPostal) {
+        localitzacioService.eliminarPerCodiPostal(codiPostal);
+        return "redirect:/localitzacions/gestio";
+    }
 }

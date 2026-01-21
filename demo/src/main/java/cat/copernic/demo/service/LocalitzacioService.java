@@ -25,20 +25,37 @@ public class LocalitzacioService {
     public Localitzacio buscarPerId(String id) {
         return localitzacioRepository.findById(id).orElse(null);
     }
+    public void guardar(Localitzacio localitzacio, String agentId) {
+        boolean agentConflict = false;
 
+        if (agentId != null && !agentId.isBlank()) {
+            // Fixed: Added the assignment to agentConflict!
+            agentConflict = localitzacioRepository.existsByAgent(agentRepository.findById(agentId).orElse(null));
+        }
+
+        boolean postalConflict = localitzacioRepository.existsByCodiPostal(localitzacio.getCodiPostal());
+
+        if (postalConflict || agentConflict) {
+            throw new RuntimeException("conflict");
+        }
+
+        if (agentId != null && !agentId.isBlank()) {
+            Agent agent = agentRepository.findById(agentId).orElse(null);
+            localitzacio.setAgent(agent);
+        } else {
+            localitzacio.setAgent(null); // pending assignment
+        }
+
+        localitzacioRepository.save(localitzacio);
+    }
+    public void eliminarPerCodiPostal(String codiPostal) {
+        localitzacioRepository.deleteById(codiPostal);
+    }
     public void actualitzarEstat(String id, boolean estat) {
         Localitzacio loc = localitzacioRepository.findById(id).orElse(null);
         if (loc != null) {
             loc.setDisponible(estat);
             localitzacioRepository.save(loc);
         }
-    }
-
-    public void guardar(Localitzacio loc, String agentIds) {
-    Agent agent = agentRepository.findById(agentIds)
-            .orElseThrow(() -> new RuntimeException("Agent no trobat"));
-    
-    loc.setAgent(agent);
-    localitzacioRepository.save(loc);
     }
 }
