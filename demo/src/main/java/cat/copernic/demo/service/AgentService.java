@@ -2,6 +2,7 @@ package cat.copernic.demo.service;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Localitzacio;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.AgentRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -42,9 +43,10 @@ public class AgentService {
     // RF12: Modificació d'agent
     public void updateAgent(String dni, Agent agentData) {
         agentRepository.findByDni(dni).ifPresent(agent -> {
+            // Actualizo los datos básicos del agente
             agent.setNom(agentData.getNom());
             agent.setEmail(agentData.getEmail());
-            agent.setRolAgent(agentData.getRolAgent());
+            agent.setRol(agentData.getRol());   // <-- ahora sí usamos el rol del formulario
             
             // Actualiza la contraseña solo si no está vacía
             if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {

@@ -291,14 +291,15 @@
                 <i class="fas fa-user-circle">👤</i>
             </div>
         </div>
-        
+
+        <!-- Navegació secundària d'administració -->
         <nav class="nav-links-secondary">
-            <a href="/validarClients">Validar Clients</a>
-            <a href="GestioAgentsAdmin.html">Gestió d'Agents</a>
-            <a href="/gestioIncidencies">Gestió Incidències</a>
-            <a href="/gestioReserves">Gestió Reserves</a>
-            <a href="/gestioVehicles">Gestió Vehicles</a>
-        </nav>
+            <a th:href="@{/validarClients}">Validar Clients</a>
+            <a th:href="@{/gestioAgents}">Gestió d'Agents</a>
+            <a th:href="@{/gestioIncidencies}">Gestió Incidències</a>
+            <a th:href="@{/gestioReserves}">Gestió Reserves</a>
+            <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
+            <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
     </header>
 
     <div class="search-bar-container">
