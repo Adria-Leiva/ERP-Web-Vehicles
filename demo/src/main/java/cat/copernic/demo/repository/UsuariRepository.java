@@ -12,7 +12,7 @@ public interface UsuariRepository extends JpaRepository<Usuari, String> {
     Usuari findByEmail(String email);                                       // Buscar usuari per email
     Usuari findByNumeroTargetaCredit(String numeroTargetaCredit);           // Buscar usuari per número de targeta de crèdit
 
-    Usuari findByDni(String dni);                                           // 
+    Usuari findByDni(String dni);
     boolean existsByEmail(String email);                                    // Comprovar si email existeix
     boolean existsByNumeroTargetaCredit(String numeroTargetaCredit);        // Comprovar si targeta existeix
 }

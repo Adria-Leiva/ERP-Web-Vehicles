@@ -18,9 +18,8 @@ public class Usuari {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Column(unique = true)
+    @Column(nullable = true, unique = true)
     private String dni;
-
 
     @Column(nullable = true)
     private String nom;

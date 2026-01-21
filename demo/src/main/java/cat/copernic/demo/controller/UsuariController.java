@@ -1,6 +1,7 @@
 package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Usuari;
+import cat.copernic.demo.entities.Usuari.Rol;
 import cat.copernic.demo.service.UsuariService;
 import jakarta.servlet.http.HttpSession;
 
@@ -12,6 +13,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+
 
 @Controller
 public class UsuariController {
@@ -29,47 +31,49 @@ public class UsuariController {
     public String mostraFormulariRegistre(Model model) {
         model.addAttribute("usuari", new Usuari());
 
-        return "Usuari/register";
+        return "Usuari/registre";
     }
 
     //PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO
     @PostMapping("/validar-primer-pas")
-    public String processaPrimerPas(@ModelAttribute Usuari usuari, RedirectAttributes redirectAttrs, Model model) throws Exception {
-
+    public String processaPrimerPas(@ModelAttribute Usuari usuari, Model model, HttpSession session) throws Exception {
         //---------------- COMPROVACIONS ----------------
-        // DNI ja existeix?
-        if (usuariService.existsById(usuari.getDni())) {
-            model.addAttribute("error", "Aquest DNI ja està registrat.");
-            return "Usuari/register";
-        }
+        // DNI o Email ja existeixen?
+        boolean hasError = false;
 
-        // Email ja existeix?
+        if (usuariService.existsById(usuari.getDni())) {
+            model.addAttribute("dniError", "Aquest DNI ja està registrat.");
+            hasError = true;
+        }
         if (usuariService.existsByEmail(usuari.getEmail())) {
-            model.addAttribute("error", "Aquest email ja està registrat.");
-            return "Usuari/register";
+            model.addAttribute("emailError", "Aquest email ja està registrat.");
+            hasError = true;
+        }
+        if (hasError) {
+            return "Usuari/registre"; // Volvemos al registro con los errores
         }
 
         
         // Si tot està bé, registrar l'usuari
         usuariService.registrarUsuari(usuari);
-        redirectAttrs.addAttribute("dni", usuari.getDni());
+        session.setAttribute("dni", usuari.getDni());
 
-        return "redirect:/infoRegister";
+        return "redirect:/infoRegistre";
     }
 
     // PÀGINA SECUNDARIA D'INFO
-    @GetMapping("/infoRegister")
-    public String mostraInfoRegister(HttpSession session, Model model) {
+    @GetMapping("/infoRegistre")
+    public String mostraInfoRegistre(HttpSession session, Model model) {
 
         String dni = (String) session.getAttribute("dni"); // Recuperar DNI de sessió
         if (dni == null) {
-            return "redirect:/usuari/register"; // Si no hi ha DNI, tornar al registre
+            return "redirect:/registre"; // Si no hi ha DNI, tornar al registre
         }
         
         Usuari usuari = usuariService.findById(dni);    // Recuperar l'usuari ja creat
         model.addAttribute("usuari", usuari);           // Fer servir ${usuari.dni} al hidden input
 
-        return "Usuari/infoRegister";
+        return "Usuari/infoRegistre";
     }
 
     // PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ
@@ -98,7 +102,7 @@ public class UsuariController {
         if (usuariService.existsByNumeroTargetaCredit(numeroTargetaCredit)) {
             model.addAttribute("error", "Aquesta targeta de crèdit ja està en ús.");
             model.addAttribute("usuari", usuari);
-            return "Usuari/infoRegister";
+            return "Usuari/infoRegistre";
         }
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // Convertir les dates d'String a LocalDate

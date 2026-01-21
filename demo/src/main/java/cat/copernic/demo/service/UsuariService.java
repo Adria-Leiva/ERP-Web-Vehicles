@@ -1,11 +1,13 @@
 package cat.copernic.demo.service;
 
-import cat.copernic.demo.entities.Usuari;
-import cat.copernic.demo.repository.UsuariRepository;
+import java.util.List;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import cat.copernic.demo.entities.Usuari;
+import cat.copernic.demo.entities.Usuari.Rol;
+import cat.copernic.demo.repository.UsuariRepository;
 
 @Service
 public class UsuariService {
@@ -49,12 +51,25 @@ public class UsuariService {
      * @throws Exception Si l'email ja existeix
      */
     public Usuari registrarUsuari(Usuari usuari) throws Exception {
-        if (usuariRepository.findByEmail(usuari.getEmail()) != null) {
-            throw new Exception("Aquest email ja està registrat");
+
+        // ----------------- VALIDACIÓ DE DUPLICATS -----------------
+        if (usuariRepository.findByEmail(usuari.getEmail()) != null) { // Comprovar si ja existeix un usuari amb el mateix email
+            throw new Exception("Aquest email ja està registrat"); // Llençar excepció si l'email ja està registrat
+        }   
+        if (usuariRepository.existsById(usuari.getDni())) { // Comprovar si ja existeix un usuari amb el mateix DNI
+            throw new Exception("Aquest DNI ja està registrat"); // Llençar excepció si el DNI ja està registrat
         }
 
-        encodePassword(usuari);
-        return usuariRepository.save(usuari);
+        // ----------------- CODIFICACIÓ DE LA CONTRASENYA -----------------
+        encodePassword(usuari); // Assegurar que la contrasenya es guarda xifrada amb BCrypt
+
+        // ----------------- ASSIGNACIÓ DEL ROL PER DEFECTE -----------------
+        if (usuari.getRol() == null) {
+            usuari.setRol(Rol.NO_REGISTRAT);
+        }
+
+        // ----------------- GUARDA A LA BASE DE DADES -----------------
+        return usuariRepository.save(usuari); // Retornar l'usuari un cop guardat
     }
 
     /**
