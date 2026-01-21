@@ -1,5 +1,6 @@
 package cat.copernic.demo.service;
 
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -60,13 +61,16 @@ public class UsuariService {
             throw new Exception("Aquest DNI ja està registrat"); // Llençar excepció si el DNI ja està registrat
         }
 
+
         // ----------------- CODIFICACIÓ DE LA CONTRASENYA -----------------
         encodePassword(usuari); // Assegurar que la contrasenya es guarda xifrada amb BCrypt
+
 
         // ----------------- ASSIGNACIÓ DEL ROL PER DEFECTE -----------------
         if (usuari.getRol() == null) {
             usuari.setRol(Rol.NO_REGISTRAT);
         }
+
 
         // ----------------- GUARDA A LA BASE DE DADES -----------------
         return usuariRepository.save(usuari); // Retornar l'usuari un cop guardat
@@ -131,5 +135,10 @@ public class UsuariService {
      */
     public boolean existsByNumeroTargetaCredit(String numeroTargetaCredit) {
         return usuariRepository.findByNumeroTargetaCredit(numeroTargetaCredit) != null;
+    }
+
+    //----------------------------------- CLIENTES -------------------------------
+    public List<Usuari> findAllClients() {
+        return usuariRepository.findByRolIn(Arrays.asList(Rol.NO_REGISTRAT, Rol.CLIENT));
     }
 }

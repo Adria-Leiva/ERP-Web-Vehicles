@@ -1,6 +1,10 @@
 package cat.copernic.demo.repository;
 
 import cat.copernic.demo.entities.Usuari;
+import cat.copernic.demo.entities.Usuari.Rol;
+
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -14,4 +18,6 @@ public interface UsuariRepository extends JpaRepository<Usuari, String> {
     Usuari findByDni(String dni);
     boolean existsByEmail(String email);                                    // Comprovar si email existeix
     boolean existsByNumeroTargetaCredit(String numeroTargetaCredit);        // Comprovar si targeta existeix
+
+    List<Usuari> findByRolIn(List<Rol> rols);
 }

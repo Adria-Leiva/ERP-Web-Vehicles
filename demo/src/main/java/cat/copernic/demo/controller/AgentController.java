@@ -59,24 +59,24 @@ public class AgentController {
 
         return "Agent/GestioAgentsAdmin";
     }
-
     
     @GetMapping("/validarClients")
     public String showValidarClients(Model model) {
-        List<Client> clients = clientService.obtenirTotsElsClients();
+        List<Usuari> clients = usuariService.findAllClients();
+
         model.addAttribute("clients", clients);
-        model.addAttribute("clientNou", new Client());
-        
-        return "Agent/ValidarClientsAgent"; 
+        model.addAttribute("clientNou", new Usuari());
+
+        return "Agent/ValidarClientsAgent";
     }
 
     @PostMapping("/agent/clients/afegir")
-    public String afegirClient(@ModelAttribute Client client) {
-        System.out.println("LOG: Intentant afegir client: " + client.getNom());
-        clientService.saveClient(client);
-        return "redirect:/validarClients";
+    public String afegirClient(@ModelAttribute("clientNou") Usuari clientNou) {
+        usuariService.save(clientNou);
 
+        return "redirect:/validarClients";
     }
+
     @PostMapping("/agent/clients/editarClient")
     public String guardarEdicioClient(@ModelAttribute("client") Client client) {
         System.out.println("LOG: Intentant editar client amb DNI: " + client.getDni());

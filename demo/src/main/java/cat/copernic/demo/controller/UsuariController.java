@@ -8,8 +8,12 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -76,48 +80,58 @@ public class UsuariController {
     // PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ
     @PostMapping("/finalitzarRegistre")
     public String finalitzarRegistre(
-        @RequestParam String dni,                           // DNI (ID) --> Primer Formulari
-        @RequestParam String nom,                           // Nom complet
-        @RequestParam String telefon,                       // Telèfon
-        @RequestParam String adrecaDomicili,                // Adreça del domicili
-        @RequestParam String tipusLlicencia,                // Tipus de llicència (B)
-        @RequestParam String dataCaducitatLlicencia,        // Data de caducitat de la llicència
-        @RequestParam String numeroTargetaCredit,           // Número de targeta de crèdit
-        @RequestParam String dataCaducitatDni,              // Data de caducitat del DNI
+        @RequestParam String dni,                                       // DNI (ID)
+        @RequestParam String nom,                                       // Nom complet
+        @RequestParam String telefon,                                   // Telèfon
+        @RequestParam String adrecaDomicili,                            // Adreça del domicili
+        @RequestParam String tipusLlicencia,                            // Tipus de llicència (B)
+        @RequestParam String dataCaducitatLlicencia,                    // Data de caducitat de la llicència
+        @RequestParam String numeroTargetaCredit,                       // Número de targeta de crèdit
+        @RequestParam String dataCaducitatDni,                          // Data de caducitat del DNI
+        @RequestParam("fotoDNI") MultipartFile fotoDNI,                 // Foto DNI
+        @RequestParam("fotoLlicencia") MultipartFile fotoLlicencia,     // Foto Llicencia
         Model model) throws Exception {
 
-                
         //---------------- RECUPERAR USUARI ----------------
-        Usuari usuari = usuariService.findById(dni); // Buscar l'usuari a la BD (de moment només tenim Email, Password i DNI)
-        if (usuari == null) { // Si l'usuari no existeix, redirigir al registre
-            return "redirect:/registre";
+        Usuari usuari = usuariService.findById(dni);
+        if (usuari == null) {
+            return "redirect:/registre"; // Si no existeix, redirigir al registre
         }
-
 
         //---------------- COMPROVACIONS ----------------
         // Targeta de crèdit ja existeix?
         if (usuariService.existsByNumeroTargetaCredit(numeroTargetaCredit)) {
             model.addAttribute("error", "Aquesta targeta de crèdit ja està en ús.");
             model.addAttribute("usuari", usuari);
+
             return "Usuari/infoRegistre";
         }
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); // Convertir les dates d'String a LocalDate
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-        // Actualitzar tots els camps
+        //---------------- ACTUALITZAR CAMPS ----------------
         usuari.setNom(nom);
         usuari.setTelefon(telefon);
         usuari.setAdrecaDomicili(adrecaDomicili);
         usuari.setTipusLlicencia(tipusLlicencia);
-
-        // Convertir strings a LocalDate abans de guardar
         usuari.setDataCaducitatLlicencia(LocalDate.parse(dataCaducitatLlicencia, formatter));
         usuari.setDataCaducitatDni(LocalDate.parse(dataCaducitatDni, formatter));
         usuari.setNumeroTargetaCredit(numeroTargetaCredit);
 
-        usuariService.save(usuari); // Guardar els canvis a la BD
+        //---------------- GUARDAR ARXIU DNI ----------------
+        if (!fotoDNI.isEmpty()) {
+            usuari.setFoto(fotoDNI.getBytes()); // o rutaFotoDNI si quieres guardar la ruta
+        }
 
-        return "redirect:/esperaValidacio";
+        //---------------- GUARDAR ARXIU LLICÈNCIA ----------------
+        if (!fotoLlicencia.isEmpty()) {
+            usuari.setFotoLlicencia(fotoLlicencia.getBytes()); // o rutaFotoLlicencia
+        }
+
+        //---------------- GUARDAR USUARI ----------------
+        usuariService.save(usuari);
+
+        return "redirect:/esperaValidacio"; // Pantalla de espera de validació
     }
 
     // MOSTRAR PÀGINA D'ESPERA DE VALIDACIÓ

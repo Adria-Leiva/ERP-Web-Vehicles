@@ -42,3 +42,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inputCadLlicencia) inputCadLlicencia.min = dataMinima;
     if (inputCadDni) inputCadDni.min = dataMinima;
 });
+
+function previewImage(inputElement, placeholderId) {
+    const file = inputElement.files[0];
+    const placeholder = document.getElementById(placeholderId);
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        // Mantén el span flotant sobre la imatge
+        const spanText = placeholder.querySelector('span')?.textContent || '';
+        placeholder.innerHTML = `
+            <img src="${e.target.result}" alt="Foto" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;">
+            <span style="position:absolute; top:10px; left:10px; background:rgba(255,255,255,0.7); padding:2px 6px; border-radius:3px; font-weight:bold;">${spanText}</span>
+            <div class="corners"></div>
+        `;
+    };
+    reader.readAsDataURL(file);
+}
+
+document.getElementById('fotoLlicencia').addEventListener('change', function() {
+    previewImage(this, 'photoPlaceholderLlicencia');
+});
+
+document.getElementById('fotoDNI').addEventListener('change', function() {
+    previewImage(this, 'photoPlaceholderDNI');
+});
