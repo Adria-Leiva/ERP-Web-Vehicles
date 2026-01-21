@@ -1,4 +1,5 @@
-/* Configuració global del document */
+/************************************ CONFIGURACIÓ GLOBAL ************************************/
+/* Reset bàsic i font per defecte */
 * {
     margin: 0;
     padding: 0;
@@ -6,34 +7,42 @@
     font-family: 'Helvetica', Arial, sans-serif;
 }
 
-/* Fons de pantalla completa amb la imatge aclarida */
+
+/************************************ FONS GENERAL DE LA PÀGINA ************************************/
+/* Contenidor principal amb imatge de fons aclarida */
 .page-wrapper {
     width: 100%;
     min-height: 100vh;
-    /* Capa blanca de 0.4 d'opacitat sobre la imatge de cotxes */
-    background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), 
-                url('../img/ImagenCoches.jpg') center/cover no-repeat fixed;
+    background: 
+        linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+        url('../img/ImagenCoches.jpg') center / cover no-repeat fixed;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* Estructura de la targeta blanca */
+
+/************************************ TARGETA PRINCIPAL ************************************/
+/* Contenidor blanc tipus "card" */
 .card-container {
     background-color: #ffffff;
     width: 450px;
-    position: relative; /* Permet el posicionament absolut del títol negre */
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    position: relative; /* Necessari per posicionar el títol */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Imatge superior interna de la targeta */
+
+/************************************ IMATGE SUPERIOR DE LA TARGETA ************************************/
+/* Capçalera amb imatge */
 .image-header {
     width: 100%;
     height: 140px;
-    background: url('../img/ImagenCoches.jpg') center/cover;
+    background: url('../img/ImagenCoches.jpg') center / cover;
 }
 
-/* El bloc negre del títol amb el vora blanca afegit */
+
+/************************************ TÍTOL NEGRE SUPERPOSAT ************************************/
+/* Caixa negra amb vora blanca */
 .black-title-box {
     background-color: #2D2D2D;
     color: #ffffff;
@@ -43,42 +52,41 @@
     font-size: 1.3rem;
     font-weight: bold;
     letter-spacing: 2px;
-    
-    /* Posicionament absolut respecte a la targeta */
     position: absolute;
-    top: 115px; 
+    top: 115px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
-
-    /* Afegeix un vora blanc continu al voltant del rectangle negre */
     border: 4px solid #ffffff;
-    
-    /* Opcional: outline si es vol que el vora no ocupi espai en el model de caixa */
-    /* outline: 2px solid #ffffff; */
 }
 
-/* Secció del formulari amb padding superior per deixar espai al títol */
+
+/************************************ SECCIÓ DEL FORMULARI ************************************/
+/* Espai interior del formulari */
 .form-section {
     padding: 70px 45px 30px 45px;
 }
 
-/* Contenidors de cada camp d'entrada */
+
+/************************************ CAMPS DEL FORMULARI ************************************/
+/* Contenidor de cada camp */
 .field-wrapper {
     margin-bottom: 30px;
 }
 
-/* Etiquetes en negre intens i majúscules */
+/* Etiquetes dels camps */
 .field-wrapper label {
     display: block;
     font-weight: 800;
     font-size: 0.85rem;
     color: #000000;
     margin-bottom: 8px;
+    text-transform: uppercase;
 }
 
-/* Inputs sense vora lateral/superior, només línia inferior gruixuda */
-.field-wrapper input {
+/* Inputs i selects */
+.field-wrapper input,
+.field-wrapper select {
     width: 100%;
     border: none;
     border-bottom: 2px solid #333333;
@@ -89,33 +97,51 @@
     background: transparent;
 }
 
-/* Estil del placeholder en gris clar */
+/* Placeholder en gris clar */
 .field-wrapper input::placeholder {
     color: #cccccc;
 }
 
-/* Contenidor del botó per centrar-lo i donar-li aire */
+
+/************************************ BOTONS ************************************/
+/* Contenidor del botó */
 .button-wrapper {
     margin-top: 20px;
     display: flex;
     justify-content: center;
 }
 
-/* Botó negre rectangular exactament com el de la captura */
+/* Estil base de botons */
+.btn-white,
 .btn-black {
-    background-color: #2D2D2D;
-    color: #ffffff;
-    border: none;
+    flex: 1;
     padding: 14px 0;
-    width: 55%; /* Amplada proporcional al disseny */
     font-size: 0.9rem;
     font-weight: bold;
     cursor: pointer;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-align: center;
 }
 
-/* Text del peu de pàgina */
+/* Botó negre */
+.btn-black {
+    background-color: #2D2D2D;
+    color: #ffffff;
+    border: none;
+    width: 55%;
+}
+
+/* Botó blanc */
+.btn-white {
+    background-color: #ffffff;
+    color: #2D2D2D;
+    border: 2px solid #2D2D2D;
+}
+
+
+/************************************ PEU DE PÀGINA ************************************/
+/* Text inferior */
 .footer-text {
     text-align: center;
     margin-top: 25px;
@@ -124,7 +150,7 @@
     color: #333333;
 }
 
-/* Enllaç blau característic del disseny */
+/* Enllaços del peu de pàgina */
 .footer-text a {
     color: #3182ce;
     text-decoration: none;
@@ -134,25 +160,34 @@
     text-decoration: underline;
 }
 
-/* Configuració per a la targeta de dades (més ampla que la de login) */
+
+/************************************ TARGETA D'INFORMACIÓ (AMPLIADA) ************************************/
+/* Targeta més ampla per formularis llargs */
 .info-card {
-    max-width: 800px; /* Amplada superior per encabir dues columnes */
+    width: 850px;
+    max-width: 800px;
 }
 
-/* Sistema de graella per dividir el formulari en dues parts */
+
+/************************************ SISTEMA DE COLUMNES ************************************/
+/* Contenidor en dues columnes */
 .grid-container {
     display: flex;
     gap: 40px;
     margin-bottom: 20px;
 }
 
+/* Columnes internes */
 .column {
     flex: 1;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
 }
 
-/* Estil visual per als llocs on aniran les fotos */
+
+/************************************ PREVISUALITZACIÓ DE FOTOS ************************************/
+/* Placeholder de les imatges */
 .photo-placeholder {
     border: 1px dashed #ccc;
     height: 150px;
@@ -166,8 +201,9 @@
     text-transform: uppercase;
 }
 
-/* Cantonades decoratives per a la secció de fotos */
-.photo-placeholder::before, .photo-placeholder::after {
+/* Cantonades decoratives del placeholder */
+.photo-placeholder::before,
+.photo-placeholder::after {
     content: "";
     position: absolute;
     width: 20px;
@@ -175,67 +211,56 @@
     border: 2px solid #333;
 }
 
-/* Cantonada superior esquerra i inferior dreta */
-.photo-placeholder::before { top: -5px; left: -5px; border-right: none; border-bottom: none; }
-.photo-placeholder::after { bottom: -5px; right: -5px; border-left: none; border-top: none; }
+.photo-placeholder::before {
+    top: -5px;
+    left: -5px;
+    border-right: none;
+    border-bottom: none;
+}
 
-/* Dibuixa les cantonades negres del visor de foto */
+.photo-placeholder::after {
+    bottom: -5px;
+    right: -5px;
+    border-left: none;
+    border-top: none;
+}
+
+
+/************************************ MARCS DE LA FOTO ************************************/
+/* Cantonades interiors negres */
 .corners {
     position: absolute;
     width: 100%;
     height: 100%;
     pointer-events: none;
 }
-.corners::before, .corners::after {
+
+.corners::before,
+.corners::after {
     content: "";
     position: absolute;
     width: 30px;
     height: 30px;
     border: 2px solid #333;
 }
-/* Cantonada superior esquerra */
-.corners::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
-/* Cantonada inferior dreta */
-.corners::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
 
-.btn-white, .btn-black {
-    flex: 1;
-    padding: 14px 0;
-    font-size: 0.9rem;
-    font-weight: bold;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    text-align: center;
+.corners::before {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
 }
 
-.btn-white {
-    background-color: #ffffff;
-    color: #2D2D2D;
-    border: 2px solid #2D2D2D;
+.corners::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
 }
 
-.info-card {
-    width: 850px;
-}
 
-.field-wrapper select {
-    width: 100%;
-    border: none;
-    border-bottom: 2px solid #333333;
-    padding: 8px 0;
-    background: transparent;
-    outline: none;
-}
-
-/* Assegura que les columnes tinguin la mateixa alçada per alinear les fotos */
-.column {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-/* Estilos específicos para el mensaje de registro */
+/************************************ MISSATGE DE REGISTRE ************************************/
+/* Contenidor i estil per missatge de registre */
 .registration-message {
     width: 100%;
 }
@@ -256,6 +281,11 @@
     font-size: 0.95rem;
 }
 
+.registration-message strong {
+    font-weight: 800;
+    color: #000000;
+}
+
 .registration-message .signature {
     margin-top: 30px;
     padding-top: 20px;
@@ -265,11 +295,9 @@
     font-size: 0.9rem;
 }
 
-.registration-message strong {
-    font-weight: 800;
-    color: #000000;
-}
 
+/************************************ MISSATGES D’ERROR ************************************/
+/* Missatges d’error centrats i en vermell */
 .error-message {
     color: red;
     margin: 10px 0;

@@ -14,10 +14,10 @@ public interface UsuariRepository extends JpaRepository<Usuari, String> {
     //------------------------------------ CONSULTES PER CAMP ÚNIC ------------------------------------
     Usuari findByEmail(String email);                                       // Buscar usuari per email
     Usuari findByNumeroTargetaCredit(String numeroTargetaCredit);           // Buscar usuari per número de targeta de crèdit
-
     Usuari findByDni(String dni);
+    
+    List<Usuari> findByRolIn(List<Rol> rols);
+
     boolean existsByEmail(String email);                                    // Comprovar si email existeix
     boolean existsByNumeroTargetaCredit(String numeroTargetaCredit);        // Comprovar si targeta existeix
-
-    List<Usuari> findByRolIn(List<Rol> rols);
 }
