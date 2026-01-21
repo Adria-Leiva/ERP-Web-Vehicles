@@ -91,11 +91,11 @@
                 </div>
                 <div class="form-grid">
                     
-                    <!-- DNI de l'agent -->
+                    <!-- DNI -->
                     <div>
                         <label for="new_dni">DNI:</label>
                         <input type="text" 
-                            id="new_dni" 
+                             
                             th:field="*{dni}" 
                             required
                             pattern="^[0-9]{8}[A-Z]$"
@@ -107,7 +107,7 @@
                     <div>
                         <label for="new_nom">Nom Complet:</label>
                         <input type="text" 
-                            id="new_nom" 
+                            
                             th:field="*{nom}" 
                             required
                             pattern="^([A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?\s){1,2}[A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?$"
@@ -119,7 +119,7 @@
                     <div>
                         <label for="new_email">Email:</label>
                         <input type="email" 
-                            id="new_email" 
+                            
                             th:field="*{email}" 
                             required
                             pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]+$"
@@ -138,6 +138,7 @@
                             title="Mínim 8 caràcters, amb almenys una majúscula, una minúscula i un número"
                             placeholder="Mín. 8 ctrs: Maj, min, num"/>
                     </div>
+                    <!--Telefon-->
                     <div>
                         <label for="Telefon">Telefon:</label>
                         <input type="text" 
@@ -149,6 +150,69 @@
                             title="Introdueïx un telefon de 9 digits numerics."
                             placeholder="Ex: 123456789">
                             
+                    </div>
+                    <!--Data caducitat DNI-->
+                    <div>
+                        <label for="caducitatDni">Data Caducitat DNI:</label>
+                        <input type="date"
+                            id="caducitatDni"
+                            th:field="*{dataCaducitatDni}"
+                            th:attr="min=${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}"
+                            required>
+                    </div>
+                    <!-- Direccio -->
+                    <div>
+                        <label for="adrecaDomicili">Adreca de domicili:</label>
+                        <input type="text"
+                            id="adrecaDomicili"
+                            th:field="*{adrecaDomicili}"
+                            required
+                            minlength="5"
+                            maxlength="150"
+                            pattern="^[A-Za-zÀ-ÿ0-9\s,.\-ºª/]+$"
+                            title="Introdueix una adreca de domicili vàlida"
+                            placeholder="Carrer Major 12, 3r 2a"/>
+                    </div>
+
+                    <!-- Tipo licencia -->
+                    <div>
+                        <label for="new_tipo_licencia">Tipus de llicència:</label>
+                        <select id="new_tipo_licencia"
+                                th:field="*{tipusLlicencia}"
+                                required>
+                            <option value="">-- Selecciona --</option>
+                            <option value="B1">B1</option>
+                        </select>
+                     </div>
+
+                     <!--Data caducitat Llicencia-->
+                    <div>
+                        <label for="caducitatLlicencia">Data Caducitat Llicencia:</label>
+                        <input type="date"
+                            id="caducitatLlicencia"
+                            th:field="*{dataCaducitatLlicencia}"
+                            th:attr="min=${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}"
+                            required>
+                    </div>
+
+                    <!-- Foto DNI -->
+                    <div>
+                        <label for="foto_dni">Foto DNI:</label>
+                        <input type="file"
+                            id="foto_dni"
+                            name="fotoDni"
+                            accept="image/jpeg,image/png"
+                            required>
+                    </div>
+
+                    <!-- Foto Licencia -->
+                    <div>
+                        <label for="foto_licencia">Foto Llicència:</label>
+                        <input type="file"
+                            id="foto_licencia"
+                            name="fotoLicencia"
+                            accept="image/jpeg,image/png"
+                            required>
                     </div>
 
                 </div>

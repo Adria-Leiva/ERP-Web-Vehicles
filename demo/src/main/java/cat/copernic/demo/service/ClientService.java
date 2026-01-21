@@ -7,6 +7,7 @@ import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.ClientRepository;
 import cat.copernic.demo.repository.ReservaRepository;
+import cat.copernic.demo.repository.UsuariRepository;
 import cat.copernic.demo.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
 
@@ -20,40 +21,21 @@ public class ClientService {
     private final ClientRepository clientRepository;
     private final VehicleRepository vehicleRepository;
     private final ReservaRepository reservaRepository;
+    private final UsuariRepository usuariRepository;
 
     public ClientService(ClientRepository clientRepository,
                          VehicleRepository vehicleRepository,
-                         ReservaRepository reservaRepository) {
+                         ReservaRepository reservaRepository,
+                        UsuariRepository usuariRepository) {
         this.clientRepository = clientRepository;
         this.vehicleRepository = vehicleRepository;
         this.reservaRepository = reservaRepository;
+        this.usuariRepository = usuariRepository;
     }
     //Obtenir tots els clients, tan si estan valdiats com si no
     public List<Client> obtenirTotsElsClients() {
         return clientRepository.findTotsClients();
     }
-
-    /* Esta a mitjes d'implementar mirar en conversa Gemini
-
-    public List <Client> buscarClients(String nom, String dni) {
-    // Si no hi ha filtres, tornem la llista sencera de clients (rol CLIENT o '')
-    if ((nom == null || nom.isEmpty()) && (dni == null || dni.isEmpty())) {
-        return clientRepository.findAll();
-    }
-
-    if(dni != null && !dni.isEmpty()) {
-        Optional<Client> clientOpt = clientRepository.findByDni(dni);
-        if(clientOpt.isPresent()) {
-            return List.of(clientOpt.get());
-        } else {
-            return List.of(); // Retorna llista buida si no es troba cap client amb aquest DNI
-        }
-    } else {
-        // Només filtre per nom
-        return clientRepository.findAll().stream()
-                .filter(client -> client.getNom() != null && client.getNom().toLowerCase().contains(nom.toLowerCase()))
-                .toList();}
-    }*/
 
     // Veure catàleg de vehicles
     public List<Vehicle> veureCataleg() {
@@ -89,11 +71,26 @@ public class ClientService {
         return client != null ? client.getReserves() : null;
     }*/
 
-    public Client saveClient(Client client) {
-        if (client.getFoto() == null ) {
-       client.setFoto(new byte[0]);
-    }
-        return clientRepository.save(client);
+    public Optional<String> saveClient(Client client) {
+
+        if (client.getFoto() == null) {
+            client.setFoto(new byte[0]);
+        }
+
+        if (usuariRepository.existsByDni(client.getDni())) {
+            return Optional.of("Ja existeix un usuari amb aquest DNI");
+        }
+
+        if (usuariRepository.existsByEmail(client.getEmail())) {
+            return Optional.of("Ja existeix un usuari amb aquest email");
+        }
+
+        if (usuariRepository.existsByTelefon(client.getTelefon())) {
+            return Optional.of("Ja existeix un usuari amb aquest telèfon");
+        }
+
+        clientRepository.save(client);
+        return Optional.empty(); // ✅ Todo correcto
     }
 
     public void deleteClientByDni(String dni) {

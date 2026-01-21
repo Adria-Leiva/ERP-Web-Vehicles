@@ -9,12 +9,14 @@ import cat.copernic.demo.service.ClientService;
 import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.entities.Vehicle;
 
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 
@@ -76,11 +78,20 @@ public class AgentController {
     }
 
     @PostMapping("/agent/clients/afegir")
-    public String afegirClient(@ModelAttribute Client client) {
-        System.out.println("LOG: Intentant afegir client: " + client.getNom());
-        clientService.saveClient(client);
-        return "redirect:/validarClients";
+    public String afegirClient(
+        @ModelAttribute("clientNou") Client client,
+        Model model) 
+    {
 
+        Optional<String> error = clientService.saveClient(client);
+
+        if (error.isPresent()) {
+            model.addAttribute("error", error.get());
+            model.addAttribute("clientNou", client);
+            return "Agent/ValidarClientsAgent";
+        }   
+
+        return "redirect:/validarClients";
     }
     @PostMapping("/agent/clients/editarClient")
     public String guardarEdicioClient(@ModelAttribute("client") Client client) {
