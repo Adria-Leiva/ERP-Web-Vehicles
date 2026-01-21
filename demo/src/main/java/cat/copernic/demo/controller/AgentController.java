@@ -63,10 +63,10 @@ public class AgentController {
     
     @GetMapping("/validarClients")
     public String showValidarClients(Model model) {
-        List<Client> clients = clientService.obtenirTotsElsClients(); 
-        System.out.println("DEBUG: Se han cargado " + clients.size() + " clientes de la BD.");
+        List<Client> clients = clientService.obtenirTotsElsClients();
         model.addAttribute("clients", clients);
         model.addAttribute("clientNou", new Client());
+        
         return "Agent/ValidarClientsAgent"; 
     }
 
@@ -140,14 +140,14 @@ public class AgentController {
         return agentService.crearReserva(reserva);
     }
 
-    @PutMapping("/reserves/{id}/validar")
-    public Reserva validarReserva(@PathVariable Long id) {
-        return agentService.validarReserva(id);
+    @PutMapping("/reserves/{dni}/validar")
+    public Reserva validarReserva(@PathVariable Long dni) {
+        return agentService.validarReserva(dni);
     }
 
-    @DeleteMapping("/reserves/{id}")
-    public void eliminarReserva(@PathVariable Long id) {
-        agentService.eliminarReserva(id);
+    @DeleteMapping("/reserves/{dni}")
+    public void eliminarReserva(@PathVariable Long dni) {
+        agentService.eliminarReserva(dni);
     }
     */
 }

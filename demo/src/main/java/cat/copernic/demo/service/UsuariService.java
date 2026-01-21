@@ -74,11 +74,11 @@ public class UsuariService {
 
     /**
      * Buscar usuari per ID (DNI).
-     * @param id ID (DNI) de l'usuari
+     * @param dni ID (DNI) de l'usuari
      * @return Usuari si existeix, null en cas contrari
      */
-    public Usuari findById(String id) {
-        return usuariRepository.findById(id).orElse(null);
+    public Usuari findById(String dni) {
+        return usuariRepository.findById(dni).orElse(null);
     }
 
     /**
@@ -100,10 +100,10 @@ public class UsuariService {
 
     /**
      * Eliminar un usuari per ID (DNI).
-     * @param id ID (DNI) de l'usuari
+     * @param dni ID (DNI) de l'usuari
      */
-    public void delete(String id) {
-        usuariRepository.deleteById(id);
+    public void delete(String dni) {
+        usuariRepository.deleteById(dni);
     }
     //----------------------------------- COMPROVACIONS -------------------------------
     /**

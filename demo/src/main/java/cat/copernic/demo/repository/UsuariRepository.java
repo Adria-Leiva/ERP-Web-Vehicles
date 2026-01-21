@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface UsuariRepository extends JpaRepository<Usuari, String> {
 
     //------------------------------------ CONSULTES PER CAMP ÚNIC ------------------------------------
-    
     Usuari findByEmail(String email);                                       // Buscar usuari per email
     Usuari findByNumeroTargetaCredit(String numeroTargetaCredit);           // Buscar usuari per número de targeta de crèdit
 

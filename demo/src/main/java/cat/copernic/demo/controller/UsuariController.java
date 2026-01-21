@@ -24,7 +24,6 @@ public class UsuariController {
         this.usuariService = usuariService;
     }
 
-
     // ------------------------ MOSTRAR FORMULARI DE REGISTRE INICIAL ------------------------
     // PÀGINA D'EMAIL I PSWD
     @GetMapping("/registre")
@@ -36,7 +35,7 @@ public class UsuariController {
 
     //PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO
     @PostMapping("/validar-primer-pas")
-    public String processaPrimerPas(@ModelAttribute Usuari usuari, Model model, HttpSession session) throws Exception {
+    public String processaPrimerPas(@ModelAttribute Usuari usuari, Model model) throws Exception {
         //---------------- COMPROVACIONS ----------------
         // DNI o Email ja existeixen?
         boolean hasError = false;
@@ -55,24 +54,22 @@ public class UsuariController {
 
         
         // Si tot està bé, registrar l'usuari
-        usuariService.registrarUsuari(usuari);
-        session.setAttribute("dni", usuari.getDni());
-
-        return "redirect:/infoRegistre";
+        Usuari guardat = usuariService.registrarUsuari(usuari);
+        return "redirect:/infoRegistre/" + guardat. getDni();
     }
 
     // PÀGINA SECUNDARIA D'INFO
-    @GetMapping("/infoRegistre")
-    public String mostraInfoRegistre(HttpSession session, Model model) {
+    @GetMapping("/infoRegistre/{dni}")
+    public String mostrarInfoRegistre(@PathVariable String dni, Model model) {
+        System.out.println("ID recibido: " + dni);
+        Usuari usuari = usuariService.findById(dni);
+        System.out.println("Usuari trobat: " + usuari);
 
-        String dni = (String) session.getAttribute("dni"); // Recuperar DNI de sessió
-        if (dni == null) {
-            return "redirect:/registre"; // Si no hi ha DNI, tornar al registre
+        if (usuari == null) {
+            return "redirect:/registre";
         }
         
-        Usuari usuari = usuariService.findById(dni);    // Recuperar l'usuari ja creat
-        model.addAttribute("usuari", usuari);           // Fer servir ${usuari.dni} al hidden input
-
+        model.addAttribute("usuari", usuari);
         return "Usuari/infoRegistre";
     }
 
@@ -143,10 +140,10 @@ public class UsuariController {
         return usuariService.findAll();
     }
 
-    @GetMapping("/api/usuaris/{id}")
+    @GetMapping("/api/usuaris/{dni}")
     @ResponseBody
-    public Usuari getById(@PathVariable String id) {
-        return usuariService.findById(id);
+    public Usuari getById(@PathVariable String dni) {
+        return usuariService.findById(dni);
     }
 
     @PostMapping("/api/usuaris")
@@ -155,16 +152,16 @@ public class UsuariController {
         return usuariService.save(usuari);
     }
 
-    @PutMapping("/api/usuaris/{id}")
+    @PutMapping("/api/usuaris/{dni}")
     @ResponseBody
-    public Usuari update(@RequestBody Usuari usuari, @PathVariable String id) {
-        usuari.setDni(id);
+    public Usuari update(@RequestBody Usuari usuari, @PathVariable String dni) {
+        usuari.setDni(dni);
         return usuariService.save(usuari);
     }
 
-    @DeleteMapping("/api/usuaris/{id}")
+    @DeleteMapping("/api/usuaris/{dni}")
     @ResponseBody
-    public void delete(@PathVariable String id) {
-        usuariService.delete(id);
+    public void delete(@PathVariable String dni) {
+        usuariService.delete(dni);
     }
 }
