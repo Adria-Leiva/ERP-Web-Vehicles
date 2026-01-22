@@ -120,12 +120,12 @@ public class UsuariController {
 
         //---------------- GUARDAR ARXIU DNI ----------------
         if (!fotoDNI.isEmpty()) {
-            usuari.setFoto(fotoDNI.getBytes()); // o rutaFotoDNI si quieres guardar la ruta
+            usuari.setFoto(fotoDNI.getBytes());
         }
 
         //---------------- GUARDAR ARXIU LLICÈNCIA ----------------
         if (!fotoLlicencia.isEmpty()) {
-            usuari.setFotoLlicencia(fotoLlicencia.getBytes()); // o rutaFotoLlicencia
+            usuari.setFotoLlicencia(fotoLlicencia.getBytes());
         }
 
         //---------------- GUARDAR USUARI ----------------
