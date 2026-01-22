@@ -288,8 +288,21 @@
                          <span th:if="${client.rol == T(cat.copernic.demo.entities.Usuari$Rol).CLIENT}" class="badge-validated" style="color: green;">
                                 ✅ Validat
                          </span>
+                    
+                    <button type="button" class="btn-detalls"
+                            th:data-dni="${client.dni}" 
+                            th:data-nom="${client.nom}" 
+                            th:data-email="${client.email}" 
+                            th:data-telefon="${client.telefon}" 
+                            th:data-adreca="${client.adrecaDomicili}"
+                            th:data-caducitat-dni="${client.dataCaducitatDni}"
+                            th:data-caducitat-llicencia="${client.dataCaducitatLlicencia}"
+                            th:data-tipus-llicencia="${client.tipusLlicencia}">
+                            Veure detalls
+                    </button>
                 </div>
             </div>
+        </div>
             
             <!-- Missatge quan no hi ha clients registrats -->
             <div th:if="${clients.isEmpty()}">
@@ -378,8 +391,68 @@
                                 <option value="B">B</option>
                             </select>
                          </div>
-
+                    </div>
                     <button type="submit" class="btn-save-agent">Guardar Canvis</button>
+                </form>
+            </div>
+        </div>
+        <!-- MODAL: DETALLS CLIENT -->
+         <div id="viewAgentModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Detalls del Client</h3>
+
+                <form>
+                    <div class="form-grid">
+                        <div>
+                            <label>DNI:</label>
+                            <input type="text" id="detallsDni" readonly>
+                        </div>
+
+                        <div>
+                            <label>Nom:</label>
+                            <input type="text" id="detallsNom" readonly>
+                        </div>
+
+                        <div>
+                            <label>Email:</label>
+                            <input type="email" id="detallsEmail" readonly>
+                        </div>
+
+                        <div>
+                            <label>Telèfon:</label>
+                            <input type="text" id="detallsTelefon" readonly>
+                        </div>
+
+                        <div>
+                            <label>Adreça:</label>
+                            <input type="text" id="detallsAdreca" readonly>
+                        </div>
+
+                        <div>
+                            <label>Tipus de llicència:</label>
+                            <input type="text" id="detallsTipusLlicencia" readonly>
+                        </div>
+
+                        <div>
+                            <label>Caducitat DNI:</label>
+                            <input type="text" id="detallsCaducitatDNI" readonly>
+                        </div>
+
+                        <div>
+                            <label>Caducitat Llicència:</label>
+                            <input type="text" id="detallsCaducitatLlicencia" readonly>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+                        <button type="button" class="btn-search" style="background-color: #4CAF50;">Descarregar DNI</button>
+                        <button type="button" class="btn-search" style="background-color: #4CAF50;">Descarregar Llicència</button>
+                    </div>
+                    
+                    <button type="button" class="btn-save-agent btn-cancel" style="background-color: #666; margin-top: 20px;">
+                        Tancar
+                    </button>
                 </form>
             </div>
         </div>

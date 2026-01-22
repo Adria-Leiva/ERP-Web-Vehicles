@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Archivos temporales de Java/IDE que pueden aparecer como fantasma
+*.argfile
+*.tmp
+*.log
+*.class
+*.exe
