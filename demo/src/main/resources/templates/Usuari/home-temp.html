@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Temporal - Login Funcionant</title>
+    <link rel="stylesheet" th:href="@{/css/registreLogin.css}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="card-container">
+
+            <div class="black-title-box">
+                HOME TEMPORAL
+            </div>
+
+            <div class="form-section">
+                <!-- Mostrem l'email de l'usuari autenticat -->
+                <p><strong>Email:</strong> <span th:text="${email}"></span></p>
+
+                <!-- Mostrem el(s) rol(s) de l'usuari -->
+                <p><strong>Rol(s):</strong> <span th:text="${rols}"></span></p>
+
+                <!-- Botó de logout -->
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn-black">Tancar Sessió</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
