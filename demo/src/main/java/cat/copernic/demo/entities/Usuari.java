@@ -26,7 +26,7 @@ public class Usuari {
     private java.time.LocalDate dataCaducitatDni;
 
     @Lob
-    @Column(nullable = true) // foto pot ser null
+    @Column(name = "foto", columnDefinition = "MEDIUMBLOB", nullable = true)
     private byte[] foto;
 
     @Column(nullable = true)
@@ -37,7 +37,7 @@ public class Usuari {
     private java.time.LocalDate dataCaducitatLlicencia;
     
     @Lob
-    @Column(nullable = true) // fotoLlicencia pot ser null
+    @Column(name = "fotoLlicencia", columnDefinition = "MEDIUMBLOB", nullable = true)
     private byte[] fotoLlicencia;
 
     @Column(unique = true, nullable = true)
