@@ -50,7 +50,7 @@ public class SecurityConfig {
                 // Ruta on Spring Security processa el login (POST)
                 .loginProcessingUrl("/login")
 
-                // Redirecció després de login correcte (temporal)
+                    // Redirecció després de login correcte (temporal)
                 .defaultSuccessUrl("/home-temp", true)
 
                 // Redirecció si el login falla
