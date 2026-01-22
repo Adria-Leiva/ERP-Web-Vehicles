@@ -7,11 +7,15 @@ import cat.copernic.demo.service.AgentService;
 
 import cat.copernic.demo.service.ClientService;
 import cat.copernic.demo.service.UsuariService;
+import jakarta.validation.constraints.Pattern;
+import cat.copernic.demo.service.LocalitzacioService;
+import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.entities.Vehicle;
 
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -19,20 +23,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Validated
 @Controller
 
 public class AgentController {
 
     private final AgentService agentService;
     private final ClientService clientService;
+    private final LocalitzacioService localitzacioService;
     private final UsuariService usuariService;
+    
 
-    public AgentController(AgentService agentService, ClientService clientService,
-        UsuariService usuariService
-    ) {
+    public AgentController(UsuariService usuariService,AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService) {
         this.agentService = agentService;
         this.clientService = clientService;
+        this.localitzacioService = localitzacioService;
         this.usuariService = usuariService;
+       
     }
 
 
@@ -52,12 +59,15 @@ public class AgentController {
         else {
             agents = agentService.findAgentsByDni(dni);
         }
-        
+
         model.addAttribute("agents", agents);
         model.addAttribute("agentNou", new Agent());
+
+        // Afegir llista de localitzacions disponibles
+        model.addAttribute("localitzacions", localitzacioService.llistarTotes());
+
         return "Agent/GestioAgentsAdmin";
     }
-
     
     @GetMapping("/validarClients")
     public String showValidarClients(@RequestParam(required = false) String nom, @RequestParam(required = false) String email,
@@ -92,6 +102,7 @@ public class AgentController {
 
         return "redirect:/validarClients";
     }
+
     @PostMapping("/agent/clients/editarClient")
     public String editarClient(@ModelAttribute("client") Client client, 
     RedirectAttributes flash) {
@@ -115,7 +126,17 @@ public class AgentController {
     public String eliminarClient(@RequestParam("dni") String dni) {
     clientService.eliminarClient(dni);
     return "redirect:/validarClients";
-}
+    }
+
+     @GetMapping("/agent/clients/buscar")
+    public List<Usuari> buscar(
+            @RequestParam(required = false) String cognom,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) 
+            @Pattern(regexp = "^(\\+34)?[0-9]{9}$",message = "Formato de teléfono incorrecto" )
+            String telefon) {
+        return usuariService.buscarUsuarisFiltres(cognom, email, telefon);
+        }
 
     @GetMapping("/gestioIncidencies")
     public String showGestioIncidencies() {
@@ -126,33 +147,11 @@ public class AgentController {
     public String showGestioReserves() {
         return "GestioReservesAdmin"; 
     }
-    
-    @GetMapping("/gestioVehicles")
-    public String showGestioVehicles(Model model) {
-        carregarVehiclesDeProva(model);
-        return "Vehicles/gestio"; 
-    }
-
-    private void carregarVehiclesDeProva(Model model) {
-        List<Vehicle> llista = new ArrayList<>();
-
-        Vehicle v1 = new Vehicle();
-        v1.setMatricula("1234-BBB");
-        v1.setModel("TOYOTA COROLLA");
-        v1.setPuntuacio(9);
-        v1.setPreu(45); 
-        v1.setDescripcio("Un cotxe fantàstic per a la ciutat.");
-
-        llista.add(v1);
-
-        model.addAttribute("vehicles", llista);
-    }
 
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute Agent agent) {
-        agentService.saveAgent(agent);
+    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam(value = "localitzacio", required = false) String codiPostal) {
+        agentService.saveAgent(agent, codiPostal);
         return "redirect:/gestioAgents";
-
     }
 
     @PostMapping("/agents/guardarEdicio")
@@ -183,14 +182,14 @@ public class AgentController {
         return agentService.crearReserva(reserva);
     }
 
-    @PutMapping("/reserves/{id}/validar")
-    public Reserva validarReserva(@PathVariable Long id) {
-        return agentService.validarReserva(id);
+    @PutMapping("/reserves/{dni}/validar")
+    public Reserva validarReserva(@PathVariable Long dni) {
+        return agentService.validarReserva(dni);
     }
 
-    @DeleteMapping("/reserves/{id}")
-    public void eliminarReserva(@PathVariable Long id) {
-        agentService.eliminarReserva(id);
+    @DeleteMapping("/reserves/{dni}")
+    public void eliminarReserva(@PathVariable Long dni) {
+        agentService.eliminarReserva(dni);
     }
     */
 }

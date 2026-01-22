@@ -53,7 +53,7 @@ class ReservaRepositoryTest {
         vehicle.setModel("Seat Ibiza");
         vehicle.setKilometratge(50000);
         vehicle.setDescripcio("Vehicle test");
-        vehicle.setFoto("foto".getBytes());
+        vehicle.setFotoVehicle("foto".getBytes());
         vehicle.setLocalitzacio(loc);
         vehicle = vehicleRepo.save(vehicle);
 

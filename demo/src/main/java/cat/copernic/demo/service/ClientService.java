@@ -4,6 +4,7 @@ import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
 import cat.copernic.demo.entities.Usuari;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.ClientRepository;
 import cat.copernic.demo.repository.ReservaRepository;

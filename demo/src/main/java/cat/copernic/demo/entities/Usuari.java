@@ -8,6 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "usuaris")
@@ -15,7 +16,7 @@ import jakarta.validation.constraints.NotBlank;
 public class Usuari {
 
     @Id
-    @Column(nullable = true, unique = true)
+    @Column(length = 9, nullable = true, unique = true)
     private String dni;
 
     @Column(nullable = true)

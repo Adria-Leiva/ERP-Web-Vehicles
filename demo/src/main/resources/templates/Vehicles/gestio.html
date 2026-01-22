@@ -3,178 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <title>Nothingan Pri - Gestió de Vehicles</title>
-
-    <!-- Vehicles CSS -->
     <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
 </head>
 <body>
 
-<!-- Header-->
 <header class="main-header">
-    <div class="top-nav">
+    <div class="top-row">
         <div class="app-title">Nothingan Pri</div>
-
-        <nav class="nav-links">
-            <a href="/validarClients">Validar Clients</a>
-            <a href="/gestioAgents">Gestió d'Agents</a>
-            <a href="/gestioIncidencies">Gestió Incidències</a>
-            <a href="/gestioReserves">Gestió Reserves</a>
-            <a href="/gestioVehicles" aria-current="page">Gestió Vehicles</a>
-        </nav>
-
         <div class="user-profile">
             <span>Nom Admin</span>
             <i>👤</i>
         </div>
     </div>
+
+    <nav class="nav-links-secondary">
+        <a href="/validarClients">Validar Clients</a>
+        <a href="/gestioAgents">Gestió d'Agents</a>
+        <a href="/gestioIncidencies">Gestió Incidències</a>
+        <a href="/gestioReserves">Gestió Reserves</a>
+        <a th:href="@{/gestioVehicles}" aria-current="page">Gestió Vehicles</a>
+        <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
+    </nav>
 </header>
 
-<!-- Barra de busquedes i filtres -->
+<!-- Barra de busquedes i filtres adaptada per Gestió de Vehicles -->
 <div class="search-bar-container">
     <form th:action="@{/gestioVehicles}" method="get" class="filter-form">
-        <input type="text" name="llocRecollida" placeholder="Lloc de Recollida - Devolució"
-               th:value="${param.llocRecollida}">
-
-        <input type="date" name="dataInici" th:value="${param.dataInici}">
-        <input type="date" name="dataFi" th:value="${param.dataFi}">
-
-        <select name="tipusVehicle" th:value="${param.tipusVehicle}">
-            <option value="">Tipus vehicle</option>
-            <option value="SUV">SUV</option>
-            <option value="TURISME">Turisme</option>
+        
+        <select name="localitzacioId">
+            <option value="">Totes les localitzacions</option>
+            <option th:each="l : ${localitzacions}" 
+                    th:value="${l.CodiPostal}" 
+                    th:text="${l.nom}"
+                    th:selected="${param.localitzacioId == l.CodiPostal}">
+            </option>
         </select>
 
-        <input type="number" name="puntuacioMinima" placeholder="Puntuació"
-               min="0" max="10" th:value="${param.puntuacioMinima}">
+        <input type="text" name="matricula" placeholder="Matrícula" th:value="${param.matricula}">
+
+        <select name="disponible">
+            <option value="">Disponibilitat (Tots)</option>
+            <option value="true" th:selected="${param.disponible == 'true'}">Disponible</option>
+            <option value="false" th:selected="${param.disponible == 'false'}">No disponible</option>
+        </select>
+
+        <select name="tipusVehicle">
+            <option value="">Tipus vehicle</option>
+                <option value="City" th:selected="${param.tipusVehicle == 'city'}">City / Turisme</option>
+                <option value="SUV" th:selected="${param.tipusVehicle == 'SUV'}">SUV</option>
+                <option value="Hybrid" th:selected="${param.tipusVehicle == 'hybrid'}">Hybrid</option>
+                <option value="Electric" th:selected="${param.tipusVehicle == 'Electric'}">Electric</option>
+                <option value="Van" th:selected="${param.tipusVehicle == 'Van'}">Furgoneta</option>
+                <option value="Pickup" th:selected="${param.tipusVehicle == 'Pickup'}">Pickup</option>
+                <option value="Offroad" th:selected="${param.tipusVehicle == 'Offroad'}">Offroad</option>
+                <option value="Tank" th:selected="${param.tipusVehicle == 'Tank'}">Carro de combate</option>
+        </select>
+
+        <input type="number" name="puntuacioMinima" placeholder="Punts" min="0" max="10" th:value="${param.puntuacioMinima}">
 
         <button type="submit" class="btn-search">Buscar</button>
+        <a th:href="@{/gestioVehicles}" class="btn-edit" style="text-decoration:none;">Netejar</a>
     </form>
 </div>
 
-<!-- Barra d'accions -->
 <div class="actions-bar">
-    <a href="/vehicles/nou" class="btn-add">Afegir vehicle</a>
+    <a th:href="@{/vehicles/nou}" class="btn-add">Afegir vehicle</a>
 </div>
 
-<!-- Llista de vehicles -->
 <main class="vehicle-list-container">
-
     <div class="vehicle-card" th:each="v : ${vehicles}">
-
-        <!-- Imatge -->
         <div class="vehicle-image">
-            <img th:if="${v.foto != null}"
+            <img th:if="${v.fotoVehicle != null}"
                  th:src="@{'/vehicles/foto/' + ${v.matricula}}"
                  alt="Foto vehicle">
-            <div th:if="${v.foto == null}">No image</div>
+            <div th:if="${v.fotoVehicle == null}">No image</div>
         </div>
 
-        <!-- Detalls -->
         <div class="vehicle-details">
-
-            <!-- Capçalera: puntuació + nom -->
             <div class="vehicle-header">
                 <span class="score-badge" th:text="${v.puntuacio}">8</span>
-                <span class="vehicle-name" th:text="${v.model}">TOYOTA COROLLA</span>
+                <h2 class="vehicle-name">
+                    <span th:text="${v.model} + ' - ' + ${v.matricula}">TOYOTA COROLLA - 1234 ABC</span>
+                    <small style="font-size: 0.7em; color: #666; font-weight: normal;" th:text="'(' + ${v.tipus} + ')'">(SUV)</small>
+                </h2>
             </div>
-
 
             <div class="description-section">
                 <ul>
-                    <li th:text="${v.descripcio}">
-                        Vehicle de 4 portes · 5 persones
-                    </li>
+                    <li th:text="${v.descripcio}">Vehicle details...</li>
                 </ul>
             </div>
 
             <div class="price-and-reserve">
+                <div class="price-container">
+                    <div class="price" th:text="${v.preu} + ' €'">0.00 €</div>
+                    <div class="vehicle-location" 
+                         th:text="${v.localitzacio != null ? 'Localització: ' + v.localitzacio.nom : 'Localització no assignada'}">
+                    </div>
+                </div>
 
-                <div class="price" th:text="${v.preu} + ' €'">40 €</div>
-
-                <!-- Disponible -->
                 <form th:action="@{/vehicles/disponible}" method="post" style="display:inline;">
                     <input type="hidden" name="matricula" th:value="${v.matricula}">
                     <label>
-                        <input type="checkbox"
-                               name="disponible"
-                               th:checked="${v.disponible}"
-                               onchange="this.form.submit()">
+                        <input type="checkbox" name="disponible" th:checked="${v.disponible}" onchange="this.form.submit()">
                         Disponible
                     </label>
                 </form>
 
-                <!-- Editar -->
                 <button type="button" class="btn-edit btn-open-edit"
                         th:attr="data-matricula=${v.matricula},
                                  data-model=${v.model},
+                                 data-tipus=${v.tipus},
                                  data-descripcio=${v.descripcio},
                                  data-preu=${v.preu},
                                  data-puntuacio=${v.puntuacio}">
                     Editar
                 </button>
 
-                <!-- Eliminar -->
-                <form th:action="@{/vehicles/eliminar}"
-                      method="post"
-                      style="display:inline;"
+                <form th:action="@{/vehicles/eliminar}" method="post" style="display:inline;"
                       onsubmit="return confirm('Segur que vols eliminar aquest vehicle?')">
-
                     <input type="hidden" name="matricula" th:value="${v.matricula}">
                     <button type="submit" class="btn-delete">Eliminar</button>
                 </form>
-
             </div>
         </div>
-
     </div>
-
 </main>
-
 
 <!-- Modal editar vehicle -->
 <div id="editVehicleModal" class="modal-overlay" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
         <span class="modal-close" id="modalClose">✖</span>
-
         <h3 id="modalTitle">Editar vehicle</h3>
 
-        <form id="modalForm"
-              th:action="@{/vehicles/editar}"
-              method="post"
-              enctype="multipart/form-data">
-
+        <form id="modalForm" th:action="@{/vehicles/editar}" method="post" enctype="multipart/form-data">
             <input type="hidden" name="matricula" id="modalMatricula">
 
-            <label for="modalModel">Model</label>
+            <label>Model</label>
             <input type="text" id="modalModel" name="model" required>
 
-            <label for="modalDescripcio">Descripció</label>
+            <!-- Tipus is now a dropdown in the modal -->
+            <label>Tipus</label>
+            <select id="modalTipus" name="tipus" required>
+                <option value="City">City / Turisme</option>
+                <option value="SUV">SUV</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Electric">Electric</option>
+                <option value="Van">Furgoneta</option>
+                <option value="Pickup">Pickup</option>
+                <option value="Offroad">Offroad</option>
+                <option value="Tank">Carro de combate</option>
+            </select>
+
+            <label>Descripció</label>
             <textarea id="modalDescripcio" name="descripcio" rows="4"></textarea>
 
-            <label for="modalPreu">Preu (€)</label>
-            <input type="number" id="modalPreu" name="preu" step="0.01" min="0">
+            <label>Preu (€)</label>
+            <input type="number" id="modalPreu" name="preu" step="0.01">
 
-            <label for="modalPuntuacio">Puntuació</label>
+            <label>Puntuació</label>
             <input type="number" id="modalPuntuacio" name="puntuacio" min="0" max="10">
 
-            <label for="modalFoto">Canviar foto</label>
-            <input type="file" id="modalFoto" name="fotoFile" accept="image/*">
+            <label>Localització</label>
+            <select name="localitzacioId" id="modalLocalitzacio" required>
+                <option th:each="l : ${localitzacions}" 
+                        th:value="${l.CodiPostal}" 
+                        th:text="${l.nom}">
+                </option>
+            </select>
+
+            <label>Canviar foto</label>
+            <input type="file" name="fotoFile" accept="image/*">
 
             <div class="modal-actions">
-                <button type="button" class="modal-btn-cancel" id="modalCancel">
-                    Cancel·lar
-                </button>
-                <button type="submit" class="modal-btn-save">
-                    Guardar i sortir
-                </button>
+                <button type="button" class="modal-btn-cancel" id="modalCancel">Cancel·lar</button>
+                <button type="submit" class="modal-btn-save">Guardar canvis</button>
             </div>
         </form>
-
     </div>
 </div>
 
-<!-- JS: Modal editar vehicle -->
 <script>
     const modalOverlay = document.getElementById('editVehicleModal');
     const modalClose = document.getElementById('modalClose');
@@ -182,6 +190,7 @@
 
     const modalMatricula = document.getElementById('modalMatricula');
     const modalModel = document.getElementById('modalModel');
+    const modalTipus = document.getElementById('modalTipus');
     const modalDescripcio = document.getElementById('modalDescripcio');
     const modalPreu = document.getElementById('modalPreu');
     const modalPuntuacio = document.getElementById('modalPuntuacio');
@@ -207,6 +216,7 @@
         btn.addEventListener('click', function(){
             modalMatricula.value = btn.dataset.matricula || '';
             modalModel.value = btn.dataset.model || '';
+            modalTipus.value = btn.dataset.tipus || '';
             modalDescripcio.value = btn.dataset.descripcio || '';
             modalPreu.value = btn.dataset.preu || '';
             modalPuntuacio.value = btn.dataset.puntuacio || '';
