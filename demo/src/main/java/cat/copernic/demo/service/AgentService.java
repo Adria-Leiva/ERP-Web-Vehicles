@@ -2,6 +2,7 @@ package cat.copernic.demo.service;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Localitzacio;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.AgentRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
@@ -64,9 +65,10 @@ public class AgentService {
     @Transactional
     public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) {
         agentRepository.findByDni(dni).ifPresent(agent -> {
+            // Actualizo los datos básicos del agente
             agent.setNom(agentData.getNom());
             agent.setEmail(agentData.getEmail());
-            agent.setRolAgent(agentData.getRolAgent());
+            agent.setRol(agentData.getRol());
             
             if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
                 agent.setPassword(agentData.getPassword());

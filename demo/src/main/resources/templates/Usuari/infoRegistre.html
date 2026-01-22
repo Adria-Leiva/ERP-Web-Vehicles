@@ -1,0 +1,119 @@
+                            
+                       
+                            
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dades de Contacte - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/css/registreLogin.css}">
+    
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="card-container info-card">
+            <div class="image-header"></div>
+            <div class="black-title-box">DADES DE CONTACTE</div>
+
+            <div class="form-section">
+                <form th:action="@{/finalitzarRegistre}" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="dni" th:value="${usuari.dni}"/>
+                    
+                    <div class="grid-container">
+                        <div class="column">
+
+                            <!-- Nom Complet -->
+                            <div class="field-wrapper">
+                                <label>NOM COMPLET</label>
+                                <input type="text" name="nom" placeholder="Nom i Cognoms" required 
+                                    pattern="^[A-Z][a-zà-ÿA-Z]*([-'][A-Z][a-zà-ÿA-Z]*)?(\s[A-Z][a-zà-ÿA-Z]*([-'][A-Z][a-zà-ÿA-Z]*)?)+$" 
+                                    title="Escriu Nom i Cognoms amb majúscules inicials (Ex: Jean-Claude D'Angelo López)">
+                            </div>
+
+                            <!-- Telf -->
+                            <div class="field-wrapper">
+                                <label>TELÈFON</label>
+                                <input type="text" name="telefon" id="telefon" placeholder="600 00 00 00" 
+                                    pattern="[0-9]{3} [0-9]{2} [0-9]{2} [0-9]{2}" title="Format: XXX XX XX XX" required maxlength="12">
+                            </div>
+
+                            <!-- Adreça -->
+                            <div class="field-wrapper">
+                                <label>ADREÇA DOMICILI</label>
+                                <input type="text" name="adrecaDomicili" placeholder="Carrer, número" required>
+                            </div>
+
+                            <!-- DNI (més gran) -->
+                            <div class="column">
+                                <div class="field-wrapper">
+                                    <label for="fotoDNI">FOTO DNI:</label>
+                                    <input type="file" id="fotoDNI" name="fotoDNI" accept="image/*" required>
+                                </div>
+                                <div class="photo-placeholder" id="photoPlaceholderDNI" style="min-height:250px;">
+                                    <span>FOTO DNI</span>
+                                    <div class="corners"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="column">
+
+                            <!-- Tipus Llicència -->
+                            <div class="field-wrapper">
+                                <label>TIPUS LLICÈNCIA</label>
+                                <select name="tipusLlicencia" required>
+                                    <option value="" disabled selected>Selecciona un permís</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </div>
+
+                            <!-- Caducitat Llicència -->
+                            <div class="field-wrapper">
+                                <label>CADUCITAT LLICÈNCIA</label>
+                                <input type="date" id="caducitat-llicencia" name="dataCaducitatLlicencia" required>
+                            </div>
+
+                            <!-- Num Tarjeta Crèdit -->
+                            <div class="field-wrapper">
+                                <label>NÚMERO TARGETA CRÈDIT</label>
+                                <input type="text" name="numeroTargetaCredit" id="targeta" 
+                                    placeholder="0000 0000 0000 0000" 
+                                    pattern="(\d{4} ){3}\d{4}" title="16 números amb espais cada 4 dígits" required maxlength="19">
+                            </div>
+
+                            <!-- Caducitat del DNI -->
+                            <div class="field-wrapper">
+                                <label>CADUCITAT DNI</label>
+                                <input type="date" id="caducitat-dni" name="dataCaducitatDni" required>
+                            </div>
+
+                            <!-- Llicència -->
+                            <div class="column">
+                                <div class="field-wrapper">
+                                    <label for="fotoLlicencia">FOTO LLICÈNCIA:</label>
+                                    <input type="file" id="fotoLlicencia" name="fotoLlicencia" accept="image/*" required>
+                                </div>
+                                <div class="photo-placeholder" id="photoPlaceholderLlicencia" style="min-height:150px;">
+                                    <span>FOTO LLICÈNCIA</span>
+                                    <div class="corners"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-wrapper" style="display: flex; gap: 20px; margin-top: 30px;">
+                        <button type="button" class="btn-white" onclick="history.back()">TORNAR</button>
+                        <button type="submit" class="btn-black">SIGN IN</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/js/registreLogin.js}"></script>
+</body>
+</html>

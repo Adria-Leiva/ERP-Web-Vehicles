@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Enregistrament - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/css/registreLogin.css}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="card-container">
+            
+            <div class="image-header"></div>
+
+            <div class="black-title-box">
+                ENREGISTRAMENT
+            </div>
+
+            <div class="form-section">
+                <form th:action="@{/validar-primer-pas}" method="post">
+                    
+                    <div class="field-wrapper">
+                        <label>EMAIL</label>
+                        <input type="email" 
+                            name="email" 
+                            placeholder="exemple@correu.com" 
+                            pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" 
+                            title="L'email ha de tenir un format vàlid (exemple@domini.com)"
+                            required>
+                    </div>
+
+                    <div class="field-wrapper">
+                        <label>PASSWORD</label>
+                        <input type="password" 
+                            name="password" 
+                            placeholder="Password" 
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                            title="Mín. 8 caràcters: ha d'incloure majúscules, minúscules i números"
+                            required>
+                    </div>
+                            
+                    <div class="field-wrapper">
+                        <label>DNI</label>
+                        <input type="text" 
+                            name="dni" 
+                            placeholder="12345678X" 
+                            pattern="[0-9]{8}[A-Z]" 
+                            title="8 números i 1 lletra majúscula" 
+                            required maxlength="9">
+                    </div>
+
+                    <!-- Mostra l'error si existeix de DNI o Email-->
+                    <div th:if="${dniError}" class="error-message" th:text="${dniError}"></div>
+                    <div th:if="${emailError}" class="error-message" th:text="${emailError}"></div>
+
+                    <div class="button-wrapper">
+                        <button type="submit" class="btn-black">CONTINUAR</button>
+                    </div>
+                </form>
+
+                <div class="footer-text">
+                    Ja estàs registrat/ada? <a th:href="@{/login}">Inicia sessió</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

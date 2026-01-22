@@ -2,19 +2,28 @@ package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.service.AgentService;
 
 import cat.copernic.demo.service.ClientService;
+import cat.copernic.demo.service.UsuariService;
+import jakarta.validation.constraints.Pattern;
 import cat.copernic.demo.service.LocalitzacioService;
+import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.entities.Vehicle;
+
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+@Validated
 @Controller
 
 public class AgentController {
@@ -22,11 +31,15 @@ public class AgentController {
     private final AgentService agentService;
     private final ClientService clientService;
     private final LocalitzacioService localitzacioService;
+    private final UsuariService usuariService;
+    
 
-    public AgentController(AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService) {
+    public AgentController(UsuariService usuariService,AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService) {
         this.agentService = agentService;
         this.clientService = clientService;
         this.localitzacioService = localitzacioService;
+        this.usuariService = usuariService;
+       
     }
 
 
@@ -55,28 +68,51 @@ public class AgentController {
 
         return "Agent/GestioAgentsAdmin";
     }
-
     
     @GetMapping("/validarClients")
-    public String showValidarClients(Model model) {
-        List<Client> clients = clientService.obtenirTotsElsClients(); 
-        System.out.println("DEBUG: Se han cargado " + clients.size() + " clientes de la BD.");
+    public String showValidarClients(@RequestParam(required = false) String nom, @RequestParam(required = false) String email,
+    @RequestParam(required = false) String telefon,
+    Model model) { 
+
+        try {
+        List<Usuari> clients = usuariService.buscarUsuarisFiltres(nom, email, telefon);
         model.addAttribute("clients", clients);
-        model.addAttribute("clientNou", new Client());
+        model.addAttribute("clientNou", new Usuari());
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("clients", new ArrayList<>()); 
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("clientNou", new Usuari());
+        }
         return "Agent/ValidarClientsAgent"; 
     }
 
     @PostMapping("/agent/clients/afegir")
-    public String afegirClient(@ModelAttribute Client client) {
-        System.out.println("LOG: Intentant afegir client: " + client.getNom());
-        clientService.saveClient(client);
-        return "redirect:/validarClients";
+    public String afegirClient(
+        @ModelAttribute("clientNou") Client client,
+        Model model) 
+    {
 
+        Optional<String> error = clientService.saveClient(client);
+
+        if (error.isPresent()) {
+            model.addAttribute("error", error.get());
+            model.addAttribute("clientNou", client);
+            return "Agent/ValidarClientsAgent";
+        }   
+
+        return "redirect:/validarClients";
     }
+
     @PostMapping("/agent/clients/editarClient")
-    public String guardarEdicioClient(@ModelAttribute("client") Client client) {
-        System.out.println("LOG: Intentant editar client amb DNI: " + client.getDni());
-        clientService.updateClient(client.getDni(), client);
+    public String editarClient(@ModelAttribute("client") Client client, 
+    RedirectAttributes flash) {
+        
+        try {
+            clientService.updateClient(client.getDni(), client);
+            flash.addFlashAttribute("success", "Client actualitzat correctament.");
+        } catch (Exception e) {
+            flash.addFlashAttribute("error", "Error en actualitzar el client: " + e.getMessage());
+        }
         return "redirect:/validarClients";
     }
 
@@ -90,7 +126,17 @@ public class AgentController {
     public String eliminarClient(@RequestParam("dni") String dni) {
     clientService.eliminarClient(dni);
     return "redirect:/validarClients";
-}
+    }
+
+     @GetMapping("/agent/clients/buscar")
+    public List<Usuari> buscar(
+            @RequestParam(required = false) String cognom,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) 
+            @Pattern(regexp = "^(\\+34)?[0-9]{9}$",message = "Formato de teléfono incorrecto" )
+            String telefon) {
+        return usuariService.buscarUsuarisFiltres(cognom, email, telefon);
+        }
 
     @GetMapping("/gestioIncidencies")
     public String showGestioIncidencies() {
@@ -136,14 +182,14 @@ public class AgentController {
         return agentService.crearReserva(reserva);
     }
 
-    @PutMapping("/reserves/{id}/validar")
-    public Reserva validarReserva(@PathVariable Long id) {
-        return agentService.validarReserva(id);
+    @PutMapping("/reserves/{dni}/validar")
+    public Reserva validarReserva(@PathVariable Long dni) {
+        return agentService.validarReserva(dni);
     }
 
-    @DeleteMapping("/reserves/{id}")
-    public void eliminarReserva(@PathVariable Long id) {
-        agentService.eliminarReserva(id);
+    @DeleteMapping("/reserves/{dni}")
+    public void eliminarReserva(@PathVariable Long dni) {
+        agentService.eliminarReserva(dni);
     }
     */
 }
