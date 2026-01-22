@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 @Table(name = "agents")
 public class Agent extends Usuari {
 
+    //RELACIONS
     @OneToOne(mappedBy = "agent", optional = true)
     private Localitzacio localitzacio;
 
@@ -16,8 +17,8 @@ public class Agent extends Usuari {
 
     // GETTERS & SETTERS CORRECTOS
 
-    public Localitzacio getLocalitzacio() { return localitzacio; }
     public void setLocalitzacio(Localitzacio localitzacio) { this.localitzacio = localitzacio; }
+    public Localitzacio getLocalitzacio() { return this.localitzacio; }
 
     public Agent(String dni, String nom, String email, String password) {
         super();

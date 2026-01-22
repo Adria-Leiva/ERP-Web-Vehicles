@@ -46,7 +46,7 @@ public class AgentService {
             // Actualizo los datos básicos del agente
             agent.setNom(agentData.getNom());
             agent.setEmail(agentData.getEmail());
-            agent.setRol(agentData.getRol());   // <-- ahora sí usamos el rol del formulario
+            agent.setRol(agentData.getRol());
             
             // Actualiza la contraseña solo si no está vacía
             if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {

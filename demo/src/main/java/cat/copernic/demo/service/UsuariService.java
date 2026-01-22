@@ -9,6 +9,11 @@ import org.springframework.stereotype.Service;
 import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Usuari.Rol;
 import cat.copernic.demo.repository.UsuariRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UsuariService {
@@ -90,7 +95,7 @@ public class UsuariService {
      * @param email Email de l'usuari
      * @return Usuari si existeix, null en cas contrari
      */
-    public Usuari findByEmail(String email) {
+    public Optional<Usuari> findByEmail(String email) {
         return usuariRepository.findByEmail(email);
     }
 
@@ -140,5 +145,28 @@ public class UsuariService {
     //----------------------------------- CLIENTES -------------------------------
     public List<Usuari> findAllClients() {
         return usuariRepository.findByRolIn(Arrays.asList(Rol.NO_REGISTRAT, Rol.CLIENT));
+    }
+
+    public List<Usuari> buscarUsuarisFiltres(String nom, String email, String telefon) {
+
+        // Validación de formato
+        if (nom != null && !nom.isBlank() && !nom.matches("^[A-Za-zÀ-ÿ\\s'-]{2,50}$")) {
+            throw new IllegalArgumentException("Format de nom incorrecte");
+        }
+
+        if (email != null && !email.isBlank() && !email.matches("^[a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]*\\.[a-zA-Z]{2,}$")) {
+            throw new IllegalArgumentException("Format email incorrecte");
+        }
+
+        if (telefon != null && !telefon.isBlank() && !telefon.matches("^[0-9]{9}$")) {
+            throw new IllegalArgumentException("Formato de telèfon incorrecte");
+        }
+
+        // Convertir strings vacíos en null para la query
+        if (nom != null && nom.isBlank()) nom = null;
+        if (email != null && email.isBlank()) email = null;
+        if (telefon != null && telefon.isBlank()) telefon = null;
+
+        return usuariRepository.buscarClientsFiltres(nom, email, telefon);
     }
 }

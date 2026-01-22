@@ -62,31 +62,78 @@ window.addEventListener('click', (event) => {
 });
 
 
-// =========   MODAL: EDITAR AGENT   =========
-const editButtons = document.querySelectorAll('.btn-edit');
-const editModal = document.getElementById('editAgentModal');
-const editClose = editModal.querySelector('.close');
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Identificació de les dues modals independents
+    const detailsModal = document.getElementById('viewAgentModal'); 
+    const editModal = document.getElementById('editAgentModal');
 
-// Abrir modal y rellenar datos
-document.querySelectorAll('.btn-edit').forEach(button => {
-    button.addEventListener('click', function () {
+    // 2. Lògica per a la Modal de VEURE DETALLS
+    document.querySelectorAll('.btn-detalls').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // CORRECCIÓ: IDs idèntics al HTML (detalls...) i ús de .value per a inputs
+            document.getElementById('detallsDni').value = this.dataset.dni || '';
+            document.getElementById('detallsNom').value = this.dataset.nom || '';
+            document.getElementById('detallsEmail').value = this.dataset.email || '';
+            document.getElementById('detallsTelefon').value = this.dataset.telefon || '';
+            document.getElementById('detallsAdreca').value = this.dataset.adreca || '';
+            document.getElementById('detallsTipusLlicencia').value = this.dataset.tipusLlicencia || '';
+            document.getElementById('detallsCaducitatDNI').value = this.dataset.caducitatDni || '';
+            document.getElementById('detallsCaducitatLlicencia').value = this.dataset.caducitatLlicencia || '';
 
-        document.getElementById('editDniInput').value = this.dataset.dni;
-        document.getElementById('editNomInput').value = this.dataset.nom;
-        document.getElementById('editEmailInput').value = this.dataset.email;
-
-        editModal.style.display = 'block';
+            // Mostrem la modal específica de detalls
+            if (detailsModal) {
+                detailsModal.style.display = 'block';
+            }
+        });
     });
-});
 
-// Cerrar modal con la X
-editClose.addEventListener('click', () => {
-    editModal.style.display = 'none';
-});
+    // 3. Lògica per a la Modal d'EDITAR
+    document.querySelectorAll('.btn-edit').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
 
-// Cerrar modal si clic fuera del contenido
-window.addEventListener('click', (event) => {
-    if (event.target === editModal) {
-        editModal.style.display = 'none';
-    }
+            document.getElementById('editDniInput').value = this.dataset.dni || '';
+            document.getElementById('editNomInput').value = this.dataset.nom || '';
+            document.getElementById('editEmailInput').value = this.dataset.email || '';
+            document.getElementById('editTelefonInput').value = this.dataset.telefon || '';
+            document.getElementById('editAdrecaInput').value = this.dataset.adreca || '';
+            document.getElementById('editCaducitatDNI').value = this.dataset.caducitatDni || '';
+            document.getElementById('editCaducitatLlicencia').value = this.dataset.caducitatLlicencia || '';
+            document.getElementById('tipusLlicenciaSelect').value = this.dataset.tipusLlicencia || '';
+
+            if (editModal) {
+                editModal.style.display = 'block';
+            }
+        });
+    });
+
+    // 4. Gestió de tancaments
+    
+    // CORRECCIÓ: Afegim selector per a la "X" i el botó "Tancar" de la modal de detalls
+    const closeButtonsDetalls = detailsModal ? detailsModal.querySelectorAll('.close, .btn-cancel') : [];
+    closeButtonsDetalls.forEach(btn => {
+        btn.addEventListener('click', function() {
+            detailsModal.style.display = 'none';
+        });
+    });
+
+    // Tancar la d'editar
+    const closeButtonsEdit = editModal ? editModal.querySelectorAll('.close, .btn-cancel') : [];
+    closeButtonsEdit.forEach(btn => {
+        btn.addEventListener('click', function() {
+            editModal.style.display = 'none';
+        });
+    });
+
+    // Tancar en fer clic fora
+    window.onclick = function(event) {
+        if (event.target == detailsModal) {
+            detailsModal.style.display = "none";
+        }
+        if (event.target == editModal) {
+            editModal.style.display = "none";
+        }
+    };
 });

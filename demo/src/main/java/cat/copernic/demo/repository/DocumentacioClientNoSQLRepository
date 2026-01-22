@@ -1,0 +1,11 @@
+package cat.copernic.demo.repository;
+
+import cat.copernic.demo.entities.DocumentacioClientNoSQL;;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.stereotype.Repository;
+
+
+@Repository
+public interface DocumentacioClientNoSQLRepository extends MongoRepository<DocumentacioClientNoSQL, String>{
+
+}

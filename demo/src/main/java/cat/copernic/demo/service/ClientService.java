@@ -4,9 +4,11 @@ import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
 import cat.copernic.demo.entities.Usuari;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.ClientRepository;
 import cat.copernic.demo.repository.ReservaRepository;
+import cat.copernic.demo.repository.UsuariRepository;
 import cat.copernic.demo.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
 
@@ -20,22 +22,21 @@ public class ClientService {
     private final ClientRepository clientRepository;
     private final VehicleRepository vehicleRepository;
     private final ReservaRepository reservaRepository;
+    private final UsuariRepository usuariRepository;
 
     public ClientService(ClientRepository clientRepository,
                          VehicleRepository vehicleRepository,
-                         ReservaRepository reservaRepository) {
+                         ReservaRepository reservaRepository,
+                        UsuariRepository usuariRepository) {
         this.clientRepository = clientRepository;
         this.vehicleRepository = vehicleRepository;
         this.reservaRepository = reservaRepository;
+        this.usuariRepository = usuariRepository;
     }
     //Obtenir tots els clients, tan si estan valdiats com si no
     public List<Client> obtenirTotsElsClients() {
         return clientRepository.findTotsClients();
     }
-
-    public Optional<Client> obtenirClientPerDni(String dni) {
-    return clientRepository.findByDni(dni);
-}
 
     // Veure catàleg de vehicles
     public List<Vehicle> veureCataleg() {
@@ -71,11 +72,26 @@ public class ClientService {
         return client != null ? client.getReserves() : null;
     }*/
 
-    public Client saveClient(Client client) {
-        if (client.getFoto() == null ) {
-       client.setFoto(new byte[0]);
-    }
-        return clientRepository.save(client);
+    public Optional<String> saveClient(Client client) {
+
+        if (client.getFoto() == null) {
+            client.setFoto(new byte[0]);
+        }
+
+        if (usuariRepository.existsByDni(client.getDni())) {
+            return Optional.of("Ja existeix un usuari amb aquest DNI");
+        }
+
+        if (usuariRepository.existsByEmail(client.getEmail())) {
+            return Optional.of("Ja existeix un usuari amb aquest email");
+        }
+
+        if (usuariRepository.existsByTelefon(client.getTelefon())) {
+            return Optional.of("Ja existeix un usuari amb aquest telèfon");
+        }
+
+        clientRepository.save(client);
+        return Optional.empty();
     }
 
     public void deleteClientByDni(String dni) {
@@ -83,44 +99,55 @@ public class ClientService {
                        .ifPresent(clientRepository::delete);
     }
 
-    public void updateClient(String DNI, Client clientData) {
-        clientRepository.findByDni(DNI).ifPresent(client -> {
-            // Actualitzo les meves dades bàsiques
-            client.setNom(clientData.getNom());
-            client.setEmail(clientData.getEmail());
-            
-            // El rol ara és un Enum, no un String
-            if (clientData.getRol() != null) {
-                client.setRol(clientData.getRol());
-            }
-            
-            // Només canvio la meva contrasenya si s'ha omplert el camp
-            if (clientData.getPassword() != null && !clientData.getPassword().isBlank()) {
-                client.setPassword(clientData.getPassword());
-            }
+   public void updateClient(String dni, Client clientData) throws Exception {
 
-            // Evito nuls en camps obligatoris
-            if (client.getNom() == null) client.setNom("");
-            if (client.getFoto() == null) client.setFoto(new byte[0]);
+    Optional<Usuari> userConEmail = usuariRepository.findByEmail(clientData.getEmail());
+    if (userConEmail.isPresent() && !userConEmail.get().getDni().equals(dni)) {
+        throw new Exception("L'email ja està registrat per un altre usuari.");
+    }
 
-            clientRepository.save(client);
-        });
+    // 2. Verificar si el teléfono ja el te un altre usuari
+    Optional<Usuari> userConTel = usuariRepository.findByTelefon(clientData.getTelefon());
+    if (userConTel.isPresent() && !userConTel.get().getDni().equals(dni)) {
+        throw new Exception("El telèfon ja està registrat per un altre usuari.");
+    }
+
+    clientRepository.findByDni(dni).ifPresent(client -> {
+        client.setNom(clientData.getNom());
+        client.setEmail(clientData.getEmail());
+        client.setTelefon(clientData.getTelefon());
+        client.setAdrecaDomicili(clientData.getAdrecaDomicili());
+
+        // Actualiza la contraseña solo si no está vacía
+        if (clientData.getPassword() != null && !clientData.getPassword().isBlank()) {
+            client.setPassword(clientData.getPassword());
+        }
+
+        // Evitamos errores de SQL si estos campos son NOT NULL en BD
+        /*if (client.getNom() == null) client.setNom("");
+        if (client.getFoto() == null) client.setFoto(new byte[0]);*/
+
+        clientRepository.save(client);
+    });
     }
 
     //Aquesta funcio es cridada en el moment de validar un client des de l'AgentController
     public void validarClient(String dni) {
-        clientRepository.findByDni(dni).ifPresent(client -> {
-            client.setRol(Usuari.Rol.CLIENT); // 1. Assignem rol de CLIENT ja registrat
-            
-            if (client.getNom() == null) client.setNom("");// 2. Blindem camps obligatoris que podrien estar nuls
-            
-            // Comprovació temporal fins que tractem la foto en el formulari
-            if (client.getFoto() == null) client.setFoto(new byte[0]);
-            
-            clientRepository.save(client); // 3. Guardem
-        });
-    }
-    
+    clientRepository.findByDni(dni).ifPresent(client -> {
+        // 1. Assignem rol de CLIENT ja registrat
+        client.setRol(Usuari.Rol.CLIENT);
+        
+        
+        if (client.getNom() == null) client.setNom("");
+
+        
+        if (client.getFoto() == null) client.setFoto(new byte[0]);
+        
+        // 3. Guardamos
+        clientRepository.save(client);
+    });
+}
+
     public void eliminarClient(String dni) {
         // Buscamos si existe antes de borrar
         if (clientRepository.existsById(dni)) {
