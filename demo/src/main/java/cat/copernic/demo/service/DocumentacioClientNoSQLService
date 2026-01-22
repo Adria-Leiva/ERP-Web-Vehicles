@@ -1,0 +1,40 @@
+package cat.copernic.demo.service;
+
+import cat.copernic.demo.entities.DocumentacioClientNoSQL; 
+import cat.copernic.demo.repository.DocumentacioClientNoSQLRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile; 
+import java.io.IOException;
+import java.util.ArrayList; 
+import java.util.List; 
+
+@Service
+public class DocumentacioClientNoSQLService {
+    @Autowired
+    private DocumentacioClientNoSQLRepository documentacioClientNoSQLRepository;//mongoDB
+
+    public void guardarDocumentsClient(String dni, MultipartFile fotoDni, MultipartFile fotoLlicencia) throws IOException {
+        List<byte[]> contenido = new ArrayList<>();
+        List<String> nombres = new ArrayList<>();
+
+        if (fotoDni != null && !fotoDni.isEmpty()) {
+            contenido.add(fotoDni.getBytes());
+            nombres.add("DNI_" + dni + "_" + fotoDni.getOriginalFilename());
+        }
+
+        if (fotoLlicencia != null && !fotoLlicencia.isEmpty()) {
+            contenido.add(fotoLlicencia.getBytes());
+            nombres.add("Llicencia_" + dni + "_" + fotoLlicencia.getOriginalFilename());
+        }
+
+        if (!contenido.isEmpty()) {
+            DocumentacioClientNoSQL docs = new DocumentacioClientNoSQL(dni, contenido, nombres);
+            documentacioClientNoSQLRepository.save(docs);
+        }
+    }
+
+    public DocumentacioClientNoSQL obtenerDocumentosPorDni(String dni) {
+        return documentacioClientNoSQLRepository.findById(dni).orElse(null);
+    }
+}

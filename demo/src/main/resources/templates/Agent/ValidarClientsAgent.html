@@ -28,7 +28,7 @@
         <!-- Navegació secundària d'administració -->
         <nav class="nav-links-secondary">
             <a th:href="@{/validarClients}" style="background-color: #555;">Validar Clients</a>
-            <a th:href="@{/gestioAgents}" >Gestió d'Agents</a>
+            <a th:href="@{/gestioAgents}">Gestió d'Agents</a>
             <a th:href="@{/gestioIncidencies}">Gestió Incidències</a>
             <a th:href="@{/gestioReserves}">Gestió Reserves</a>
             <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
@@ -276,7 +276,7 @@
                         <!-- mirar com assignar rol client
                          <div>
                             <label for="editRolInput">Rol:</label>
-                            <select id="editRolInput" name="rolAgent" required>
+                            <select id="editRolInput" name="rol" required>
                                 <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}"
                                         th:value="${rol}" th:text="${rol}"></option>
                             </select>

@@ -3,11 +3,14 @@ package cat.copernic.demo.controller;
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Usuari;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.service.AgentService;
 
 import cat.copernic.demo.service.ClientService;
 import cat.copernic.demo.service.UsuariService;
 import jakarta.validation.constraints.Pattern;
+import cat.copernic.demo.service.LocalitzacioService;
+import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.entities.Vehicle;
 
 import org.springframework.stereotype.Controller;
@@ -25,12 +28,16 @@ public class AgentController {
 
     private final AgentService agentService;
     private final ClientService clientService;
+    private final LocalitzacioService localitzacioService;
     private final UsuariService usuariService;
+    
 
-    public AgentController(UsuariService usuariService,AgentService agentService, ClientService clientService) {
+    public AgentController(UsuariService usuariService,AgentService agentService, ClientService clientService, LocalitzacioService localitzacioService) {
         this.agentService = agentService;
         this.clientService = clientService;
+        this.localitzacioService = localitzacioService;
         this.usuariService = usuariService;
+       
     }
 
 
@@ -50,29 +57,33 @@ public class AgentController {
         else {
             agents = agentService.findAgentsByDni(dni);
         }
-        
+
         model.addAttribute("agents", agents);
         model.addAttribute("agentNou", new Agent());
+
+        // Afegir llista de localitzacions disponibles
+        model.addAttribute("localitzacions", localitzacioService.llistarTotes());
+
         return "Agent/GestioAgentsAdmin";
     }
-
     
     @GetMapping("/validarClients")
     public String showValidarClients(Model model) {
-        List<Client> clients = clientService.obtenirTotsElsClients(); 
-        System.out.println("DEBUG: Se han cargado " + clients.size() + " clientes de la BD.");
+        List<Usuari> clients = usuariService.findAllClients();
+
         model.addAttribute("clients", clients);
-        model.addAttribute("clientNou", new Client());
-        return "Agent/ValidarClientsAgent"; 
+        model.addAttribute("clientNou", new Usuari());
+
+        return "Agent/ValidarClientsAgent";
     }
 
     @PostMapping("/agent/clients/afegir")
-    public String afegirClient(@ModelAttribute Client client) {
-        System.out.println("LOG: Intentant afegir client: " + client.getNom());
-        clientService.saveClient(client);
-        return "redirect:/validarClients";
+    public String afegirClient(@ModelAttribute("clientNou") Usuari clientNou) {
+        usuariService.save(clientNou);
 
+        return "redirect:/validarClients";
     }
+
     @PostMapping("/agent/clients/editarClient")
     public String guardarEdicioClient(@ModelAttribute("client") Client client) {
         System.out.println("LOG: Intentant editar client amb DNI: " + client.getDni());
@@ -113,10 +124,9 @@ public class AgentController {
     }
 
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute Agent agent) {
-        agentService.saveAgent(agent);
+    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam(value = "localitzacio", required = false) String codiPostal) {
+        agentService.saveAgent(agent, codiPostal);
         return "redirect:/gestioAgents";
-
     }
 
     @PostMapping("/agents/guardarEdicio")
@@ -147,14 +157,14 @@ public class AgentController {
         return agentService.crearReserva(reserva);
     }
 
-    @PutMapping("/reserves/{id}/validar")
-    public Reserva validarReserva(@PathVariable Long id) {
-        return agentService.validarReserva(id);
+    @PutMapping("/reserves/{dni}/validar")
+    public Reserva validarReserva(@PathVariable Long dni) {
+        return agentService.validarReserva(dni);
     }
 
-    @DeleteMapping("/reserves/{id}")
-    public void eliminarReserva(@PathVariable Long id) {
-        agentService.eliminarReserva(id);
+    @DeleteMapping("/reserves/{dni}")
+    public void eliminarReserva(@PathVariable Long dni) {
+        agentService.eliminarReserva(dni);
     }
     */
 }

@@ -58,75 +58,50 @@
             </form>
 
 
-        <!-- =========   FORMULARI NOU AGENT   ========= -->
-        <!-- Targeta amb el formulari per crear un nou agent -->
-        <div id="newAgentCard" class="new-agent-form-card">
+        <!-- ========= FORMULARI NOU AGENT ========= -->
+        <div id="newAgentCard" class="new-agent-form-card" style="display:none;">
             <h3>Dades del Nou Agent</h3>
 
             <form th:action="@{/agents/afegir}" th:object="${agentNou}" method="post">
                 <div class="form-grid">
-                    
-                    <!-- DNI de l'agent -->
                     <div>
                         <label for="new_dni">DNI:</label>
-                        <input type="text" 
-                            id="new_dni" 
-                            th:field="*{dni}" 
-                            required
-                            pattern="^[0-9]{8}[A-Z]$"
-                            title="El DNI ha de tenir 8 números i una lletra majúscula final (Ex: 12345678A)"
-                            placeholder="12345678A"/>
-                    </div>
-                    
-                    <!-- Nom complet -->
-                    <div>
-                        <label for="new_nom">Nom Complet:</label>
-                        <input type="text" 
-                            id="new_nom" 
-                            th:field="*{nom}" 
-                            required
-                            pattern="^([A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?\s){1,2}[A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?$"
-                            title="Introdueix 2 o 3 paraules, cada una amb la primera lletra en majúscula. Els guions són permesos. Ex: Maria Soler-Pons"
-                            placeholder="Maria Soler Pons"/>
-                    </div>
-                    
-                    <!-- Email -->
-                    <div>
-                        <label for="new_email">Email (Usuari):</label>
-                        <input type="email" 
-                            id="new_email" 
-                            th:field="*{email}" 
-                            required
-                            pattern=^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]+$
-                            title="Introdueix un email vàlid amb format: usuari@domini.cat"
-                            placeholder="usuari@domini.cat"/>
-                    </div>
-                    
-                    <!-- Contrasenya -->
-                    <div>
-                        <label for="new_password">Contrasenya:</label>
-                        <input type="password" 
-                            id="new_password" 
-                            th:field="*{password}" 
-                            required
-                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
-                            title="Mínim 8 caràcters, amb almenys una majúscula, una minúscula i un número"
-                            placeholder="Mín. 8 ctrs: Maj, min, num"/>
+                        <input type="text" id="new_dni" th:field="*{dni}" required
+                            pattern="^[0-9]{8}[A-Z]$" placeholder="12345678A" 
+                            title="El DNI ha de tenir 8 números i una lletra majúscula final"/>
                     </div>
 
-                    <!-- Rol de l'agent -->
                     <div>
-                        <label for="new_rolAgent">Rol:</label>
-                        <select id="new_rolAgent" th:field="*{rolAgent}" required>
-                            <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}" 
-                                    th:value="${rol}" 
-                                    th:text="${rol}">Rol</option>
+                        <label for="new_nom">Nom Complet:</label>
+                        <input type="text" id="new_nom" th:field="*{nom}" required
+                            pattern="^([A-Z][a-zà-ÿA-Z]*([-'][A-Z][a-zà-ÿ]*)?\s){1,2}[A-Z][a-zà-ÿA-Z]*([-'][A-Z][a-zà-ÿ]*)?$"
+                            placeholder="Maria Soler Pons" 
+                            title="Introdueix 2 o 3 paraules, primera lletra majúscula"/>
+                    </div>
+
+                    <div>
+                        <label for="new_email">Email:</label>
+                        <input type="email" id="new_email" th:field="*{email}" required
+                            placeholder="usuari@domini.cat"/>
+                    </div>
+
+                    <div>
+                        <label for="new_password">Contrasenya:</label>
+                        <input type="password" id="new_password" th:field="*{password}" required
+                            placeholder="Mín. 8 ctrs: Maj, min, num"/>
+                    </div>
+                    
+                    <div>
+                        <label for="newRolInput">Rol:</label>
+                        <select id="newRolInput" name="rol" required>
+                            <option th:each="rolItem : ${T(cat.copernic.demo.entities.Usuari$Rol).values()}"
+                                    th:if="${rolItem.name() != 'CLIENT' && rolItem.name() != 'NO_REGISTRAT'}"
+                                    th:value="${rolItem}" th:text="${rolItem}"></option>
                         </select>
                     </div>
 
                 </div>
-                
-                <!-- Botó per guardar i crear l'agent -->
+
                 <button type="submit" class="btn-save-agent">Guardar i Crear Agent</button>
             </form>
         </div>
@@ -150,7 +125,7 @@
                         <ul>
                             <li th:text="|DNI: ${agent.dni}|">DNI: 00000000A</li>
                             <li th:text="|Email: ${agent.email}|">Email: agent@empresa.com</li>
-                            <li th:text="|Rol: ${agent.rolAgent.name()}|">Rol: Agent/Admin</li>
+                            <li th:text="|Rol: ${agent.rol.name()}|">Rol: Agent/Admin</li>
                             <li th:text="'Localització: ' + ${agent.localitzacio != null ? agent.localitzacio.nom : 'Pendent de dades'}">Localització: Pendent de dades</li>
                         </ul>
                     </div>
@@ -172,15 +147,14 @@
                     </button>
 
                     <!-- BOTÓN: VEURE DETALLS -->
-                    <button class="btn-view-details"
-                            type="button"
-                            th:attr="data-dni=${agent.dni},
-                                     data-nom=${agent.nom},
-                                     data-email=${agent.email},
-                                     data-rol=${agent.rolAgent.name()}">
+                    <button class="btn-view-details" 
+                        type="button" 
+                        th:attr="data-dni=${agent.dni}, 
+                                 data-nom=${agent.nom},  
+                                 data-email=${agent.email}, 
+                                 data-rol=${agent.rol.name()}">
                         Veure Detalls
                     </button>
-
                 </div>
             </div>
             
@@ -192,11 +166,12 @@
         </div>
 
 
-        <!-- =========   MODAL: CONFIRMACIÓ D'ELIMINACIÓ   ========= -->
+        <!-- ========= MODAL ELIMINAR AGENT ========= -->
         <div id="deleteAgentModal" class="modal" style="display:none;">
             <div class="modal-content">
                 <span class="close">&times;</span>
                 <h3>Confirmar eliminació d'agent</h3>
+                
                 <p id="modalAgentInfo">Estàs segur de voler eliminar aquest agent?</p>
 
                 <form th:action="@{/agents/eliminar}" method="post">
@@ -208,7 +183,7 @@
         </div>
 
 
-        <!-- =========   MODAL: EDICIÓ D'AGENT   ========= -->
+        <!-- ========= MODAL EDICIÓ AGENT ========= -->
         <div id="editAgentModal" class="modal" style="display:none;">
             <div class="modal-content">
                 <span class="close">&times;</span>
@@ -220,24 +195,25 @@
                     <div class="form-grid">
                         <div>
                             <label for="editNomInput">Nom:</label>
-                            <input type="text" id="editNomInput" name="nom" required>
+                            <input type="text" name="nom" id="editNomInput" required>
                         </div>
 
                         <div>
                             <label for="editEmailInput">Email:</label>
-                            <input type="email" id="editEmailInput" name="email" required>
+                            <input type="email" name="email" id="editEmailInput" required>
                         </div>
 
                         <div>
                             <label for="editPasswordInput">Contrasenya:</label>
-                            <input type="password" id="editPasswordInput" name="password" placeholder="Deixa en blanc si no canvia">
+                            <input type="password" name="password" id="editPasswordInput" placeholder="Deixa en blanc si no canvia">
                         </div>
 
                         <div>
-                            <label for="editRolInput">Rol:</label>
-                            <select id="editRolInput" name="rolAgent" required>
-                                <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}"
-                                        th:value="${rol}" th:text="${rol}"></option>
+                            <label for="editRolInputModal">Rol:</label>
+                            <select name="rol" id="editRolInputModal" required>
+                                <option th:each="rolItem : ${T(cat.copernic.demo.entities.Usuari$Rol).values()}"
+                                        th:if="${rolItem.name() != 'CLIENT' && rolItem.name() != 'NO_REGISTRAT'}"
+                                        th:value="${rolItem}" th:text="${rolItem}"></option>
                             </select>
                         </div>
                     </div>
@@ -248,14 +224,12 @@
         </div>
 
 
-        <!-- =========   MODAL: VEURE DETALLS AGENT   ========= -->
+        <!-- ========= MODAL VEURE DETALLS AGENT ========= -->
         <div id="viewAgentModal" class="modal" style="display:none;">
             <div class="modal-content">
                 <span class="close">&times;</span>
                 <h3>Detalls de l'Agent</h3>
-                <div id="agentDetailsContent">
-                    <!-- Aquí se llenará toda la info del agent -->
-                </div>
+                <div id="agentDetailsContent"></div>
                 <button type="button" class="btn-cancel">Tancar</button>
             </div>
         </div>

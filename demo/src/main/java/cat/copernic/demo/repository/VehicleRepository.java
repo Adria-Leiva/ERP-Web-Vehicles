@@ -14,7 +14,7 @@ public interface VehicleRepository extends JpaRepository<Vehicle, String> {
     boolean existsByMatricula(String matricula);
 
     @Query("SELECT v FROM Vehicle v WHERE " +
-           "(:locId IS NULL OR :locId = '' OR v.localitzacio.CodiPostal = :locId) AND " +
+           "(:locId IS NULL OR :locId = '' OR v.localitzacio.codiPostal = :locId) AND " +
            "(:mat IS NULL OR :mat = '' OR v.matricula LIKE %:mat%) AND " +
            "(:disp IS NULL OR v.disponible = :disp) AND " +
            "(:tipus IS NULL OR :tipus = '' OR v.tipus = :tipus) AND " +

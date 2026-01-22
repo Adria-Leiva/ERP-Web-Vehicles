@@ -36,7 +36,7 @@ class LocalitzacioRepositoryTest {
         //agent.setCognoms("Garcia");
         agent.setEmail("agent@test.com");
         agent.setPassword("1234");
-        agent.setRolAgent(Agent.RolAgent.AGENT);
+        //agent.setRolAgent(Agent.RolAgent.AGENT);
         agent = agentRepo.save(agent); // Persistimos primero Agent
 
         // === CREATE Localitzacio ===

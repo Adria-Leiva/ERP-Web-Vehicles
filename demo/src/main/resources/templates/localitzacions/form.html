@@ -37,7 +37,7 @@
                 <option value="">-- Selecciona un agent --</option>
                 <option th:each="a : ${agents}" 
                         th:value="${a.dni}" 
-                        th:text="${a.nom} + ' (' + ${a.rolAgent} + ')'"
+                        th:text="${a.nom} + ' (' + ${a.rol} + ')'"
                         th:selected="${localitzacio.agent != null && localitzacio.agent.dni == a.dni}">
                 </option>
             </select>

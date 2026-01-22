@@ -1,6 +1,8 @@
 package cat.copernic.demo.service;
 
 import cat.copernic.demo.entities.Agent;
+import cat.copernic.demo.entities.Localitzacio;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.AgentRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -9,15 +11,26 @@ import java.util.List;
 public class AgentService {
 
     private final AgentRepository agentRepository;
+    private final LocalitzacioService localitzacioService;
 
-    public AgentService(AgentRepository agentRepository) {
+    public AgentService(AgentRepository agentRepository, LocalitzacioService localitzacioService) {
         this.agentRepository = agentRepository;
+        this.localitzacioService = localitzacioService;
     }
 
     // RF10: Alta d'Agent
-    public Agent saveAgent(Agent agent) {
+    public Agent saveAgent(Agent agent, String codiPostalLocalitzacio) {
         //aquesta linea inferior es temporal fins que s'implementi la pujada de fotos
         agent.setFoto(new byte[0]);
+
+        if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
+            Localitzacio loc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+            
+            if (loc != null) {
+                agent.setLocalitzacio(loc);
+                loc.setAgent(agent);
+            }
+        }
         return agentRepository.save(agent);
     }
 
@@ -30,9 +43,10 @@ public class AgentService {
     // RF12: Modificació d'agent
     public void updateAgent(String dni, Agent agentData) {
         agentRepository.findByDni(dni).ifPresent(agent -> {
+            // Actualizo los datos básicos del agente
             agent.setNom(agentData.getNom());
             agent.setEmail(agentData.getEmail());
-            agent.setRolAgent(agentData.getRolAgent());
+            agent.setRol(agentData.getRol());   // <-- ahora sí usamos el rol del formulario
             
             // Actualiza la contraseña solo si no está vacía
             if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
