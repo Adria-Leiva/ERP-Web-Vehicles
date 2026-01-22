@@ -13,6 +13,7 @@ import cat.copernic.demo.entities.Vehicle;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,16 +62,14 @@ public class AgentController {
     @GetMapping("/validarClients")
     public String showValidarClients(@RequestParam(required = false) String nom, @RequestParam(required = false) String email,
     @RequestParam(required = false) String telefon,
-    Model model) {
-        // Obtén la llista de tots els clients
-        //List<Client> clients = clientService.obtenirTotsElsClients(); 
+    Model model) { 
 
         try {
         List<Usuari> clients = usuariService.buscarUsuarisFiltres(nom, email, telefon);
         model.addAttribute("clients", clients);
         model.addAttribute("clientNou", new Usuari());
         } catch (IllegalArgumentException e) {
-            model.addAttribute("clients", new ArrayList<>()); // lista vacía
+            model.addAttribute("clients", new ArrayList<>()); 
             model.addAttribute("error", e.getMessage());
             model.addAttribute("clientNou", new Usuari());
         }
@@ -94,9 +93,15 @@ public class AgentController {
         return "redirect:/validarClients";
     }
     @PostMapping("/agent/clients/editarClient")
-    public String guardarEdicioClient(@ModelAttribute("client") Client client) {
-        System.out.println("LOG: Intentant editar client amb DNI: " + client.getDni());
-        clientService.updateClient(client.getDni(), client);
+    public String editarClient(@ModelAttribute("client") Client client, 
+    RedirectAttributes flash) {
+        
+        try {
+            clientService.updateClient(client.getDni(), client);
+            flash.addFlashAttribute("success", "Client actualitzat correctament.");
+        } catch (Exception e) {
+            flash.addFlashAttribute("error", "Error en actualitzar el client: " + e.getMessage());
+        }
         return "redirect:/validarClients";
     }
 

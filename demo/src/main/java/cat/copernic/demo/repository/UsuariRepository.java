@@ -3,6 +3,7 @@ package cat.copernic.demo.repository;
 import cat.copernic.demo.entities.Usuari;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -10,7 +11,12 @@ import org.springframework.data.repository.query.Param;
 
 public interface UsuariRepository extends JpaRepository<Usuari, String> {
 
-    Usuari findByEmail(String email);
+    //Usuari findByEmail(String email);
+    Optional<Usuari> findByDni(String dni);
+    Optional<Usuari> findByTelefon(String telefon);
+
+   
+    Optional<Usuari> findByEmail(String email);
 
     // Query dinámica para filtrar por nombre, email y teléfono
     @Query("""

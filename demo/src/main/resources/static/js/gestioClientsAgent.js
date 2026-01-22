@@ -62,7 +62,7 @@ window.addEventListener('click', (event) => {
 });
 
 
-// =========   MODAL: EDITAR AGENT   =========
+// =========   MODAL: EDITAR CLIENT   =========
 const editButtons = document.querySelectorAll('.btn-edit');
 const editModal = document.getElementById('editAgentModal');
 const editClose = editModal.querySelector('.close');
@@ -70,10 +70,17 @@ const editClose = editModal.querySelector('.close');
 // Abrir modal y rellenar datos
 document.querySelectorAll('.btn-edit').forEach(button => {
     button.addEventListener('click', function () {
-
+        // Al usar guiones en el HTML, accedemos así en JS:
         document.getElementById('editDniInput').value = this.dataset.dni;
         document.getElementById('editNomInput').value = this.dataset.nom;
         document.getElementById('editEmailInput').value = this.dataset.email;
+        document.getElementById('editTelefonInput').value = this.dataset.telefon;
+        document.getElementById('editAdrecaInput').value = this.dataset.adreca;
+        
+        // Fíjate en el cambio a camelCase aquí:
+        document.getElementById('editCaducitatLlicencia').value = this.dataset.caducitatLlicencia;
+        document.getElementById('editCaducitatDNI').value = this.dataset.caducitatDni;
+        document.getElementById('tipusLlicenciaSelect').value = this.dataset.tipusLlicencia;
 
         editModal.style.display = 'block';
     });

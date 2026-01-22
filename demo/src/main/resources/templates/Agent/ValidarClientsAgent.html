@@ -181,7 +181,7 @@
                                 th:field="*{tipusLlicencia}"
                                 required>
                             <option value="">-- Selecciona --</option>
-                            <option value="B1">B1</option>
+                            <option value="B">B</option>
                         </select>
                      </div>
 
@@ -250,14 +250,19 @@
                 <div class="agent-actions">
 
                     <!-- Botó per editar l'agent -->
-                    <button class="btn-edit"
-                        th:attr="
-                            data-dni=${client.dni},
-                            data-nom=${client.nom},
-                            data-email=${client.email},
-                            data-rol=${client.rol}">
+                    <button type="button" 
+                            class="btn-edit"
+                            th:data-dni="${client.dni}"
+                            th:data-nom="${client.nom}"
+                            th:data-email="${client.email}"
+                            th:data-telefon="${client.telefon}"
+                            th:data-adreca="${client.adrecaDomicili}"
+                            th:data-caducitat-llicencia="${client.dataCaducitatLlicencia != null ? #temporals.format(client.dataCaducitatLlicencia, 'yyyy-MM-dd') : ''}"
+                            th:data-caducitat-dni="${client.dataCaducitatDni != null ? #temporals.format(client.dataCaducitatDni, 'yyyy-MM-dd') : ''}"
+                            th:data-tipus-llicencia="${client.tipusLlicencia}">
                         Editar
                     </button>
+
                     
                     <!-- BOTÓ: ELIMINAR AGENT -->
                     <!-- Mostra el modal de confirmació d'eliminació -->
@@ -271,7 +276,7 @@
 
                     <!-- BOTÓ: VALIDAR AGENT -->
                     <!-- Envia la sol·licitud de validació de l'agent -->
-                    <form th:if="${client.rol != 'CLIENT'}" th:action="@{/agent/clients/validar}" 
+                    <form th:if="${client.rol == T(cat.copernic.demo.entities.Usuari$Rol).NO_REGISTRAT}" th:action="@{/agent/clients/validar}" 
                         method="post" style="display:inline;">
         
                         <input type="hidden" name="dni" th:value="${client.dni}">
@@ -280,7 +285,7 @@
                             Validar
                         </button>
                     </form>
-                         <span th:if="${client.rol == 'CLIENT'}" class="badge-validated" style="color: green;">
+                         <span th:if="${client.rol == T(cat.copernic.demo.entities.Usuari$Rol).CLIENT}" class="badge-validated" style="color: green;">
                                 ✅ Validat
                          </span>
                 </div>
@@ -310,7 +315,7 @@
         </div>
 
 
-        <!-- =========   MODAL: EDICIÓ D'AGENT   ========= -->
+        <!-- =========   MODAL: EDICIÓ CLIENT   ========= -->
         <div id="editAgentModal" class="modal" style="display:none;">
             <div class="modal-content">
                 <span class="close">&times;</span>
@@ -322,28 +327,57 @@
                     <div class="form-grid">
                         <div>
                             <label for="editNomInput">Nom:</label>
-                            <input type="text" id="editNomInput" name="nom" required>
+                            <input type="text" id="editNomInput" name="nom" required
+                            pattern="^([A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?\s){1,2}[A-Z][a-zà-ÿA-Z]*(-[A-Z][a-zà-ÿ]*)?$">
                         </div>
 
                         <div>
                             <label for="editEmailInput">Email:</label>
-                            <input type="email" id="editEmailInput" name="email" required>
+                            <input type="email" id="editEmailInput" name="email" 
+                            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]+$"
+                            required>
                         </div>
 
                         <div>
                             <label for="editPasswordInput">Contrasenya:</label>
-                            <input type="password" id="editPasswordInput" name="password" placeholder="Deixa en blanc si no canvia">
+                            <input type="password" id="editPasswordInput" name="password" 
+                            placeholder="Deixa en blanc si no canvia"
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$">
                         </div>
 
-                        <!-- mirar com assignar rol client
+                        
                          <div>
-                            <label for="editRolInput">Rol:</label>
-                            <select id="editRolInput" name="rolAgent" required>
-                                <option th:each="rol : ${T(cat.copernic.demo.entities.Agent.RolAgent).values()}"
-                                        th:value="${rol}" th:text="${rol}"></option>
+                            <label for="editTelefonInput">Telefon:</label>
+                            <input type="text" id="editTelefonInput" name="telefon" 
+                             pattern="^^\+?[0-9\s\-().]{7,20}$"
+                            required>
+                        </div>
+                        <div>
+                            <label for="editAdrecaInput">Adreça:</label>
+                            <input type="text" id="editAdrecaInput" name="adrecaDomicili"
+                            pattern="^[A-Za-zÀ-ÿ0-9\s,.\-ºª/]+$" 
+                            required>
+                        </div>
+                        <div>
+                            <label for="editCaducitatLlicencia">Caducitat Llicència:</label>
+                            <input type="date" id="editCaducitatLlicencia" 
+                            name="dataCaducitatLlicencia" 
+                            th:attr="min=${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}"
+                            required>
+                        </div>
+                        <div>
+                            <label for="editCaducitatDNI">Caducitat DNI:</label>
+                            <input type="date" id="editCaducitatDNI" name="dataCaducitatDni"
+                            th:attr="min=${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}"
+                            required>
+                        </div>
+                        <div>
+                            <label for="tipusLlicenciaSelect">Tipus de llicència:</label>
+                            <select id="tipusLlicenciaSelect" name="tipusLlicencia" required>
+                                <option value="">-- Selecciona --</option>
+                                <option value="B">B</option>
                             </select>
-                        </div>-->
-                    </div>
+                         </div>
 
                     <button type="submit" class="btn-save-agent">Guardar Canvis</button>
                 </form>

@@ -5,6 +5,7 @@ import cat.copernic.demo.repository.UsuariRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UsuariService {
@@ -26,7 +27,7 @@ public class UsuariService {
     }
 
     /** Buscar usuari per email (per login) */
-    public Usuari findByEmail(String email) {
+    public Optional<Usuari> findByEmail(String email) {
         return usuariRepository.findByEmail(email);
     }
 

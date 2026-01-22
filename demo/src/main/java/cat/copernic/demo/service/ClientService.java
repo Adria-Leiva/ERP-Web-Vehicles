@@ -90,7 +90,7 @@ public class ClientService {
         }
 
         clientRepository.save(client);
-        return Optional.empty(); // ✅ Todo correcto
+        return Optional.empty();
     }
 
     public void deleteClientByDni(String dni) {
@@ -98,29 +98,37 @@ public class ClientService {
                        .ifPresent(clientRepository::delete);
     }
 
-   public void updateClient(String DNI, Client clientData) {
-    clientRepository.findByDni(DNI).ifPresent(client -> {
+   public void updateClient(String dni, Client clientData) throws Exception {
+
+    Optional<Usuari> userConEmail = usuariRepository.findByEmail(clientData.getEmail());
+    if (userConEmail.isPresent() && !userConEmail.get().getDni().equals(dni)) {
+        throw new Exception("L'email ja està registrat per un altre usuari.");
+    }
+
+    // 2. Verificar si el teléfono ja el te un altre usuari
+    Optional<Usuari> userConTel = usuariRepository.findByTelefon(clientData.getTelefon());
+    if (userConTel.isPresent() && !userConTel.get().getDni().equals(dni)) {
+        throw new Exception("El telèfon ja està registrat per un altre usuari.");
+    }
+
+    clientRepository.findByDni(dni).ifPresent(client -> {
         client.setNom(clientData.getNom());
         client.setEmail(clientData.getEmail());
-        
-        // IMPORTANTE: Solo actualizamos el rol si recibimos uno nuevo.
-        // Si viene null (desde la modal), mantenemos el que ya tenía en la BD.
-        if (clientData.getRol() != null ) {
-            client.setRol(clientData.getRol());
-        }
-        
+        client.setTelefon(clientData.getTelefon());
+        client.setAdrecaDomicili(clientData.getAdrecaDomicili());
+
         // Actualiza la contraseña solo si no está vacía
         if (clientData.getPassword() != null && !clientData.getPassword().isBlank()) {
             client.setPassword(clientData.getPassword());
         }
 
         // Evitamos errores de SQL si estos campos son NOT NULL en BD
-        if (client.getNom() == null) client.setNom("");
-        if (client.getFoto() == null) client.setFoto(new byte[0]);
+        /*if (client.getNom() == null) client.setNom("");
+        if (client.getFoto() == null) client.setFoto(new byte[0]);*/
 
         clientRepository.save(client);
     });
-}
+    }
 
     //Aquesta funcio es cridada en el moment de validar un client des de l'AgentController
     public void validarClient(String dni) {
@@ -128,10 +136,10 @@ public class ClientService {
         // 1. Assignem rol de CLIENT ja registrat
         client.setRol(Usuari.Rol.CLIENT);
         
-        // 2. Blindamos campos obligatorios que podrían estar nulos
+        
         if (client.getNom() == null) client.setNom("");
 
-        //comprovacio temporal fins que tractem la foto en el formulari
+        
         if (client.getFoto() == null) client.setFoto(new byte[0]);
         
         // 3. Guardamos
