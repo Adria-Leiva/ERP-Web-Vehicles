@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicia Sessió - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/css/registreLogin.css}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="card-container">
+            
+            <div class="image-header"></div>
+
+            <div class="black-title-box">
+                INICIA SESSIÓ
+            </div>
+
+            <div class="form-section">
+                <!-- Formulari de login: POST /login processat per Spring Security -->
+                <form th:action="@{/login}" method="post">
+                    
+                    <!-- Camp EMAIL -->
+                    <div class="field-wrapper">
+                        <label>EMAIL</label>
+                        <input type="email" 
+                               name="username" 
+                               placeholder="exemple@correu.com" 
+                               pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" 
+                               title="L'email ha de tenir un format vàlid (exemple@domini.com)"
+                               required>
+                    </div>
+
+                    <!-- Camp PASSWORD -->
+                    <div class="field-wrapper">
+                        <label>PASSWORD</label>
+                        <input type="password" 
+                               name="password" 
+                               placeholder="Password" 
+                               pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                               title="Mín. 8 caràcters: ha d'incloure majúscules, minúscules i números"
+                               required>
+                    </div>
+                    
+                    <!-- Missatge d'error de login -->
+                    <div th:if="${param.error}" class="error-message">
+                        Email o password incorrectes.
+                    </div>
+
+                    <!-- Botó submit -->
+                    <div class="button-wrapper">
+                        <button type="submit" class="btn-black">ENTRA</button>
+                    </div>
+                </form>
+
+                <!-- Link per registrar-se si no té compte -->
+                <div class="footer-text">
+                    Encara no tens compte? <a th:href="@{/registre}">Registra't</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
