@@ -14,7 +14,7 @@ public class LoginController {
     public String mostrarLogin() {
         // Mostra el formulari de login
         // Spring Security s'encarrega del POST /login
-        return "login";
+        return "Usuari/login";
     }
 
 
@@ -32,6 +32,6 @@ public class LoginController {
         model.addAttribute("rols", auth.getAuthorities());
 
         // Vista temporal per comprovar que el login funciona
-        return "home-temp";
+        return "Usuari/home-temp";
     }
 }

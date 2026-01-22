@@ -21,7 +21,7 @@
             <div class="black-title-box">DADES DE CONTACTE</div>
 
             <div class="form-section">
-                <form th:action="@{/finalitzarRegistre}" method="post">
+                <form th:action="@{/finalitzarRegistre}" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="dni" th:value="${usuari.dni}"/>
                     
                     <div class="grid-container">
