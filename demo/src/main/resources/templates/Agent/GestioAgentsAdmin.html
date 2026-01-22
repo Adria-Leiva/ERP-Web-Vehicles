@@ -123,7 +123,17 @@
                                     th:text="${rol}">Rol</option>
                         </select>
                     </div>
-
+                    <!-- Localització (optional) -->
+                    <div>
+                        <label for="new_localitzacio">Localització:</label>
+                        <select id="new_localitzacio" name="localitzacio">
+                            <option value="">-- Sense localització assignada --</option>
+                            <option th:each="loc : ${localitzacions}" 
+                                    th:value="${loc.codiPostal}" 
+                                    th:text="${loc.nom}">
+                            </option>
+                        </select>
+                    </div>
                 </div>
                 
                 <!-- Botó per guardar i crear l'agent -->

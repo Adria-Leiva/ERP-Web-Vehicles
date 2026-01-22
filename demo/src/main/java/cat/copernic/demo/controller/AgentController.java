@@ -103,14 +103,14 @@ public class AgentController {
     }
 
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam("localitzacio") String codiPostal) {
+    public String afegirAgent(@ModelAttribute Agent agent, @RequestParam(value = "localitzacio", required = false) String codiPostal) {
         agentService.saveAgent(agent, codiPostal);
         return "redirect:/gestioAgents";
     }
 
     @PostMapping("/agents/guardarEdicio")
-    public String guardarEdicioAgent(@ModelAttribute Agent agent) {
-        agentService.updateAgent(agent.getDni(), agent);
+    public String guardarEdicioAgent(@ModelAttribute Agent agent, @RequestParam(value = "localitzacio", required = false) String codiPostal) {
+        agentService.updateAgent(agent.getDni(), agent, codiPostal);
         return "redirect:/gestioAgents";
     }
 
