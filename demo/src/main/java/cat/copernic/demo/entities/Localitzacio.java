@@ -1,7 +1,7 @@
-
 package cat.copernic.demo.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
 import java.util.List;
 
 @Entity
@@ -9,6 +9,7 @@ import java.util.List;
 public class Localitzacio {
 
     @Id
+    @Pattern(regexp = "\\d{5}", message = "El codi postal ha de tenir exactament 5 números")
     @Column(name = "codi_postal", nullable = false, unique = true)
     private String codiPostal;
 
@@ -24,12 +25,11 @@ public class Localitzacio {
     @Column(name = "longitud")
     private Double longitud;
 
-    // Una localització pot tenir molts vehicles
     @OneToMany(mappedBy = "localitzacio", fetch = FetchType.LAZY)
     private List<Vehicle> vehicles;
 
-    @OneToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "agent_id", nullable = false)
+    @OneToOne(optional = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "agent_id", nullable = true)
     private Agent agent;
 
     @Column(nullable = false)
@@ -45,7 +45,6 @@ public class Localitzacio {
         this.longitud = longitud;
     }
 
-    // GETTERS & SETTERS
     public String getCodiPostal() { return codiPostal; }
     public void setCodiPostal(String codiPostal) { this.codiPostal = codiPostal; }
 

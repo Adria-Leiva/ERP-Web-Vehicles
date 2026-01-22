@@ -2,7 +2,7 @@
 <html lang="ca" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Gestió Seus - Nothingan Pri</title>
+    <title>Nothingan Pri - Gestió de Localitzacions</title>
     <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
 </head>
 <body>
@@ -10,16 +10,40 @@
 <header class="main-header">
     <div class="top-row">
         <div class="app-title">Nothingan Pri</div>
+        <div class="user-profile">
+            <span>Nom Admin</span>
+            <i>👤</i>
+        </div>
     </div>
+
     <nav class="nav-links-secondary">
         <a href="/validarClients">Validar Clients</a>
         <a href="/gestioAgents">Gestió d'Agents</a>
-        <a href="/gestioIncidencies">Gestió Incidències</a>
+        <a href="/incidencies/gestio">Gestió Incidències</a>
         <a href="/gestioReserves">Gestió Reserves</a>
-        <a th:href="@{/gestioVehicles}" >Gestió Vehicles</a>
+        <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
         <a th:href="@{/localitzacions/gestio}" aria-current="page">Gestió Localitzacions</a>
     </nav>
 </header>
+
+<!-- Filter/search bar -->
+<div class="search-bar-container">
+    <form th:action="@{/localitzacions/gestio}" method="get" class="filter-form">
+        <select name="codiPostal">
+            <option value="">Totes les localitzacions</option>
+            <option th:each="l : ${localitzacions}"
+                    th:value="${l.codiPostal}"
+                    th:text="${l.nom}"
+                    th:selected="${param.codiPostal == l.codiPostal}">
+            </option>
+        </select>
+        <input type="text" name="nom" placeholder="Nom localització" th:value="${param.nom}">
+        <input type="text" name="adreca" placeholder="Adreça" th:value="${param.adreca}">
+        <input type="text" name="agent" placeholder="Agent assignat" th:value="${param.agent}">
+        <button type="submit" class="btn-search">Buscar</button>
+        <a th:href="@{/localitzacions/gestio}" class="btn-edit" style="text-decoration:none;">Netejar</a>
+    </form>
+</div>
 
 <div class="actions-bar">
     <a th:href="@{/localitzacions/nou}" class="btn-add">Afegir Nova Localitzacio</a>
@@ -28,21 +52,27 @@
 <main class="vehicle-list-container">
     <div class="vehicle-card" th:each="l : ${localitzacions}">
         <div class="vehicle-details">
-            <h2 class="vehicle-name" th:text="${l.nom} + ' (' + ${l.CodiPostal} + ')'">Localitzacio</h2>
-            <p th:text="${l.adreca}">Adreça</p>
-            <p th:text="'Coordenades: ' + ${l.latitud} + ', ' + ${l.longitud}">Coords</p>
-            <p><strong>Agent assignat:</strong></p>
-            <p th:text="${l.agent != null ? l.agent.nom : 'Cap agent assignat'}">Nom Agent</p>
-            
+            <div class="vehicle-header">
+                <h2 class="vehicle-name">
+                    <span th:text="${l.nom} + ' (' + ${l.codiPostal} + ')'"></span>
+                </h2>
+            </div>
+            <div class="description-section">
+                <ul>
+                    <li th:text="${l.adreca}"></li>
+                    <li th:text="'Coordenades: ' + ${l.latitud} + ', ' + ${l.longitud}"></li>
+                    <li>
+                        <strong>Agent assignat:</strong>
+                        <span th:text="${l.agent != null ? l.agent.nom : 'Pendient d''assignar agent'}"></span>
+                    </li>
+                </ul>
+            </div>
             <div class="price-and-reserve">
-                <form th:action="@{/localitzacions/disponible}" method="post">
-                    <input type="hidden" name="codiPostal" th:value="${l.CodiPostal}">
-                    <label>
-                        <input type="checkbox" name="estat" th:checked="${l.disponible}" onchange="this.form.submit()">
-                        Localitzacio Oberta
-                    </label>
+                <a th:href="@{'/localitzacions/editar/' + ${l.codiPostal}}" class="btn-edit">Editar Localitzacio</a>
+                <form th:action="@{'/localitzacions/eliminar/' + ${l.codiPostal}}" method="post" style="display:inline;"
+                      onsubmit="return confirm('Segur que vols eliminar aquesta localització?')">
+                    <button type="submit" class="btn-delete">Eliminar Localitzacio</button>
                 </form>
-                <a th:href="@{'/localitzacions/editar/' + ${l.CodiPostal}}" class="btn-edit">Editar Localitzacio</a>
             </div>
         </div>
     </div>

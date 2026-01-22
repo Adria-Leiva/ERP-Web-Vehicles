@@ -29,7 +29,7 @@
         <nav class="nav-links-secondary">
             <a th:href="@{/validarClients}">Validar Clients</a>
             <a th:href="@{/gestioAgents}" style="background-color: #555;">Gestió d'Agents</a> 
-            <a th:href="@{/gestioIncidencies}">Gestió Incidències</a>
+            <a th:href="@{/incidencies/gestio}">Gestió Incidències</a>
             <a th:href="@{/gestioReserves}">Gestió Reserves</a>
             <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
             <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
@@ -99,7 +99,17 @@
                                     th:value="${rolItem}" th:text="${rolItem}"></option>
                         </select>
                     </div>
-
+                    <!-- Localització (optional) -->
+                    <div>
+                        <label for="new_localitzacio">Localització:</label>
+                        <select id="new_localitzacio" name="localitzacio">
+                            <option value="">-- Sense localització assignada --</option>
+                            <option th:each="loc : ${localitzacions}" 
+                                    th:value="${loc.codiPostal}" 
+                                    th:text="${loc.nom}">
+                            </option>
+                        </select>
+                    </div>
                 </div>
 
                 <button type="submit" class="btn-save-agent">Guardar i Crear Agent</button>

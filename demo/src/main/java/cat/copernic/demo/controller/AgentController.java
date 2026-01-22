@@ -155,8 +155,8 @@ public class AgentController {
     }
 
     @PostMapping("/agents/guardarEdicio")
-    public String guardarEdicioAgent(@ModelAttribute Agent agent) {
-        agentService.updateAgent(agent.getDni(), agent);
+    public String guardarEdicioAgent(@ModelAttribute Agent agent, @RequestParam(value = "localitzacio", required = false) String codiPostal) {
+        agentService.updateAgent(agent.getDni(), agent, codiPostal);
         return "redirect:/gestioAgents";
     }
 
