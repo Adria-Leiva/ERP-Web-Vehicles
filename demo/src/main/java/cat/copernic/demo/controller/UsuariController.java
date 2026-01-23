@@ -43,11 +43,13 @@ public class UsuariController {
         //---------------- COMPROVACIONS ----------------
         // DNI o Email ja existeixen?
         boolean hasError = false;
-
+        
+        System.out.println("Email del usuari: " + usuari.getEmail());
         if (usuariService.existsById(usuari.getDni())) {
             model.addAttribute("dniError", "Aquest DNI ja està registrat.");
             hasError = true;
         }
+        System.out.println("resultat usuariService.existsByEmail(usuari.getEmail()): " + usuariService.existsByEmail(usuari.getEmail()));
         if (usuariService.existsByEmail(usuari.getEmail())) {
             model.addAttribute("emailError", "Aquest email ja està registrat.");
             hasError = true;

@@ -59,7 +59,7 @@ public class UsuariService {
     public Usuari registrarUsuari(Usuari usuari) throws Exception {
 
         // ----------------- VALIDACIÓ DE DUPLICATS -----------------
-        if (usuariRepository.findByEmail(usuari.getEmail()) != null) { // Comprovar si ja existeix un usuari amb el mateix email
+        if (usuariRepository.findByEmail(usuari.getEmail()).isPresent()) { // Comprovar si ja existeix un usuari amb el mateix email
             throw new Exception("Aquest email ja està registrat"); // Llençar excepció si l'email ja està registrat
         }   
         if (usuariRepository.existsById(usuari.getDni())) { // Comprovar si ja existeix un usuari amb el mateix DNI
@@ -130,7 +130,7 @@ public class UsuariService {
      * @return true si existeix, false si no
      */
     public boolean existsByEmail(String email) {
-        return usuariRepository.findByEmail(email) != null;
+        return usuariRepository.existsByEmail(email);
     }
 
     /**

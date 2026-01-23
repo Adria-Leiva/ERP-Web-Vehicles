@@ -21,10 +21,10 @@ public class UsuariDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Usuari usuari = usuariRepository.findByEmail(email);
-        if (usuari == null) {
-            throw new UsernameNotFoundException("Usuari no trobat amb email: " + email);
-        }
+        Usuari usuari = usuariRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new UsernameNotFoundException("Usuari no trobat amb email: " + email)
+                );
 
         // CONVERTIM EL ROL DE L'USUARI A UNA AUTORITAT DE SPRING SECURITY
         GrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + usuari.getRol().name());
