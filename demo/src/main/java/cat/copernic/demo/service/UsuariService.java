@@ -1,18 +1,18 @@
 package cat.copernic.demo.service;
 
-import java.util.Arrays;
-import java.util.List;
-
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-
 import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Usuari.Rol;
 import cat.copernic.demo.repository.UsuariRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 @Service
+@Transactional
 public class UsuariService {
 
     private final UsuariRepository usuariRepository;
@@ -24,146 +24,138 @@ public class UsuariService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    //------------------------------- Métodes privats -------------------------------
+    //----------------------------------- MÈTODES PRIVATS -----------------------------------
     /**
      * Codifica la contrasenya de l'usuari amb BCrypt si no està codificada.
-     * @param usuari L'usuari a processar
+     * @param usuari Usuari a processar
      */
-    private void encodePassword(Usuari usuari) { 
+    private void encodePassword(Usuari usuari) {
         if (usuari.getPassword() != null && !usuari.getPassword().startsWith("$2a$")) {
             usuari.setPassword(passwordEncoder.encode(usuari.getPassword()));
         }
     }
 
 
-    //----------------------------------- Métodes públics -------------------------------
+    //----------------------------------- REGISTRE / GUARDAR -----------------------------------
     /**
-     * Guardar o actualitzar un usuari a la base de dades.
-     * @param usuari Usuari a guardar
-     * @return Usuari guardat
-     */
-    public Usuari save(Usuari usuari) {
-        encodePassword(usuari);                 
-        return usuariRepository.save(usuari);   
-    }
-
-    /**
-     * Registrar un nou usuari amb validació d'email duplicat.
+     * Registra un nou usuari amb comprovació de duplicats.
      * @param usuari Usuari a registrar
      * @return Usuari registrat
-     * @throws Exception Si l'email ja existeix
+     * @throws Exception Si DNI, email o targeta ja existeixen
      */
     public Usuari registrarUsuari(Usuari usuari) throws Exception {
 
-        // ----------------- VALIDACIÓ DE DUPLICATS -----------------
-        if (usuariRepository.findByEmail(usuari.getEmail()).isPresent()) { // Comprovar si ja existeix un usuari amb el mateix email
-            throw new Exception("Aquest email ja està registrat"); // Llençar excepció si l'email ja està registrat
-        }   
-        if (usuariRepository.existsById(usuari.getDni())) { // Comprovar si ja existeix un usuari amb el mateix DNI
-            throw new Exception("Aquest DNI ja està registrat"); // Llençar excepció si el DNI ja està registrat
+        //------ VALIDACIÓ DE DUPLICATS ------
+        if (existsById(usuari.getDni())) {
+            throw new Exception("Aquest DNI ja està registrat");
+        }
+        if (existsByEmail(usuari.getEmail())) {
+            throw new Exception("Aquest email ja està registrat");
+        }
+        if (usuari.getNumeroTargetaCredit() != null && existsByNumeroTargetaCredit(usuari.getNumeroTargetaCredit())) {
+            throw new Exception("Aquest número de targeta ja està en ús");
+        }
+        if (usuari.getTelefon() != null && existsByTelefon(usuari.getTelefon())) {
+            throw new Exception("Aquest telèfon ja està en ús");
         }
 
+        //------ CODIFICACIÓ DE LA CONTRASENYA ------
+        encodePassword(usuari);
 
-        // ----------------- CODIFICACIÓ DE LA CONTRASENYA -----------------
-        encodePassword(usuari); // Assegurar que la contrasenya es guarda xifrada amb BCrypt
-
-
-        // ----------------- ASSIGNACIÓ DEL ROL PER DEFECTE -----------------
+        //------ ASSIGNACIÓ DEL ROL PER DEFECTE ------
         if (usuari.getRol() == null) {
             usuari.setRol(Rol.NO_REGISTRAT);
         }
 
-
-        // ----------------- GUARDA A LA BASE DE DADES -----------------
-        return usuariRepository.save(usuari); // Retornar l'usuari un cop guardat
+        //------ GUARDAR A LA BASE DE DADES ------
+        return usuariRepository.save(usuari);
     }
 
     /**
-     * Buscar usuari per ID (DNI).
-     * @param dni ID (DNI) de l'usuari
-     * @return Usuari si existeix, null en cas contrari
+     * Guardar o actualitzar un usuari (sense comprovació de duplicats).
      */
-    public Usuari findById(String dni) {
-        return usuariRepository.findById(dni).orElse(null);
+    public Usuari save(Usuari usuari) {
+        encodePassword(usuari);
+        return usuariRepository.save(usuari);
     }
 
-    /**
-     * Buscar usuari per email.
-     * @param email Email de l'usuari
-     * @return Usuari si existeix, null en cas contrari
-     */
+
+    //----------------------------------- CERCA PER CAMP -----------------------------------
+    public Optional<Usuari> findById(String dni) {
+        return usuariRepository.findByDni(dni);
+    }
+
     public Optional<Usuari> findByEmail(String email) {
         return usuariRepository.findByEmail(email);
     }
 
-    /**
-     * Llistar tots els usuaris.
-     * @return Llista de tots els usuaris
-     */
-    public List<Usuari> findAll() {
-        return usuariRepository.findAll();
+    public Optional<Usuari> findByNumeroTargetaCredit(String numeroTargetaCredit) {
+        return usuariRepository.findByNumeroTargetaCredit(numeroTargetaCredit);
     }
 
-    /**
-     * Eliminar un usuari per ID (DNI).
-     * @param dni ID (DNI) de l'usuari
-     */
-    public void delete(String dni) {
-        usuariRepository.deleteById(dni);
+    public Optional<Usuari> findByTelefon(String telefon) {
+        return usuariRepository.findByTelefon(telefon);
     }
-    //----------------------------------- COMPROVACIONS -------------------------------
-    /**
-     * Comprovar si un DNI ja existeix a la BD.
-     * @param dni DNI a comprovar
-     * @return true si existeix, false si no
-     */
+
+
+    //----------------------------------- EXISTEIX PER CAMP -----------------------------------
     public boolean existsById(String dni) {
-        return usuariRepository.existsById(dni);
+        return usuariRepository.existsByDni(dni);
     }
 
-    /**
-     * Comprovar si un email ja existeix a la BD.
-     * @param email Email a comprovar
-     * @return true si existeix, false si no
-     */
     public boolean existsByEmail(String email) {
         return usuariRepository.existsByEmail(email);
     }
 
-    /**
-     * Comprovar si un número de targeta de crèdit ja existeix a la BD.
-     * @param numeroTargetaCredit Número de targeta a comprovar
-     * @return true si existeix, false si no
-     */
     public boolean existsByNumeroTargetaCredit(String numeroTargetaCredit) {
         return usuariRepository.findByNumeroTargetaCredit(numeroTargetaCredit) != null;
     }
 
-    //----------------------------------- CLIENTES -------------------------------
+    public boolean existsByTelefon(String telefon) {
+        return usuariRepository.findByTelefon(telefon).isPresent();
+    }
+
+
+    //----------------------------------- CLIENTS / FILTRES -----------------------------------
+    /**
+     * Retorna tots els usuaris amb rol NO_REGISTRAT o CLIENT.
+     */
     public List<Usuari> findAllClients() {
         return usuariRepository.findByRolIn(Arrays.asList(Rol.NO_REGISTRAT, Rol.CLIENT));
     }
 
+    /**
+     * Cerca usuaris amb filtres opcionals: nom, email, telèfon.
+     * Els valors buits o invàlids es consideren null.
+     */
     public List<Usuari> buscarUsuarisFiltres(String nom, String email, String telefon) {
 
-        // Validación de formato
+        // Validació de format
         if (nom != null && !nom.isBlank() && !nom.matches("^[A-Za-zÀ-ÿ\\s'-]{2,50}$")) {
             throw new IllegalArgumentException("Format de nom incorrecte");
         }
-
         if (email != null && !email.isBlank() && !email.matches("^[a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]*\\.[a-zA-Z]{2,}$")) {
             throw new IllegalArgumentException("Format email incorrecte");
         }
-
         if (telefon != null && !telefon.isBlank() && !telefon.matches("^[0-9]{9}$")) {
-            throw new IllegalArgumentException("Formato de telèfon incorrecte");
+            throw new IllegalArgumentException("Format telèfon incorrecte");
         }
 
-        // Convertir strings vacíos en null para la query
+        // Convertir strings buits a null per a la query
         if (nom != null && nom.isBlank()) nom = null;
         if (email != null && email.isBlank()) email = null;
         if (telefon != null && telefon.isBlank()) telefon = null;
 
         return usuariRepository.buscarClientsFiltres(nom, email, telefon);
+    }
+
+    
+    //----------------------------------- ALTRES MÈTODES -----------------------------------
+    public List<Usuari> findAll() {
+        return usuariRepository.findAll();
+    }
+
+    public void delete(String dni) {
+        usuariRepository.deleteById(dni);
     }
 }
