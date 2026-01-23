@@ -1,6 +1,5 @@
 package cat.copernic.demo.repository;
 
-import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 
 import java.util.List;

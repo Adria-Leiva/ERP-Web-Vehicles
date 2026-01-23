@@ -1,19 +1,13 @@
 package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Usuari;
-import cat.copernic.demo.entities.Usuari.Rol;
 import cat.copernic.demo.service.UsuariService;
-import jakarta.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;

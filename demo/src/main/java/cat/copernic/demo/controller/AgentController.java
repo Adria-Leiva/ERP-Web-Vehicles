@@ -4,14 +4,11 @@ import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.service.AgentService;
-
 import cat.copernic.demo.service.ClientService;
 import cat.copernic.demo.service.UsuariService;
-import jakarta.validation.constraints.Pattern;
 import cat.copernic.demo.service.LocalitzacioService;
-import cat.copernic.demo.service.UsuariService;
-import cat.copernic.demo.entities.Vehicle;
 
+import jakarta.validation.constraints.Pattern;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

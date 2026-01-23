@@ -8,7 +8,6 @@ import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.service.IncidenciaService;
 import cat.copernic.demo.service.VehicleService;
 import cat.copernic.demo.service.LocalitzacioService;
-import java.util.List;
 
 @Controller
 @RequestMapping("/incidencies")

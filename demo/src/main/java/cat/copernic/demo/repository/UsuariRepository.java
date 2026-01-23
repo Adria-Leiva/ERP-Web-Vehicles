@@ -5,11 +5,6 @@ import cat.copernic.demo.entities.Usuari.Rol;
 
 import java.util.List;
 
-
-import java.util.List;
-
-
-import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;

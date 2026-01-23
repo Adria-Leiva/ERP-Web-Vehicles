@@ -9,10 +9,7 @@ import org.springframework.stereotype.Service;
 import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Usuari.Rol;
 import cat.copernic.demo.repository.UsuariRepository;
-import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 @Service
