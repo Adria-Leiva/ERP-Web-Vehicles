@@ -78,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function() {
             document.getElementById('detallsEmail').value = this.dataset.email || '';
             document.getElementById('detallsTelefon').value = this.dataset.telefon || '';
             document.getElementById('detallsAdreca').value = this.dataset.adreca || '';
+            document.getElementById('detallsTargetaCredit').value = this.dataset.targetaCredit || '';
             document.getElementById('detallsTipusLlicencia').value = this.dataset.tipusLlicencia || '';
             document.getElementById('detallsCaducitatDNI').value = this.dataset.caducitatDni || '';
             document.getElementById('detallsCaducitatLlicencia').value = this.dataset.caducitatLlicencia || '';

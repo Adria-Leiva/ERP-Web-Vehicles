@@ -174,6 +174,12 @@
                             title="Introdueix una adreca de domicili vàlida"
                             placeholder="Carrer Major 12, 3r 2a"/>
                     </div>
+                    <div class="field-wrapper">
+                                <label>Tarjeta de crèdit</label>
+                                <input type="text" name="numeroTargetaCredit" id="targeta" 
+                                    placeholder="0000 0000 0000 0000" 
+                                    pattern="(\d{4} ){3}\d{4}" title="16 números amb espais cada 4 dígits" required maxlength="19">
+                    </div>
 
                     <!-- Tipo licencia -->
                     <div>
@@ -258,6 +264,7 @@
                             th:data-email="${client.email}"
                             th:data-telefon="${client.telefon}"
                             th:data-adreca="${client.adrecaDomicili}"
+                            th:data-targera-credit="${client.numeroTargetaCredit}"
                             th:data-caducitat-llicencia="${client.dataCaducitatLlicencia != null ? #temporals.format(client.dataCaducitatLlicencia, 'yyyy-MM-dd') : ''}"
                             th:data-caducitat-dni="${client.dataCaducitatDni != null ? #temporals.format(client.dataCaducitatDni, 'yyyy-MM-dd') : ''}"
                             th:data-tipus-llicencia="${client.tipusLlicencia}">
@@ -296,6 +303,7 @@
                             th:data-email="${client.email}" 
                             th:data-telefon="${client.telefon}" 
                             th:data-adreca="${client.adrecaDomicili}"
+                            th:data-targeta-credit="${client.numeroTargetaCredit}"
                             th:data-caducitat-dni="${client.dataCaducitatDni}"
                             th:data-caducitat-llicencia="${client.dataCaducitatLlicencia}"
                             th:data-tipus-llicencia="${client.tipusLlicencia}">
@@ -428,6 +436,10 @@
                         <div>
                             <label>Adreça:</label>
                             <input type="text" id="detallsAdreca" readonly>
+                        </div>
+                        <div>
+                            <label>Targeta de crèdit:</label>
+                            <input type="text" id="detallsTargetaCredit" readonly>
                         </div>
 
                         <div>

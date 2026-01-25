@@ -93,6 +93,10 @@ public class ClientService {
         if (usuariRepository.existsByTelefon(client.getTelefon())) {
             return Optional.of("Ja existeix un usuari amb aquest telèfon");
         }
+
+        if(usuariRepository.existsByNumeroTargetaCredit(client.getNumeroTargetaCredit())) {
+            return Optional.of("Ja existeix un usuari amb aquest número de targeta de crèdit");
+        }
         client.setPassword(passwordEncoder.encode(client.getPassword()));
         clientRepository.save(client);
         return Optional.empty();

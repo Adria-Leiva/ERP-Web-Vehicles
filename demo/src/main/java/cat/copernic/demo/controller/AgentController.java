@@ -97,6 +97,8 @@ public class AgentController {
         if (error.isPresent()) {
             model.addAttribute("error", error.get());
             model.addAttribute("clientNou", client);
+            // Recarregar la llista de clients per mostrar-la novament
+            model.addAttribute("clients",usuariService.findAllClients());
             return "Agent/ValidarClientsAgent";
         }   
 
