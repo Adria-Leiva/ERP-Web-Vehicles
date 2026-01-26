@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import cat.copernic.demo.entities.Incidencia;
 import cat.copernic.demo.entities.Vehicle;
+import cat.copernic.demo.repository.DocumentacioIncidenciaRepositoryNoSQL;
 import cat.copernic.demo.service.IncidenciaService;
 import cat.copernic.demo.service.VehicleService;
 import cat.copernic.demo.service.LocalitzacioService;
@@ -16,13 +17,16 @@ public class IncidenciaController {
     private final IncidenciaService incidenciaService;
     private final VehicleService vehicleService;
     private final LocalitzacioService localitzacioService;
+    private final DocumentacioIncidenciaRepositoryNoSQL documentacioRepo;
 
     public IncidenciaController(IncidenciaService incidenciaService, 
                                 VehicleService vehicleService, 
-                                LocalitzacioService localitzacioService) {
+                                LocalitzacioService localitzacioService,
+                                DocumentacioIncidenciaRepositoryNoSQL documentacioRepo) {
         this.incidenciaService = incidenciaService;
         this.vehicleService = vehicleService;
         this.localitzacioService = localitzacioService;
+        this.documentacioRepo = documentacioRepo;
     }
 
     @GetMapping("/gestio")
@@ -93,7 +97,7 @@ public class IncidenciaController {
         }
         return "redirect:/incidencies/gestio";
     }
-        @PostMapping("/guardar")
+    @PostMapping("/guardar")
     public String guardarIncidencia(@ModelAttribute Incidencia incidencia, @RequestParam String matricula) {
         Vehicle v = vehicleService.getVehicleByMatricula(matricula);
         incidencia.setVehicle(v);
@@ -106,5 +110,24 @@ public class IncidenciaController {
         
         incidenciaService.save(incidencia);
         return "redirect:/incidencies/gestio";
+    }
+    
+    @PostMapping("/archivar")
+    public String archivar(@RequestParam Long id, @RequestParam("fotoFile") org.springframework.web.multipart.MultipartFile file) {
+        try {
+            if (!file.isEmpty()) {
+                incidenciaService.archivarIncidencia(id, file.getBytes());
+            }
+        } catch (java.io.IOException e) {
+            // Gestionar error de lectura de fitxer
+        }
+        return "redirect:/incidencies/arxius";
+    }
+
+    // Endpoint per veure la llista d'incidències arxivades (des de MongoDB)
+    @GetMapping("/arxius")
+    public String llistarArxius(Model model) {
+        model.addAttribute("arxius", documentacioRepo.findAll());
+        return "Incidencies/arxius"; // Crearem aquest HTML ara
     }
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Arxiu Històric - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="app-title">Històric d'Incidències (MongoDB)</div>
+        <nav class="nav-links-secondary">
+            <a th:href="@{/incidencies/gestio}">Tornar a Gestió</a>
+        </nav>
+    </header>
+
+    <main class="vehicle-list-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Descripció</th>
+                    <th>Cost Final</th>
+                    <th>Data Inici</th>
+                    <th>Data Arxiu</th>
+                    <th>Evidència</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="a : ${arxius}">
+                    <td th:text="${a.matricula}"></td>
+                    <td th:text="${a.descripcio}"></td>
+                    <td th:text="${a.cost != null ? a.cost + ' €' : '0.00 €'}"></td>
+                    <td th:text="${#temporals.format(a.dataInici, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${#temporals.format(a.dataFi, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td>
+                        <!-- Mostrem la imatge guardada a Mongo convertint el byte[] a Base64 -->
+                        <img th:if="${a.fotoDesperfecte != null}" 
+                             th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(a.fotoDesperfecte)}" 
+                             style="width: 100px; border-radius: 4px;"/>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
