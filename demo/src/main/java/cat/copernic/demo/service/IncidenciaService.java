@@ -1,8 +1,11 @@
 package cat.copernic.demo.service;
 
 import org.springframework.stereotype.Service;
+
+import cat.copernic.demo.entities.DocumentacioIncidenciaNoSQL;
 import cat.copernic.demo.entities.Incidencia;
 import cat.copernic.demo.entities.Vehicle;
+import cat.copernic.demo.repository.DocumentacioIncidenciaRepositoryNoSQL;
 import cat.copernic.demo.repository.IncidenciaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -11,9 +14,11 @@ import java.util.List;
 public class IncidenciaService {
 
     private final IncidenciaRepository incidenciaRepository;
+    private final DocumentacioIncidenciaRepositoryNoSQL documentacioRepo;
 
-    public IncidenciaService(IncidenciaRepository incidenciaRepository) {
+    public IncidenciaService(IncidenciaRepository incidenciaRepository, DocumentacioIncidenciaRepositoryNoSQL documentacioRepo) {
         this.incidenciaRepository = incidenciaRepository;
+        this.documentacioRepo = documentacioRepo;
     }
 
     public List<Incidencia> findAll() {
@@ -51,5 +56,28 @@ public class IncidenciaService {
 
     public void delete(Long id) {
         incidenciaRepository.deleteById(id);
+    }
+
+    public void archivarIncidencia(Long id, byte[] foto) {
+    // 1. Busquem la incidència activa a MySQL
+    Incidencia sqlInc = incidenciaRepository.findById(id).orElse(null);
+    
+    if (sqlInc != null) {
+        // 2. Creem el document per a MongoDB
+        DocumentacioIncidenciaNoSQL arxiu = new DocumentacioIncidenciaNoSQL();
+        arxiu.setOriginalId(sqlInc.getId());
+        arxiu.setMatricula(sqlInc.getVehicle().getMatricula());
+        arxiu.setDescripcio(sqlInc.getDescripcio());
+        arxiu.setCost(sqlInc.getCost());
+        arxiu.setDataInici(sqlInc.getDataInici());
+        arxiu.setDataFi(java.time.LocalDateTime.now());
+        arxiu.setFotoDesperfecte(foto); // Guardem la imatge en binari
+
+        // 3. Guardem a MongoDB
+        documentacioRepo.save(arxiu);
+
+        // 4. Eliminem de MySQL perquè ja no estigui "activa"
+        incidenciaRepository.delete(sqlInc);
+        }
     }
 }

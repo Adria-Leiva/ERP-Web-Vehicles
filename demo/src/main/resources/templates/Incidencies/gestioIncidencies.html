@@ -98,10 +98,13 @@
                     Modificar
                 </button>
 
-                <!-- Botó Eliminar -->
-                <form th:action="@{/incidencies/eliminar}" method="post" onsubmit="return confirm('Segur que vols esborrar-la?')">
+                <!-- Botó Archivar -->
+                <form th:action="@{/incidencies/archivar}" method="post" enctype="multipart/form-data" style="display:inline;">
                     <input type="hidden" name="id" th:value="${inc.id}">
-                    <button type="submit" class="btn-delete">Eliminar</button>
+                    <label class="btn-edit" style="background-color: #ffa500; cursor: pointer; padding: 5px 10px; border-radius: 4px;">
+                        📁 Arxivar amb Foto
+                        <input type="file" name="fotoFile" accept="image/*" onchange="this.form.submit()" style="display:none;">
+                    </label>
                 </form>
             </div>
         </div>
