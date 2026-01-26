@@ -24,7 +24,7 @@ public class UsuariController {
     }
 
     // ------------------------ MOSTRAR FORMULARI DE REGISTRE INICIAL ------------------------
-    // PÀGINA D'EMAIL I PSWD
+    // ---- PÀGINA D'EMAIL I PSWD ---- 
     @GetMapping("/registre")
     public String mostraFormulariRegistre(Model model) {
         model.addAttribute("usuari", new Usuari());
@@ -32,9 +32,11 @@ public class UsuariController {
         return "Usuari/registre";
     }
 
-    //PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO
+
+    // ---- PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO ---- 
     @PostMapping("/validar-primer-pas")
     public String processaPrimerPas(@ModelAttribute Usuari usuari, Model model) throws Exception {
+        
         //---------------- COMPROVACIONS ----------------
         // DNI o Email ja existeixen?
         boolean hasError = false;
@@ -57,7 +59,8 @@ public class UsuariController {
         return "redirect:/infoRegistre/" + guardat. getDni();
     }
 
-    // PÀGINA SECUNDARIA D'INFO
+
+    // ---- PÀGINA SECUNDARIA D'INFO ---- 
     @GetMapping("/infoRegistre/{dni}")
     public String mostrarInfoRegistre(@PathVariable String dni, Model model) {
         Usuari usuari = usuariService.findById(dni).orElseThrow(() -> new RuntimeException("Usuari no trobat."));
@@ -66,7 +69,8 @@ public class UsuariController {
         return "Usuari/infoRegistre";
     }
 
-    // PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ
+
+    // ---- PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ ---- 
     @PostMapping("/finalitzarRegistre")
     public String finalitzarRegistre(
         @RequestParam String dni,                                       // DNI (ID)
@@ -132,7 +136,8 @@ public class UsuariController {
         return "redirect:/esperaValidacio"; // Pantalla de espera de validació
     }
 
-    // MOSTRAR PÀGINA D'ESPERA DE VALIDACIÓ
+
+    // ---- MOSTRAR PÀGINA D'ESPERA DE VALIDACIÓ ---- 
     @GetMapping("/esperaValidacio")
     public String mostraEsperaValidacio(Model model) {
         model.addAttribute("clientNou", new Usuari());
@@ -140,7 +145,8 @@ public class UsuariController {
         return "Usuari/esperaValidacio";
     }
 
-    // --- API REST (Es mantenen igual) ---
+    
+    // ---- API REST (Es mantenen igual) ---- 
     @GetMapping("/api/usuaris")
     @ResponseBody
     public List<Usuari> getAll() {
