@@ -94,4 +94,18 @@ public class IncidenciaController {
         }
         return "redirect:/incidencies/gestio";
     }
+        @PostMapping("/guardar")
+    public String guardarIncidencia(@ModelAttribute Incidencia incidencia, @RequestParam String matricula) {
+        Vehicle v = vehicleService.getVehicleByMatricula(matricula);
+        incidencia.setVehicle(v);
+        
+        // If it's a new incident, set the start date and status
+        if (incidencia.getId() == null) {
+            incidencia.setDataInici(java.time.LocalDateTime.now());
+            incidencia.setEstat("OBERTA");
+        }
+        
+        incidenciaService.save(incidencia);
+        return "redirect:/incidencies/gestio";
+    }
 }
