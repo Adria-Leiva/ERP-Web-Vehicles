@@ -62,11 +62,10 @@
         <div id="newAgentCard" class="new-agent-form-card" style="display:none;">
             <h3>Dades del Nou Agent</h3>
 
-            <div th:if="${error}" class="error-message" style="color:red; margin-bottom:10px;">
-                <span th:text="${error}"></span>
-            </div>
-
             <form th:action="@{/agents/afegir}" th:object="${agent}" method="post">
+                <div th:if="${error}" class="error-message">
+                    <span th:text="${error}"></span>
+                </div>
                 <div class="form-grid">
                     <div>
                         <label for="new_dni">DNI:</label>

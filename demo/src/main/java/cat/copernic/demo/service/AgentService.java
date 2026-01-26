@@ -24,86 +24,98 @@ public class AgentService {
     // ------------------------ RF10: ALTA D'AGENT: GUARDAR UN NOU AGENT I ASSIGNAR LOCALITZACIÓ AMB VALIDACIÓ ------------------------
     public Optional<String> saveAgent(Agent agent, String codiPostalLocalitzacio) {
 
-        // 1. Comprovar DNI duplicat
-        if(agentRepository.existsByDni(agent.getDni())) {
-            throw new IllegalArgumentException("Ja existeix un agent amb aquest DNI");
+        // Validar DNI duplicat (taula usuaris)
+        if (usuariRepository.existsByDni(agent.getDni())) {
+            return Optional.of("Ja existeix un usuari amb aquest DNI");
         }
 
-        // 2. Comprovar Email duplicat
-        if(agentRepository.existsByEmail(agent.getEmail())) {
-            throw new IllegalArgumentException("Ja existeix un agent amb aquest email");
+        // Validar email duplicat
+        if (agent.getEmail() != null && usuariRepository.existsByEmail(agent.getEmail())) {
+            return Optional.of("Ja existeix un usuari amb aquest email");
         }
-        
-        // 3. Assignar foto placeholder si no en té
+
+        // Validar telèfon duplicat
+        if (agent.getTelefon() != null && usuariRepository.existsByTelefon(agent.getTelefon())) {
+            return Optional.of("Ja existeix un usuari amb aquest telèfon");
+        }
+
+        // Assignar foto per defecte
         if (agent.getFoto() == null) {
             agent.setFoto(new byte[0]);
         }
 
-        // 4. Guardar agent sense localització primer
-        agent.setLocalitzacio(null);
-        Agent saveAgent = agentRepository.save(agent);
+        // Codificar contrasenya
+        agent.setPassword(passwordEncoder.encode(agent.getPassword()));
 
-        // 5. Assignar localització si n'hi ha
+        // Guardar agent (sense localització encara)
+        Agent savedAgent = agentRepository.save(agent);
+
+        // Assignar localització si s'ha indicat
         if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
-            Localitzacio loc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
-            if (loc != null) {
-                saveAgent.setLocalitzacio(loc);
-                loc.setAgent(saveAgent);
+            Localitzacio localitzacio = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+            if (localitzacio != null) {
+                savedAgent.setLocalitzacio(localitzacio);
+                localitzacio.setAgent(savedAgent);
             }
         }
 
         return Optional.empty();
     }
+ 
     
 
     // ------------------------ RF11: BAIXA D'AGENT: ELIMINAR UN AGENT PER DNI ------------------------
     public void deleteAgentByDni(String dni) {
-        agentRepository.findByDni(dni).ifPresent(agent -> {
-            
-            // Desenllaçar localització abans d'eliminar
-            if (agent.getLocalitzacio() != null) {
-                agent.getLocalitzacio().setAgent(null);
-            }
-            
-            agentRepository.delete(agent);
-        });
-    }
+        Agent agent = agentRepository.findByDni(dni).orElse(null);
+        if (agent == null) return;
+
+        // Desenllaçar localització
+        if (agent.getLocalitzacio() != null) {
+            agent.getLocalitzacio().setAgent(null);
+            agent.setLocalitzacio(null);
+        }
+
+        agentRepository.delete(agent);
+    }   
 
 
     // ------------------------ ACTUALITZAR DADES D'UN AGENT ------------------------
     public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) {
-        agentRepository.findByDni(dni).ifPresent(agent -> {
-            
-            // Actualitzar dades bàsiques
-            agent.setNom(agentData.getNom());
-            agent.setEmail(agentData.getEmail());
-            agent.setRol(agentData.getRol());
-            
-            if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
-                agent.setPassword(agentData.getPassword());
+        List<Agent> agents = agentRepository.findByDni(dni);
+        if (agents.isEmpty()) return;
+
+        Agent agent = agents.get(0); // Agafem el primer agent trobat
+
+        // Actualitzar dades bàsiques
+        agent.setNom(agentData.getNom());
+        agent.setEmail(agentData.getEmail());
+        agent.setRol(agentData.getRol());
+
+        if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
+            agent.setPassword(agentData.getPassword());
+        }
+
+        // Gestionar localització
+        if (codiPostalLocalitzacio != null) {
+            // Desenllaçar localització actual
+            if (agent.getLocalitzacio() != null) {
+                agent.getLocalitzacio().setAgent(null);
             }
 
-            // Gestionar localització
-            if (codiPostalLocalitzacio != null) {
-                // Desenllaçar localització actual
-                if (agent.getLocalitzacio() != null) {
-                    agent.getLocalitzacio().setAgent(null);
+            // Assignar nova localització
+            if (!codiPostalLocalitzacio.isBlank()) {
+                Localitzacio newLoc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+                if (newLoc != null) {
+                    agent.setLocalitzacio(newLoc);
+                    newLoc.setAgent(agent);
                 }
-                
-                // Assignar nova localització
-                if (!codiPostalLocalitzacio.isBlank()) {
-                    Localitzacio newLoc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
-                    if (newLoc != null) {
-                        agent.setLocalitzacio(newLoc);
-                        newLoc.setAgent(agent);
-                    }
-                } else {
-                    agent.setLocalitzacio(null);
-                }
+            } 
+            else {
+                agent.setLocalitzacio(null);
             }
+        }
 
-            agentRepository.save(agent);
-        });
+        agentRepository.save(agent);
     }
 
 

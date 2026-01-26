@@ -112,7 +112,8 @@ public class AgentController {
             List<Usuari> clients = usuariService.buscarUsuarisFiltres(nom, email, telefon);
             model.addAttribute("clients", clients);
             model.addAttribute("clientNou", new Usuari());
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e) {
             model.addAttribute("clients", new ArrayList<>());
             model.addAttribute("error", e.getMessage());
             model.addAttribute("clientNou", new Usuari());
