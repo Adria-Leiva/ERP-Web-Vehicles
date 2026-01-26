@@ -108,7 +108,7 @@ public class UsuariService {
     }
 
     public boolean existsByNumeroTargetaCredit(String numeroTargetaCredit) {
-        return usuariRepository.findByNumeroTargetaCredit(numeroTargetaCredit) != null;
+        return usuariRepository.findByNumeroTargetaCredit(numeroTargetaCredit).isPresent();
     }
 
     public boolean existsByTelefon(String telefon) {

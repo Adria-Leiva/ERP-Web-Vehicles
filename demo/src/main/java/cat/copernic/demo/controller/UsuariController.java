@@ -39,12 +39,10 @@ public class UsuariController {
         // DNI o Email ja existeixen?
         boolean hasError = false;
         
-        System.out.println("Email del usuari: " + usuari.getEmail());
         if (usuariService.existsById(usuari.getDni())) {
             model.addAttribute("dniError", "Aquest DNI ja està registrat.");
             hasError = true;
         }
-        System.out.println("resultat usuariService.existsByEmail(usuari.getEmail()): " + usuariService.existsByEmail(usuari.getEmail()));
         if (usuariService.existsByEmail(usuari.getEmail())) {
             model.addAttribute("emailError", "Aquest email ja està registrat.");
             hasError = true;
@@ -62,14 +60,7 @@ public class UsuariController {
     // PÀGINA SECUNDARIA D'INFO
     @GetMapping("/infoRegistre/{dni}")
     public String mostrarInfoRegistre(@PathVariable String dni, Model model) {
-        System.out.println("ID recibido: " + dni);
         Usuari usuari = usuariService.findById(dni).orElseThrow(() -> new RuntimeException("Usuari no trobat."));
-
-        System.out.println("Usuari trobat: " + usuari);
-
-        if (usuari == null) {
-            return "redirect:/registre";
-        }
         
         model.addAttribute("usuari", usuari);
         return "Usuari/infoRegistre";
@@ -99,11 +90,20 @@ public class UsuariController {
         //---------------- COMPROVACIONS ----------------
         // Targeta de crèdit ja existeix?
         if (usuariService.existsByNumeroTargetaCredit(numeroTargetaCredit)) {
-            model.addAttribute("error", "Aquesta targeta de crèdit ja està en ús.");
+            model.addAttribute("targetaError", "Aquesta targeta de crèdit ja està en ús.");
             model.addAttribute("usuari", usuari);
 
             return "Usuari/infoRegistre";
         }
+
+        // Telèfon ja existeix?
+        if (usuariService.existsByTelefon(telefon)) {
+            model.addAttribute("telefonError", "Aquest telèfon ja està en ús.");
+            model.addAttribute("usuari", usuari);
+
+            return "Usuari/infoRegistre";
+        }
+
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
