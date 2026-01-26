@@ -18,4 +18,6 @@ public interface ClientRepository extends JpaRepository<Client, String> {
     List<Client> findTotsClients();
 
     Optional<Client> findByDni(String dni);
+
+    boolean existsByDni(String dni);
 }

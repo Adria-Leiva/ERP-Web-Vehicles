@@ -277,7 +277,7 @@
 
                     <!-- BOTÓ: VALIDAR AGENT -->
                     <!-- Envia la sol·licitud de validació de l'agent -->
-                    <form th:if="${client.rol == T(cat.copernic.demo.entities.Usuari$Rol).NO_REGISTRAT}" th:action="@{/agent/clients/validar}" 
+                    <form th:if="${client.rol.equals(T(cat.copernic.demo.entities.Usuari$Rol).NO_REGISTRAT)}" th:action="@{/agent/clients/validar}" 
                         method="post" style="display:inline;">
         
                         <input type="hidden" name="dni" th:value="${client.dni}">
@@ -286,7 +286,7 @@
                             Validar
                         </button>
                     </form>
-                         <span th:if="${client.rol == T(cat.copernic.demo.entities.Usuari$Rol).CLIENT}" class="badge-validated" style="color: green;">
+                         <span th:if="${client.rol.equals(T(cat.copernic.demo.entities.Usuari$Rol).CLIENT)}" class="badge-validated" style="color: green;">
                                 ✅ Validat
                          </span>
                     

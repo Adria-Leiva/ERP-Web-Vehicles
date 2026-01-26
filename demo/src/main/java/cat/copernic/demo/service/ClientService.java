@@ -9,6 +9,7 @@ import cat.copernic.demo.repository.ReservaRepository;
 import cat.copernic.demo.repository.UsuariRepository;
 import cat.copernic.demo.repository.VehicleRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,15 +21,18 @@ public class ClientService {
     private final VehicleRepository vehicleRepository;
     private final ReservaRepository reservaRepository;
     private final UsuariRepository usuariRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public ClientService(ClientRepository clientRepository,
                          VehicleRepository vehicleRepository,
                          ReservaRepository reservaRepository,
-                        UsuariRepository usuariRepository) {
+                        UsuariRepository usuariRepository,
+                    PasswordEncoder passwordEncoder) {
         this.clientRepository = clientRepository;
         this.vehicleRepository = vehicleRepository;
         this.reservaRepository = reservaRepository;
         this.usuariRepository = usuariRepository;
+        this.passwordEncoder =  passwordEncoder;
     }
     //Obtenir tots els clients, tan si estan valdiats com si no
     public List<Client> obtenirTotsElsClients() {
@@ -86,7 +90,7 @@ public class ClientService {
         if (usuariRepository.existsByTelefon(client.getTelefon())) {
             return Optional.of("Ja existeix un usuari amb aquest telèfon");
         }
-
+        client.setPassword(passwordEncoder.encode(client.getPassword()));
         clientRepository.save(client);
         return Optional.empty();
     }
@@ -130,25 +134,22 @@ public class ClientService {
 
     //Aquesta funcio es cridada en el moment de validar un client des de l'AgentController
     public void validarClient(String dni) {
-    clientRepository.findByDni(dni).ifPresent(client -> {
+    usuariRepository.findByDni(dni).ifPresent(usuari -> {
         // 1. Assignem rol de CLIENT ja registrat
-        client.setRol(Usuari.Rol.CLIENT);
-        
-        
-        if (client.getNom() == null) client.setNom("");
-
-        
-        if (client.getFoto() == null) client.setFoto(new byte[0]);
+        usuari.setRol(Usuari.Rol.CLIENT);
+        usuariRepository.save(usuari);
         
         // 3. Guardamos
-        clientRepository.save(client);
+        Client client = new Client();
+        client.setDni(usuari.getDni());
+        saveClient(client);
     });
 }
 
     public void eliminarClient(String dni) {
         // Buscamos si existe antes de borrar
-        if (clientRepository.existsById(dni)) {
-            clientRepository.deleteById(dni);
+        if (usuariRepository.existsById(dni)) {
+            usuariRepository.deleteById(dni);
             System.out.println("LOG: Client amb DNI " + dni + " eliminat.");
         }
     }
