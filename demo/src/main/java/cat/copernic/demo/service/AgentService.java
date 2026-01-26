@@ -7,6 +7,7 @@ import cat.copernic.demo.repository.AgentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AgentService {
@@ -20,31 +21,38 @@ public class AgentService {
         this.localitzacioService = localitzacioService;
     }
 
-    // ------------------------ RF10: ALTA D'AGENT: GUARDAR UN NOU AGENT I ASSIGNAR LOCALITZACIÓ ------------------------
-    public Agent saveAgent(Agent agent, String codiPostalLocalitzacio) {
+    // ------------------------ RF10: ALTA D'AGENT: GUARDAR UN NOU AGENT I ASSIGNAR LOCALITZACIÓ AMB VALIDACIÓ ------------------------
+    public Optional<String> saveAgent(Agent agent, String codiPostalLocalitzacio) {
 
-        // 1. Assignar foto placeholder
+        // 1. Comprovar DNI duplicat
+        if(agentRepository.existsByDni(agent.getDni())) {
+            throw new IllegalArgumentException("Ja existeix un agent amb aquest DNI");
+        }
+
+        // 2. Comprovar Email duplicat
+        if(agentRepository.existsByEmail(agent.getEmail())) {
+            throw new IllegalArgumentException("Ja existeix un agent amb aquest email");
+        }
+        
+        // 3. Assignar foto placeholder si no en té
         if (agent.getFoto() == null) {
             agent.setFoto(new byte[0]);
         }
 
+        // 4. Guardar agent sense localització primer
+        agent.setLocalitzacio(null);
+        Agent saveAgent = agentRepository.save(agent);
 
-        // 2. Evitar errors Hibernate anul·lant la localització abans de salvar
-        agent.setLocalitzacio(null); 
-
-        // 3. Guardar agent a la base de dades
-        Agent savedAgent = agentRepository.save(agent);
-
-        // 4. Assignar localització existent si s'ha seleccionat
+        // 5. Assignar localització si n'hi ha
         if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
-            Localitzacio localitzacio = localitzacioService.buscarPerId(codiPostalLocalitzacio);
-            
-            if (localitzacio != null) {
-                localitzacio.setAgent(savedAgent);
+            Localitzacio loc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+            if (loc != null) {
+                saveAgent.setLocalitzacio(loc);
+                loc.setAgent(saveAgent);
             }
         }
-        
-        return savedAgent;
+
+        return Optional.empty();
     }
     
 

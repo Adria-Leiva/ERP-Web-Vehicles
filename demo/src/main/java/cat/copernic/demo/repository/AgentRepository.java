@@ -13,5 +13,8 @@ public interface AgentRepository extends JpaRepository<Agent, String> {
 
     // Buscar agents per coincidència parcial del DNI (per filtrar)
     List<Agent> findByDniContaining(String dni);
-    
+
+    // Comprovar si ja existeix un agent amb aquest email o DNI
+    boolean existsByEmail(String email);
+    boolean existsByDni(String dni);
 }

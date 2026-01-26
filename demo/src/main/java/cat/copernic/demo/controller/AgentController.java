@@ -54,13 +54,14 @@ public class AgentController {
 
         if (dni == null || dni.isBlank()) {
             agents = agentService.findAllAgents();
-        } else {
+        } 
+        else {
             agents = agentService.findAgentsByDni(dni);
         }
 
         model.addAttribute("agents", agents);
-        model.addAttribute("agentNou", new Agent());
         model.addAttribute("localitzacions", localitzacioService.llistarTotes());
+        model.addAttribute("agent", new Agent());
 
         return "Agent/GestioAgentsAdmin";
     }
@@ -68,10 +69,18 @@ public class AgentController {
 
     // ------------------------ AFEGIR UN AGENT NOU ------------------------
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute Agent agent, 
-                              @RequestParam(value = "localitzacio", required = false) String codiPostal) {
-        agentService.saveAgent(agent, codiPostal);
-        return "redirect:/gestioAgents";
+    public String afegirAgent(@ModelAttribute("agent") Agent agent, Model model) {
+        try {
+            agentService.saveAgent(agent, null);
+            
+            return "redirect:/gestioAgents";
+        } 
+        catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("localitzacions", localitzacioService.llistarTotes());
+            
+            return "Agent/GestioAgentsAdmin";
+        }
     }
 
 
