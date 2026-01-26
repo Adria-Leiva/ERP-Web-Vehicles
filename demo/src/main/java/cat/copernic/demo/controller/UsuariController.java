@@ -3,6 +3,7 @@ package cat.copernic.demo.controller;
 import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.service.UsuariService;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -62,7 +63,8 @@ public class UsuariController {
     @GetMapping("/infoRegistre/{dni}")
     public String mostrarInfoRegistre(@PathVariable String dni, Model model) {
         System.out.println("ID recibido: " + dni);
-        Usuari usuari = usuariService.findById(dni);
+        Usuari usuari = usuariService.findById(dni).orElseThrow(() -> new RuntimeException("Usuari no trobat."));
+
         System.out.println("Usuari trobat: " + usuari);
 
         if (usuari == null) {
@@ -89,7 +91,7 @@ public class UsuariController {
         Model model) throws Exception {
 
         //---------------- RECUPERAR USUARI ----------------
-        Usuari usuari = usuariService.findById(dni);
+        Usuari usuari = usuariService.findById(dni).orElseThrow(() -> new RuntimeException("Usuari no trobat."));
         if (usuari == null) {
             return "redirect:/registre"; // Si no existeix, redirigir al registre
         }
@@ -138,11 +140,6 @@ public class UsuariController {
         return "Usuari/esperaValidacio";
     }
 
-
-    // ------------------------ MOSTRAR FORMULARI DE INICIAR SESSIÓ ------------------------
-    //login
-
-
     // --- API REST (Es mantenen igual) ---
     @GetMapping("/api/usuaris")
     @ResponseBody
@@ -152,8 +149,8 @@ public class UsuariController {
 
     @GetMapping("/api/usuaris/{dni}")
     @ResponseBody
-    public Usuari getById(@PathVariable String dni) {
-        return usuariService.findById(dni);
+    public ResponseEntity<Usuari> getById(@PathVariable String dni) {
+        return usuariService.findById(dni).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping("/api/usuaris")
