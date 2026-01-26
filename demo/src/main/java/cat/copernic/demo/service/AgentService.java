@@ -2,8 +2,11 @@ package cat.copernic.demo.service;
 
 import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Localitzacio;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.AgentRepository;
+import cat.copernic.demo.repository.UsuariRepository;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,31 +15,40 @@ import java.util.Optional;
 @Service
 public class AgentService {
 
-    // ------------------------ SERVICE ------------------------
     private final AgentRepository agentRepository;
     private final LocalitzacioService localitzacioService;
+    private final UsuariRepository usuariRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public AgentService(AgentRepository agentRepository, LocalitzacioService localitzacioService) {
+    public AgentService(AgentRepository agentRepository, LocalitzacioService localitzacioService,
+                        UsuariRepository usuariRepository, PasswordEncoder passwordEncoder) {
+                            
         this.agentRepository = agentRepository;
         this.localitzacioService = localitzacioService;
+        this.usuariRepository = usuariRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
+
     // ------------------------ RF10: ALTA D'AGENT: GUARDAR UN NOU AGENT I ASSIGNAR LOCALITZACIÓ AMB VALIDACIÓ ------------------------
+
     public Optional<String> saveAgent(Agent agent, String codiPostalLocalitzacio) {
 
-        // Validar DNI duplicat (taula usuaris)
+        StringBuilder errores = new StringBuilder();
+
+        // Validar DNI duplicat
         if (usuariRepository.existsByDni(agent.getDni())) {
-            return Optional.of("Ja existeix un usuari amb aquest DNI");
+            errores.append("Ja existeix un usuari amb aquest DNI. ");
         }
 
         // Validar email duplicat
-        if (agent.getEmail() != null && usuariRepository.existsByEmail(agent.getEmail())) {
-            return Optional.of("Ja existeix un usuari amb aquest email");
+        if (usuariRepository.existsByEmail(agent.getEmail())) {
+            errores.append("\nJa existeix un usuari amb aquest email. ");
         }
 
-        // Validar telèfon duplicat
-        if (agent.getTelefon() != null && usuariRepository.existsByTelefon(agent.getTelefon())) {
-            return Optional.of("Ja existeix un usuari amb aquest telèfon");
+        // Si hi ha errors, retornar-los com a missatge
+        if (errores.length() > 0) {
+            return Optional.of(errores.toString().trim());
         }
 
         // Assignar foto per defecte
@@ -61,12 +73,13 @@ public class AgentService {
 
         return Optional.empty();
     }
- 
-    
+
 
     // ------------------------ RF11: BAIXA D'AGENT: ELIMINAR UN AGENT PER DNI ------------------------
     public void deleteAgentByDni(String dni) {
-        Agent agent = agentRepository.findByDni(dni).orElse(null);
+        List<Agent> agents = agentRepository.findByDni(dni);
+        Agent agent = agents.isEmpty() ? null : agents.get(0);
+        
         if (agent == null) return;
 
         // Desenllaçar localització
@@ -80,38 +93,38 @@ public class AgentService {
 
 
     // ------------------------ ACTUALITZAR DADES D'UN AGENT ------------------------
-    public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) {
+    public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) throws Exception {
+
+        // Validar email
+        Optional<Usuari> userConEmail = usuariRepository.findByEmail(agentData.getEmail());
+        if (userConEmail.isPresent() && !userConEmail.get().getDni().equals(dni)) {
+            throw new Exception("L'email ja està registrat per un altre usuari");
+        }
+
         List<Agent> agents = agentRepository.findByDni(dni);
-        if (agents.isEmpty()) return;
+        Agent agent = agents.isEmpty() ? null : agents.get(0);
+        if (agent == null) return;
 
-        Agent agent = agents.get(0); // Agafem el primer agent trobat
-
-        // Actualitzar dades bàsiques
+        // Actualitzar dades
         agent.setNom(agentData.getNom());
         agent.setEmail(agentData.getEmail());
         agent.setRol(agentData.getRol());
 
         if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
-            agent.setPassword(agentData.getPassword());
+            agent.setPassword(passwordEncoder.encode(agentData.getPassword()));
         }
 
         // Gestionar localització
-        if (codiPostalLocalitzacio != null) {
-            // Desenllaçar localització actual
-            if (agent.getLocalitzacio() != null) {
-                agent.getLocalitzacio().setAgent(null);
-            }
+        if (agent.getLocalitzacio() != null) {
+            agent.getLocalitzacio().setAgent(null);
+            agent.setLocalitzacio(null);
+        }
 
-            // Assignar nova localització
-            if (!codiPostalLocalitzacio.isBlank()) {
-                Localitzacio newLoc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
-                if (newLoc != null) {
-                    agent.setLocalitzacio(newLoc);
-                    newLoc.setAgent(agent);
-                }
-            } 
-            else {
-                agent.setLocalitzacio(null);
+        if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
+            Localitzacio newLoc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+            if (newLoc != null) {
+                agent.setLocalitzacio(newLoc);
+                newLoc.setAgent(agent);
             }
         }
 

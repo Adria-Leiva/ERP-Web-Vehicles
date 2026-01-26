@@ -4,6 +4,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const toggleAddBtn = document.getElementById('toggleAddAgent');
     const newAgentCard = document.getElementById('newAgentCard');
 
+    // ========= OBRIR FORMULARI SI HI HA ERROR DEL SERVIDOR =========
+    const openFlag = document.getElementById('formulariObertFlag');
+
+    if (openFlag && openFlag.dataset.open === 'true') {
+        newAgentCard.style.display = 'block';
+        toggleAddBtn.textContent = 'Ocultar Formulari';
+    }
+
+
     toggleAddBtn.addEventListener('click', function() {
         if (newAgentCard.style.display !== 'block') {
             newAgentCard.style.display = 'block';

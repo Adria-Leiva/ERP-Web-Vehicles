@@ -63,6 +63,7 @@
             <h3>Dades del Nou Agent</h3>
 
             <form th:action="@{/agents/afegir}" th:object="${agent}" method="post">
+                
                 <div th:if="${error}" class="error-message">
                     <span th:text="${error}"></span>
                 </div>
@@ -250,6 +251,11 @@
 
     </main>
 
+    <span id="formulariObertFlag"
+        th:if="${formulariObert}"
+        data-open="true"
+        style="display:none">
+    </span>
 
     <!-- =========        SCRIPTS        ========= -->
     <!-- JavaScript específic de la gestió d'agents -->

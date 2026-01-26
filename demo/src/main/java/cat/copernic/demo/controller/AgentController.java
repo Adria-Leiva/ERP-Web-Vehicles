@@ -69,25 +69,32 @@ public class AgentController {
 
     // ------------------------ AFEGIR UN AGENT NOU ------------------------
     @PostMapping("/agents/afegir")
-    public String afegirAgent(@ModelAttribute("agent") Agent agent, Model model) {
-        try {
-            agentService.saveAgent(agent, null);
-            
-            return "redirect:/gestioAgents";
-        } 
-        catch (IllegalArgumentException e) {
-            model.addAttribute("error", e.getMessage());
+    public String afegirAgent(@ModelAttribute("agent") Agent agent,
+                              @RequestParam(value = "localitzacio", required = false) String codiPostal,
+                              Model model) {
+
+        Optional<String> error = agentService.saveAgent(agent, codiPostal);
+
+        if (error.isPresent()) {
+            model.addAttribute("error", error.get());
+            model.addAttribute("agents", agentService.findAllAgents());
+            model.addAttribute("agent", agent);
+
             model.addAttribute("localitzacions", localitzacioService.llistarTotes());
-            
+            model.addAttribute("formulariObert", true); //  Mantenir formulari obert
+
             return "Agent/GestioAgentsAdmin";
         }
+
+        return "redirect:/gestioAgents";
     }
 
 
     // ------------------------ GUARDAR EDICIÓ D'UN AGENT ------------------------
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute Agent agent, 
-                                     @RequestParam(value = "localitzacio", required = false) String codiPostal) {
+                                     @RequestParam(value = "localitzacio", required = false) String codiPostal) throws Exception {
+        
         agentService.updateAgent(agent.getDni(), agent, codiPostal);
         return "redirect:/gestioAgents";
     }
