@@ -30,7 +30,7 @@ public class AgentService {
     }
 
 
-    // ------------------------ RF10: ALTA D'AGENT: GUARDAR UN NOU AGENT I ASSIGNAR LOCALITZACIÓ AMB VALIDACIÓ ------------------------
+    // ------------------------ RF10. ALTA D'AGENT: GUARDAR UN NOU AGENT I ASSIGNAR LOCALITZACIÓ AMB VALIDACIÓ ------------------------
 
     public Optional<String> saveAgent(Agent agent, String codiPostalLocalitzacio) {
 
@@ -43,7 +43,7 @@ public class AgentService {
 
         // Validar email duplicat
         if (usuariRepository.existsByEmail(agent.getEmail())) {
-            errores.append("\nJa existeix un usuari amb aquest email. ");
+            errores.append("Ja existeix un usuari amb aquest email. ");
         }
 
         // Si hi ha errors, retornar-los com a missatge
@@ -65,6 +65,7 @@ public class AgentService {
         // Assignar localització si s'ha indicat
         if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
             Localitzacio localitzacio = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+
             if (localitzacio != null) {
                 savedAgent.setLocalitzacio(localitzacio);
                 localitzacio.setAgent(savedAgent);
@@ -75,7 +76,7 @@ public class AgentService {
     }
 
 
-    // ------------------------ RF11: BAIXA D'AGENT: ELIMINAR UN AGENT PER DNI ------------------------
+    // ------------------------ RF11. BAIXA D'AGENT: ELIMINAR UN AGENT PER DNI ------------------------
     public void deleteAgentByDni(String dni) {
         List<Agent> agents = agentRepository.findByDni(dni);
         Agent agent = agents.isEmpty() ? null : agents.get(0);
@@ -83,16 +84,18 @@ public class AgentService {
         if (agent == null) return;
 
         // Desenllaçar localització
-        if (agent.getLocalitzacio() != null) {
-            agent.getLocalitzacio().setAgent(null);
+        Localitzacio loc = agent.getLocalitzacio();
+        if (loc != null) {
+            loc.setAgent(null);
+            localitzacioService.guardar(loc, null);
             agent.setLocalitzacio(null);
         }
 
         agentRepository.delete(agent);
-    }   
+    }
 
 
-    // ------------------------ ACTUALITZAR DADES D'UN AGENT ------------------------
+    // ------------------------ RF12. MODIFICACIÓ D’AGENT: ACTUALITZAR DADES D'UN AGENT ------------------------
     public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) throws Exception {
 
         // Validar email
@@ -115,8 +118,10 @@ public class AgentService {
         }
 
         // Gestionar localització
-        if (agent.getLocalitzacio() != null) {
-            agent.getLocalitzacio().setAgent(null);
+        Localitzacio locAntiga = agent.getLocalitzacio();
+        if (locAntiga != null) {
+            locAntiga.setAgent(null);
+            localitzacioService.guardar(locAntiga, null);
             agent.setLocalitzacio(null);
         }
 
@@ -132,7 +137,7 @@ public class AgentService {
     }
 
 
-    // ------------------------ RF14: BUSCAR AGENT PER: OBTENIR TOTS ELS AGENTS ------------------------
+    // ------------------------ RF14. BUSCAR AGENT PER: OBTENIR TOTS ELS AGENTS ------------------------
     public List<Agent> findAllAgents() {
         return agentRepository.findAll();
     }
