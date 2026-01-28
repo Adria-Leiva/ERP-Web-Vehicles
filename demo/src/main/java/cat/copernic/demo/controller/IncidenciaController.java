@@ -3,12 +3,17 @@ package cat.copernic.demo.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
 import cat.copernic.demo.entities.Incidencia;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.DocumentacioIncidenciaRepositoryNoSQL;
 import cat.copernic.demo.service.IncidenciaService;
 import cat.copernic.demo.service.VehicleService;
 import cat.copernic.demo.service.LocalitzacioService;
+
+import java.io.IOException;
+import java.util.List;
 
 @Controller
 @RequestMapping("/incidencies")
@@ -40,17 +45,22 @@ public class IncidenciaController {
         
         return "Incidencies/gestioIncidencies"; 
     }
-
+    
     @PostMapping("/crear")
     public String crearIncidencia(@RequestParam String matricula,
-                                  @RequestParam String descripcio,
-                                  @RequestParam(required = false) Double cost) {
+                                @RequestParam String descripcio,
+                                @RequestParam(required = false) Double cost,
+                                @RequestParam("fotoFile") MultipartFile file) throws IOException {
         
         Incidencia novaIncidencia = new Incidencia();
         novaIncidencia.setDescripcio(descripcio);
         novaIncidencia.setCost(cost);
         novaIncidencia.setDataInici(java.time.LocalDateTime.now());
         novaIncidencia.setEstat("OBERTA");
+        
+        if (!file.isEmpty()) {
+            novaIncidencia.setFoto(file.getBytes());
+        }
         
         Vehicle v = vehicleService.getVehicleByMatricula(matricula);
         novaIncidencia.setVehicle(v);
@@ -59,6 +69,26 @@ public class IncidenciaController {
         
         return "redirect:/incidencies/gestio";
     }
+
+    @PostMapping("/editar")
+    public String editarIncidencia(@RequestParam Long id, 
+                                @RequestParam String descripcio, 
+                                @RequestParam Double cost,
+                                @RequestParam("fotoFile") MultipartFile file) throws IOException {
+        Incidencia inc = incidenciaService.findById(id);
+        if (inc != null) {
+            inc.setDescripcio(descripcio);
+            inc.setCost(cost);
+            
+            if (!file.isEmpty()) {
+                inc.setFoto(file.getBytes());
+            }
+            
+            incidenciaService.save(inc);
+        }
+        return "redirect:/incidencies/gestio";
+    }
+
 
     @PostMapping("/manteniment")
     public String toggleManteniment(@RequestParam String matricula, 
@@ -85,18 +115,6 @@ public class IncidenciaController {
         return "redirect:/incidencies/gestio";
     }
 
-    @PostMapping("/editar")
-    public String editarIncidencia(@RequestParam Long id, 
-                                   @RequestParam String descripcio, 
-                                   @RequestParam Double cost) {
-        Incidencia inc = incidenciaService.findById(id);
-        if (inc != null) {
-            inc.setDescripcio(descripcio);
-            inc.setCost(cost);
-            incidenciaService.save(inc);
-        }
-        return "redirect:/incidencies/gestio";
-    }
     @PostMapping("/guardar")
     public String guardarIncidencia(@ModelAttribute Incidencia incidencia, @RequestParam String matricula) {
         Vehicle v = vehicleService.getVehicleByMatricula(matricula);
@@ -110,24 +128,5 @@ public class IncidenciaController {
         
         incidenciaService.save(incidencia);
         return "redirect:/incidencies/gestio";
-    }
-    
-    @PostMapping("/archivar")
-    public String archivar(@RequestParam Long id, @RequestParam("fotoFile") org.springframework.web.multipart.MultipartFile file) {
-        try {
-            if (!file.isEmpty()) {
-                incidenciaService.archivarIncidencia(id, file.getBytes());
-            }
-        } catch (java.io.IOException e) {
-            // Gestionar error de lectura de fitxer
-        }
-        return "redirect:/incidencies/arxius";
-    }
-
-    // Endpoint per veure la llista d'incidències arxivades (des de MongoDB)
-    @GetMapping("/arxius")
-    public String llistarArxius(Model model) {
-        model.addAttribute("arxius", documentacioRepo.findAll());
-        return "Incidencies/arxius"; // Crearem aquest HTML ara
     }
 }

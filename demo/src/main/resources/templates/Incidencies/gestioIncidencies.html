@@ -5,9 +5,8 @@
     <title>Nothingan Pri - Gestió d'Incidències</title>
     <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
     <style>
-        /* Solo añadimos estos estilos para las cards de incidencias */
         .incidencia-card {
-            background-color: #d9e2d5 !important; /* El color verde del mockup */
+            background-color: #d9e2d5 !important;
             border: 2px solid #808080 !important;
             margin-bottom: 20px;
         }
@@ -19,6 +18,7 @@
         }
         .btn-resolve { background-color: #ccffcc; border: 1px solid #808080; padding: 5px 15px; cursor: pointer; border-radius: 4px; }
         .btn-modify { background-color: #ffeb99; border: 1px solid #808080; padding: 5px 15px; cursor: pointer; border-radius: 4px; }
+        .btn-archive { background-color: #ffa500; border: 1px solid #808080; padding: 5px 15px; cursor: pointer; border-radius: 4px; color: black; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -42,16 +42,17 @@
     </nav>
 </header>
 
-<!-- Tu barra de búsqueda original -->
+<!-- Barra de cerca -->
 <div class="search-bar-container">
     <form th:action="@{/incidencies/gestio}" method="get" class="filter-form">
         <select name="localitzacioId">
             <option value="">Totes les localitzacions</option>
-            <option th:each="l : ${localitzacions}" 
-                    th:value="${l.codiPostal}" 
-                    th:text="${l.nom}"
-                    th:selected="${param.localitzacioId == l.codiPostal}">
-            </option>
+            <th:block th:each="l : ${localitzacions}">
+                <option th:value="${l.codiPostal}" 
+                        th:text="${l.nom}" 
+                        th:selected="${param.localitzacioId == l.codiPostal}">
+                </option>
+            </th:block>
         </select>
         <input type="text" name="matricula" placeholder="Matrícula" th:value="${param.matricula}">
         <button type="submit" class="btn-search">Buscar</button>
@@ -60,26 +61,28 @@
 </div>
 
 <div class="actions-bar">
-    <button type="button" class="btn-add" onclick="window.print()">Generar Informe d'Incidències</button>
+    <a th:href="@{/incidencies/arxius}" class="btn-add" style="background-color: #4da6ff; text-decoration: none;"> Veure Arxiu (MongoDB)</a>
+    <button type="button" class="btn-add" onclick="window.print()">Generar Informe</button>
 </div>
 
-<!-- NUEVA SECCIÓN: INCIDÈNCIES ACTUALS -->
-<h2 style="margin: 20px 5%; border-bottom: 2px solid #ff4d4d; padding-bottom: 10px;">🛠️ Incidències en Curs</h2>
+<!-- SECCIÓ: INCIDÈNCIES EN CURS -->
+<h2 class="section-title">🛠️ Incidències en Curs</h2>
 <main class="vehicle-list-container">
-    <div class="vehicle-card" th:each="inc : ${incidencies}" style="background-color: #d9e2d5 !important; border: 2px solid #808080 !important; margin-bottom: 20px;">
+    <div class="vehicle-card incidencia-card" th:each="inc : ${incidencies}">
         <div class="vehicle-image">
-            <img th:src="@{'/vehicles/foto/' + ${inc.vehicle.matricula}}" alt="Foto Vehicle">
+            <!-- Muestra la foto de la incidencia si existe, si no la del vehículo -->
+            <img th:if="${inc.foto != null}" th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(inc.foto)}" alt="Foto Incidència">
+            <img th:unless="${inc.foto != null}" th:src="@{'/vehicles/foto/' + ${inc.vehicle.matricula}}" alt="Foto Vehicle">
         </div>
 
         <div class="vehicle-details">
             <div class="vehicle-header">
-                <h2 class="vehicle-name" th:text="${inc.vehicle.model} + ' - ' + ${inc.vehicle.matricula}">MODEL</h2>
+                <h2 class="vehicle-name" th:text="|${inc.vehicle.model} - ${inc.vehicle.matricula}|">MODEL</h2>
             </div>
             
             <div class="description-section">
                 <p><strong>Descripció:</strong> <span th:text="${inc.descripcio}">...</span></p>
-                <p><strong>Cost:</strong> <span th:text="${inc.cost} + ' €'">...</span></p>
-                <!-- EL CHECK: Solo sale si el estado es TANCADA -->
+                <p><strong>Cost:</strong> <span th:text="|${inc.cost} €|">...</span></p>
                 <p th:if="${inc.estat == 'TANCADA'}" style="color: green; font-weight: bold;">✅ Resolta</p>
             </div>
 
@@ -87,7 +90,7 @@
                 <!-- Botó Resoldre -->
                 <form th:action="@{/incidencies/resoldre}" method="post" th:if="${inc.estat != 'TANCADA'}">
                     <input type="hidden" name="id" th:value="${inc.id}">
-                    <button type="submit" style="background-color: #ccffcc; border: 1px solid #808080; padding: 5px 15px; cursor: pointer; border-radius: 4px;">Resoldre</button>
+                    <button type="submit" class="btn-resolve">Resoldre</button>
                 </form>
 
                 <!-- Botó Modificar -->
@@ -98,21 +101,18 @@
                     Modificar
                 </button>
 
-                <!-- Botó Archivar -->
-                <form th:action="@{/incidencies/archivar}" method="post" enctype="multipart/form-data" style="display:inline;">
+                <!-- Botó Arxivar (Simple POST) -->
+                <form th:action="@{/incidencies/archivar}" method="post">
                     <input type="hidden" name="id" th:value="${inc.id}">
-                    <label class="btn-edit" style="background-color: #ffa500; cursor: pointer; padding: 5px 10px; border-radius: 4px;">
-                        📁 Arxivar amb Foto
-                        <input type="file" name="fotoFile" accept="image/*" onchange="this.form.submit()" style="display:none;">
-                    </label>
+                    <button type="submit" class="btn-archive">📁 Arxivar</button>
                 </form>
             </div>
         </div>
     </div>
 </main>
 
-<!-- SECCIÓN ORIGINAL: FLOTA DE VEHICLES -->
-<h2 class="section-title">🚗 Flota de Vehicles</h2>
+<!-- SECCIÓ: FLOTA DE VEHICLES (Descripciones mantenidas) -->
+<h2 class="section-title"> Flota de Vehicles</h2>
 <main class="vehicle-list-container">
     <div class="vehicle-card" th:each="v : ${vehicles}">
         <div class="vehicle-image">
@@ -123,13 +123,11 @@
         <div class="vehicle-details">
             <div class="vehicle-header">
                 <span class="score-badge" th:text="${v.puntuacio}">8</span>
-                <h2 class="vehicle-name">
-                    <span th:text="${v.model} + ' - ' + ${v.matricula}">MODEL - MATRICULA</span>
-                </h2>
+                <h2 class="vehicle-name" th:text="|${v.model} - ${v.matricula}|">MODEL - MATRICULA</h2>
             </div>
 
             <div class="description-section">
-                <p><strong>Estat actual:</strong> 
+                <p><strong>Estat:</strong> 
                    <span th:text="${v.disponible ? ' Operatiu' : ' En manteniment'}">Estat</span>
                 </p>
             </div>
@@ -156,22 +154,42 @@
     </div>
 </main>
 
-<!-- Edit Incident Modal -->
+<!-- MODAL: CREAR INCIDÈNCIA (Con subida de foto) -->
+<div id="incidenciaModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <span class="modal-close" onclick="closeModal('incidenciaModal')">✖</span>
+        <h3>Nova Incidència: <span id="displayModel"></span></h3>
+        <form th:action="@{/incidencies/crear}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="matricula" id="modalMatricula">
+            <label>Descripció dels danys</label>
+            <textarea name="descripcio" rows="4" placeholder="Explica què ha passat..." required style="width:100%; margin-bottom:10px;"></textarea>
+            <label>Cost estimat (EUR)</label>
+            <input type="number" name="cost" step="0.01" placeholder="0.00" style="width:100%; margin-bottom:10px;">
+            <label>Foto dels danys</label>
+            <input type="file" name="fotoFile" accept="image/*" style="margin-bottom:20px;">
+            <div class="modal-actions">
+                <button type="button" class="modal-btn-cancel" onclick="closeModal('incidenciaModal')">Cancel·lar</button>
+                <button type="submit" class="modal-btn-save">Registrar Incidència</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: EDITAR INCIDÈNCIA (Con subida de foto) -->
 <div id="editModal" class="modal-overlay" style="display:none;">
     <div class="modal-box">
-        <span class="modal-close" onclick="closeEditModal()">✖</span>
+        <span class="modal-close" onclick="closeModal('editModal')">✖</span>
         <h3>Modificar Incidència</h3>
-        <form th:action="@{/incidencies/editar}" method="post">
+        <form th:action="@{/incidencies/editar}" method="post" enctype="multipart/form-data">
             <input type="hidden" name="id" id="editId">
-            
             <label>Descripció</label>
             <textarea name="descripcio" id="editDescripcio" rows="4" required style="width:100%; margin-bottom:10px;"></textarea>
-            
             <label>Cost (EUR)</label>
-            <input type="number" name="cost" id="editCost" step="0.01" style="width:100%; margin-bottom:20px;">
-            
+            <input type="number" name="cost" id="editCost" step="0.01" style="width:100%; margin-bottom:10px;">
+            <label>Actualitzar foto</label>
+            <input type="file" name="fotoFile" accept="image/*" style="margin-bottom:20px;">
             <div class="modal-actions">
-                <button type="button" class="modal-btn-cancel" onclick="closeEditModal()">Cancel·lar</button>
+                <button type="button" class="modal-btn-cancel" onclick="closeModal('editModal')">Cancel·lar</button>
                 <button type="submit" class="modal-btn-save">Guardar Canvis</button>
             </div>
         </form>
@@ -186,7 +204,6 @@
     }
 
     function openEditModal(id, desc, cost) {
-        console.log("Abriendo modal de edición para ID:", id);
         document.getElementById('editId').value = id;
         document.getElementById('editDescripcio').value = desc;
         document.getElementById('editCost').value = cost;
@@ -197,62 +214,17 @@
         document.getElementById(id).style.display = 'none';
     }
 
-    // Para los botones de la flota
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.btn-open-incidencia').forEach(btn => {
             btn.onclick = () => openModal(btn.dataset.matricula, btn.dataset.model);
         });
         
-        // Para los botones de modificar
         document.querySelectorAll('.btn-modify').forEach(btn => {
             btn.onclick = () => {
-                const id = btn.getAttribute('data-id');
-                const desc = btn.getAttribute('data-desc');
-                const cost = btn.getAttribute('data-cost');
-                openEditModal(id, desc, cost);
+                openEditModal(btn.dataset.id, btn.dataset.descripcio, btn.dataset.cost);
             };
         });
     });
-    // Seleccionem els elements del modal d'edició
-const editModalOverlay = document.getElementById('editModal');
-const editId = document.getElementById('editId');
-const editDescripcio = document.getElementById('editDescripcio');
-const editCost = document.getElementById('editCost');
-
-// Funció per obrir el modal (com a Vehicles)
-function openEditModal() {
-    editModalOverlay.style.display = 'flex';
-    editModalOverlay.setAttribute('aria-hidden', 'false');
-}
-
-// Funció per tancar el modal
-function closeEditModal() {
-    editModalOverlay.style.display = 'none';
-    editModalOverlay.setAttribute('aria-hidden', 'true');
-}
-
-// Lògica per capturar el clic als botons (Igual que a Vehicles!)
-document.querySelectorAll('.btn-modify').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-        // Omplim els camps amb les dades del botó (dataset)
-        editId.value = btn.dataset.id || '';
-        editDescripcio.value = btn.dataset.descripcio || '';
-        editCost.value = btn.dataset.cost || '';
-        
-        // Obrim el modal
-        openEditModal();
-    });
-});
-
-// Tancar si cliquen a la X o fora del modal
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeEditModal();
-});
-
-editModalOverlay.addEventListener('click', function(e) {
-    if (e.target === editModalOverlay) closeEditModal();
-});
-
 </script>
 
 </body>
