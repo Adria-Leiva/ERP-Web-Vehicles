@@ -78,7 +78,7 @@ public class SecurityConfig {
                 .loginProcessingUrl("/login")
 
                 // Redirecció després de login correcte
-                .defaultSuccessUrl("/", true) // Podem posar /home-temp temporalment
+                .defaultSuccessUrl("/", true)
 
                 // Redirecció si el login falla
                 .failureUrl("/login?error=true")
@@ -91,6 +91,11 @@ public class SecurityConfig {
             .logout(logout -> logout
                 .logoutUrl("/logout")
                 .logoutSuccessUrl("/login?logout=true")
+            )
+
+            //---------------------------- PÀGINA D'ERROR 403 ----------------------------
+            .exceptionHandling(exception -> exception
+                .accessDeniedPage("/error-403")
             )
 
             //---------------------------- SERVEI D'USUARIS ----------------------------
