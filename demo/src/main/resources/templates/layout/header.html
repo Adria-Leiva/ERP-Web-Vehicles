@@ -37,19 +37,6 @@
             gap: 10px;
             border: 1px solid #444;
         }
-        .logout-btn {
-            background: transparent;
-            border: 1px solid #ff4d4d;
-            color: #ff4d4d;
-            padding: 5px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .logout-btn:hover {
-            background: #ff4d4d;
-            color: white;
-        }
         .nav-links-secondary {
             display: flex;
             flex-wrap: wrap;
@@ -82,14 +69,23 @@
             <div class="app-title">Nothingan <strong>Pri</strong></div>
 
             <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
-                <div class="user-pill">
+                <div class="user-pill" th:if="${#authentication != null}">
                     <span style="color: #007bff;">👤</span>
-                    <span sec:authentication="name" style="font-weight: 600;">Usuari</span>
-                    <small sec:authentication="authorities" style="color: #888;">[ROL]</small>
+                    <span style="font-weight: 600; color: white;" 
+                            th:text="${#authentication.name}">Usuari</span>
+
+                    <small style="color: #888;">
+                        [<span th:text="${#strings.replace(#authentication.authorities[0].authority, 'ROLE_', '')}">ROL</span>]
+                    </small>
                 </div>
 
                 <form th:action="@{/logout}" method="post" style="display:inline">
-                    <button type="submit" class="logout-btn">Tancar Sessió</button>
+                    <button type="submit" class="logout-btn" 
+                            style="background: #ff4d4d30; border: 1px solid #ff4d4d; color: #ff4d4d; 
+                                padding: 5px 12px; border-radius: 5px; cursor: pointer; 
+                                transition: 0.3s; font-weight: bold;">
+                        Tancar Sessió
+                    </button>
                 </form>
             </div>
         </div>
