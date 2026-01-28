@@ -33,10 +33,10 @@
                     <td th:text="${#temporals.format(a.dataInici, 'dd/MM/yyyy HH:mm')}"></td>
                     <td th:text="${#temporals.format(a.dataFi, 'dd/MM/yyyy HH:mm')}"></td>
                     <td>
-                        <!-- Mostrem la imatge guardada a Mongo convertint el byte[] a Base64 -->
                         <img th:if="${a.fotoDesperfecte != null}" 
-                             th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(a.fotoDesperfecte)}" 
-                             style="width: 100px; border-radius: 4px;"/>
+                            th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(a.fotoDesperfecte)}" 
+                            style="width: 100px; border-radius: 4px;"/>
+                        <span th:unless="${a.fotoDesperfecte != null}">Sin foto</span>
                     </td>
                 </tr>
             </tbody>

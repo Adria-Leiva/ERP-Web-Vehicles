@@ -80,4 +80,27 @@ public class IncidenciaService {
         incidenciaRepository.delete(sqlInc);
         }
     }
+
+public void archivarIncidencia(Long id) {
+    // 1. Buscamos la incidencia en MySQL
+    Incidencia sqlInc = incidenciaRepository.findById(id).orElse(null);
+    
+    if (sqlInc != null) {
+        // 2. Creamos el documento para MongoDB
+        DocumentacioIncidenciaNoSQL arxiu = new DocumentacioIncidenciaNoSQL();
+        arxiu.setOriginalId(sqlInc.getId());
+        arxiu.setMatricula(sqlInc.getVehicle().getMatricula());
+        arxiu.setDescripcio(sqlInc.getDescripcio());
+        arxiu.setCost(sqlInc.getCost());
+        arxiu.setDataInici(sqlInc.getDataInici());
+        arxiu.setDataFi(java.time.LocalDateTime.now());
+        
+        // 3. ¡IMPORTANTE! Pillamos la foto que ya existe en MySQL y la metemos en el archivo
+        arxiu.setFotoDesperfecte(sqlInc.getFoto()); 
+
+        // 4. Guardamos en Mongo y borramos de MySQL
+        documentacioRepo.save(arxiu);
+        incidenciaRepository.delete(sqlInc);
+        }
+    }
 }

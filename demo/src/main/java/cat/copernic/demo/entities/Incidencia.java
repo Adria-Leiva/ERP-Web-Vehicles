@@ -31,6 +31,9 @@ public class Incidencia {
     @JoinColumn(name = "vehicle_id", nullable = false)
     private Vehicle vehicle;
 
+    @Column(name = "foto_desperfecte", columnDefinition = "LONGBLOB")
+    private byte[] foto;
+
     public Incidencia() {}
 
     // Getters y Setters
@@ -55,4 +58,7 @@ public class Incidencia {
 
     public Vehicle getVehicle() { return vehicle; }
     public void setVehicle(Vehicle vehicle) { this.vehicle = vehicle; }
+
+    public byte[] getFoto() { return foto; }
+    public void setFoto(byte[] foto) { this.foto = foto; }
 }
