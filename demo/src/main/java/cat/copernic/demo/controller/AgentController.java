@@ -54,17 +54,19 @@ public class AgentController {
     // ------------------------ MOSTRAR LLISTAT D'AGENTS I FORMULARI D'AFEGIR AGENT ------------------------
     @GetMapping("/gestioAgents")
     public String showGestioAgentsAdmin(@RequestParam(required = false) String dni, Model model) {
+        Usuari currentUser = usuariService.getCurrentUser();
+        model.addAttribute("currentUser", currentUser);
 
         List<Agent> agents;
-
         if (dni == null || dni.isBlank()) {
             agents = agentService.findAllAgents();
-        } 
-        else {
+        } else {
             agents = agentService.findAgentsByDni(dni);
         }
 
-        model.addAttribute("agents", agents);
+        // Aplico el filtre de seguretat abans d'enviar a la vista
+        model.addAttribute("agents", usuariService.filtrarAgentsPerRol(agents));
+        
         model.addAttribute("localitzacions", localitzacioService.llistarTotes());
         model.addAttribute("agent", new Agent());
 
@@ -114,8 +116,16 @@ public class AgentController {
 
 
     // ------------------------ ELIMINAR UN AGENT ------------------------
+    // Modifico l'eliminar per evitar suïcidis de compte
     @PostMapping("/agents/eliminar")
-    public String eliminarAgent(@RequestParam String dni) {
+    public String eliminarAgent(@RequestParam String dni, RedirectAttributes flash) {
+        Usuari actual = usuariService.getCurrentUser();
+        
+        if (actual.getDni().equals(dni)) {
+            flash.addFlashAttribute("error", "No et pots eliminar a tu mateix!");
+            return "redirect:/gestioAgents";
+        }
+        
         agentService.deleteAgentByDni(dni);
         return "redirect:/gestioAgents";
     }

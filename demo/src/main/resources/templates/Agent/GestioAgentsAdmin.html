@@ -157,17 +157,19 @@
 
 
         <!-- ========= MODAL ELIMINAR AGENT ========= -->
-        <div id="deleteAgentModal" class="modal" style="display:none;">
+        <div id="deleteAgentModal" class="modal" style="display:none;" sec:authorize="hasRole('ADMIN')">
             <div class="modal-content">
-                <span class="close">&times;</span>
+                <span class="close" onclick="closeModal()">&times;</span>
                 <h3>Confirmar eliminació d'agent</h3>
                 
                 <p id="modalAgentInfo">Estàs segur de voler eliminar aquest agent?</p>
 
                 <form th:action="@{/agents/eliminar}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    
                     <input type="hidden" name="dni" id="modalDniInput">
                     <button type="submit" class="btn-confirm">Confirmar eliminació</button>
-                    <button type="button" class="btn-cancel">Cancel·lar</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel·lar</button>
                 </form>
             </div>
         </div>
