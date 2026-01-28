@@ -4,106 +4,147 @@ import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Localitzacio;
 import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.repository.AgentRepository;
-import org.springframework.transaction.annotation.Transactional;
+import cat.copernic.demo.repository.UsuariRepository;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AgentService {
 
     private final AgentRepository agentRepository;
     private final LocalitzacioService localitzacioService;
+    private final UsuariRepository usuariRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public AgentService(AgentRepository agentRepository, LocalitzacioService localitzacioService) {
+    public AgentService(AgentRepository agentRepository, LocalitzacioService localitzacioService,
+                        UsuariRepository usuariRepository, PasswordEncoder passwordEncoder) {
+                            
         this.agentRepository = agentRepository;
         this.localitzacioService = localitzacioService;
+        this.usuariRepository = usuariRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    // RF10: Alta d'Agent
-    @Transactional
-    public Agent saveAgent(Agent agent, String codiPostalLocalitzacio) {
-        // 1. Setup the placeholder photo
-        agent.setFoto(new byte[0]);
 
-        // 2. THE FIX: Nullify the location inside the agent object first.
-        // This prevents the "blank" location from the form from crashing Hibernate.
-        agent.setLocalitzacio(null); 
+    // ------------------------ RF10. ALTA D'AGENT: GUARDAR UN NOU AGENT I ASSIGNAR LOCALITZACIÓ AMB VALIDACIÓ ------------------------
 
-        // 3. Save the agent (makes it "real" in the DB)
+    public Optional<String> saveAgent(Agent agent, String codiPostalLocalitzacio) {
+
+        StringBuilder errores = new StringBuilder();
+
+        // Validar DNI duplicat
+        if (usuariRepository.existsByDni(agent.getDni())) {
+            errores.append("Ja existeix un usuari amb aquest DNI. ");
+        }
+
+        // Validar email duplicat
+        if (usuariRepository.existsByEmail(agent.getEmail())) {
+            errores.append("Ja existeix un usuari amb aquest email. ");
+        }
+
+        // Si hi ha errors, retornar-los com a missatge
+        if (errores.length() > 0) {
+            return Optional.of(errores.toString().trim());
+        }
+
+        // Assignar foto per defecte
+        if (agent.getFoto() == null) {
+            agent.setFoto(new byte[0]);
+        }
+
+        // Codificar contrasenya
+        agent.setPassword(passwordEncoder.encode(agent.getPassword()));
+
+        // Guardar agent (sense localització encara)
         Agent savedAgent = agentRepository.save(agent);
 
-        // 4. Now link to the EXISTING location if one was selected
+        // Assignar localització si s'ha indicat
         if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
-            Localitzacio loc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
-            
-            if (loc != null) {
-                // Since @Transactional is on, simply setting the agent here 
-                // will update the database automatically when the method ends!
-                loc.setAgent(savedAgent);
+            Localitzacio localitzacio = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+
+            if (localitzacio != null) {
+                savedAgent.setLocalitzacio(localitzacio);
+                localitzacio.setAgent(savedAgent);
             }
         }
-        
-        return savedAgent;
+
+        return Optional.empty();
     }
 
-     // RF11: Baixa d'agent
-    @Transactional // <--- Don't forget this!
+
+    // ------------------------ RF11. BAIXA D'AGENT: ELIMINAR UN AGENT PER DNI ------------------------
     public void deleteAgentByDni(String dni) {
-        agentRepository.findByDni(dni).ifPresent(agent -> {
-            
-            // THE FIX: If the agent is assigned to a location, unlink them first!
-            if (agent.getLocalitzacio() != null) {
-                agent.getLocalitzacio().setAgent(null);
-            }
-            
-            // Now the database is happy to let the agent go
-            agentRepository.delete(agent);
-        });
+        List<Agent> agents = agentRepository.findByDni(dni);
+        Agent agent = agents.isEmpty() ? null : agents.get(0);
+        
+        if (agent == null) return;
+
+        // Desenllaçar localització
+        Localitzacio loc = agent.getLocalitzacio();
+        if (loc != null) {
+            loc.setAgent(null);
+            localitzacioService.guardar(loc, null);
+            agent.setLocalitzacio(null);
+        }
+
+        agentRepository.delete(agent);
     }
 
 
-    @Transactional
-    public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) {
-        agentRepository.findByDni(dni).ifPresent(agent -> {
-            // Actualizo los datos básicos del agente
-            agent.setNom(agentData.getNom());
-            agent.setEmail(agentData.getEmail());
-            agent.setRol(agentData.getRol());
-            
-            if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
-                agent.setPassword(agentData.getPassword());
-            }
+    // ------------------------ RF12. MODIFICACIÓ D’AGENT: ACTUALITZAR DADES D'UN AGENT ------------------------
+    public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) throws Exception {
+        // Busco l'agent original per assegurar-me que existeix
+        Agent agent = agentRepository.findByDni(dni).stream().findFirst()
+                .orElseThrow(() -> new Exception("Agent no trobat"));
 
-            // Optional: Handle location update
-            if (codiPostalLocalitzacio != null) {
-                // Unlink current location if it exists
-                if (agent.getLocalitzacio() != null) {
-                    agent.getLocalitzacio().setAgent(null);
-                }
-                
-                // Link to new one (if provided)
-                if (!codiPostalLocalitzacio.isBlank()) {
-                    Localitzacio newLoc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
-                    if (newLoc != null) {
-                        agent.setLocalitzacio(newLoc);
-                        newLoc.setAgent(agent);
-                    }
-                } else {
-                    agent.setLocalitzacio(null);
-                }
-            }
+        // Valido si el nou email ja el fa servir algú altre (que no sigui jo mateix)
+        Optional<Usuari> userConEmail = usuariRepository.findByEmail(agentData.getEmail());
+        if (userConEmail.isPresent() && !userConEmail.get().getDni().equals(dni)) {
+            throw new Exception("L'email ja està registrat per un altre usuari");
+        }
 
-            agentRepository.save(agent);
-        });
+        // Actualitzo les dades bàsiques
+        agent.setNom(agentData.getNom());
+        agent.setEmail(agentData.getEmail());
+        agent.setRol(agentData.getRol());
+        
+        if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
+            agent.setPassword(passwordEncoder.encode(agentData.getPassword()));
+        }
+
+        // Gestiono la localització: primer desvinculo l'antiga
+        Localitzacio locAntiga = agent.getLocalitzacio();
+        if (locAntiga != null) {
+            locAntiga.setAgent(null);
+            localitzacioService.guardar(locAntiga, null);
+            agent.setLocalitzacio(null);
+        }
+
+        // Vinculo la nova si n'hi ha
+        if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
+            Localitzacio newLoc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
+            if (newLoc != null) {
+                agent.setLocalitzacio(newLoc);
+                newLoc.setAgent(agent);
+            }
+        }
+
+        agentRepository.save(agent);
     }
 
-    // RF14: Buscar agent per dni
-    public List<Agent> findAllAgents() { // Llistar tots els agents
+
+    // ------------------------ RF14. BUSCAR AGENT PER: OBTENIR TOTS ELS AGENTS ------------------------
+    public List<Agent> findAllAgents() {
         return agentRepository.findAll();
     }
 
-    public List<Agent> findAgentsByDni(String dni) { // Llistar agents filtrant per dni
-        
+
+    // ------------------------ OBTENIR AGENTS FILTRANT PER DNI ------------------------
+    public List<Agent> findAgentsByDni(String dni) {
         if (dni == null || dni.isBlank()) {
             return agentRepository.findAll();
         }

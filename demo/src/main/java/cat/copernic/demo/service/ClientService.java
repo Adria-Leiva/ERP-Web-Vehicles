@@ -1,9 +1,7 @@
 package cat.copernic.demo.service;
 
-import cat.copernic.demo.entities.Agent;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
-import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.repository.ClientRepository;
@@ -15,7 +13,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 @Service
 public class ClientService {

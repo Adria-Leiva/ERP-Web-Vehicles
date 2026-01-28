@@ -1,19 +1,14 @@
 package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Usuari;
-import cat.copernic.demo.entities.Usuari.Rol;
 import cat.copernic.demo.service.UsuariService;
-import jakarta.servlet.http.HttpSession;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -29,7 +24,7 @@ public class UsuariController {
     }
 
     // ------------------------ MOSTRAR FORMULARI DE REGISTRE INICIAL ------------------------
-    // PÀGINA D'EMAIL I PSWD
+    // ---- PÀGINA D'EMAIL I PSWD ---- 
     @GetMapping("/registre")
     public String mostraFormulariRegistre(Model model) {
         model.addAttribute("usuari", new Usuari());
@@ -37,19 +32,19 @@ public class UsuariController {
         return "Usuari/registre";
     }
 
-    //PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO
+
+    // ---- PROCESSAR EMAIL I PSWD, DESPRÉS ANAR CAP A LA PÀGINA D'INFO ---- 
     @PostMapping("/validar-primer-pas")
     public String processaPrimerPas(@ModelAttribute Usuari usuari, Model model) throws Exception {
+        
         //---------------- COMPROVACIONS ----------------
         // DNI o Email ja existeixen?
         boolean hasError = false;
         
-        System.out.println("Email del usuari: " + usuari.getEmail());
         if (usuariService.existsById(usuari.getDni())) {
             model.addAttribute("dniError", "Aquest DNI ja està registrat.");
             hasError = true;
         }
-        System.out.println("resultat usuariService.existsByEmail(usuari.getEmail()): " + usuariService.existsByEmail(usuari.getEmail()));
         if (usuariService.existsByEmail(usuari.getEmail())) {
             model.addAttribute("emailError", "Aquest email ja està registrat.");
             hasError = true;
@@ -64,22 +59,18 @@ public class UsuariController {
         return "redirect:/infoRegistre/" + guardat. getDni();
     }
 
-    // PÀGINA SECUNDARIA D'INFO
+
+    // ---- PÀGINA SECUNDARIA D'INFO ---- 
     @GetMapping("/infoRegistre/{dni}")
     public String mostrarInfoRegistre(@PathVariable String dni, Model model) {
-        System.out.println("ID recibido: " + dni);
-        Usuari usuari = usuariService.findById(dni);
-        System.out.println("Usuari trobat: " + usuari);
-
-        if (usuari == null) {
-            return "redirect:/registre";
-        }
+        Usuari usuari = usuariService.findById(dni).orElseThrow(() -> new RuntimeException("Usuari no trobat."));
         
         model.addAttribute("usuari", usuari);
         return "Usuari/infoRegistre";
     }
 
-    // PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ
+
+    // ---- PROCESSAR DADES DE CONTACTE I ANAR A ESPERA DE VALIDACIÓ ---- 
     @PostMapping("/finalitzarRegistre")
     public String finalitzarRegistre(
         @RequestParam String dni,                                       // DNI (ID)
@@ -95,7 +86,7 @@ public class UsuariController {
         Model model) throws Exception {
 
         //---------------- RECUPERAR USUARI ----------------
-        Usuari usuari = usuariService.findById(dni);
+        Usuari usuari = usuariService.findById(dni).orElseThrow(() -> new RuntimeException("Usuari no trobat."));
         if (usuari == null) {
             return "redirect:/registre"; // Si no existeix, redirigir al registre
         }
@@ -103,11 +94,20 @@ public class UsuariController {
         //---------------- COMPROVACIONS ----------------
         // Targeta de crèdit ja existeix?
         if (usuariService.existsByNumeroTargetaCredit(numeroTargetaCredit)) {
-            model.addAttribute("error", "Aquesta targeta de crèdit ja està en ús.");
+            model.addAttribute("targetaError", "Aquesta targeta de crèdit ja està en ús.");
             model.addAttribute("usuari", usuari);
 
             return "Usuari/infoRegistre";
         }
+
+        // Telèfon ja existeix?
+        if (usuariService.existsByTelefon(telefon)) {
+            model.addAttribute("telefonError", "Aquest telèfon ja està en ús.");
+            model.addAttribute("usuari", usuari);
+
+            return "Usuari/infoRegistre";
+        }
+
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
@@ -136,7 +136,8 @@ public class UsuariController {
         return "redirect:/esperaValidacio"; // Pantalla de espera de validació
     }
 
-    // MOSTRAR PÀGINA D'ESPERA DE VALIDACIÓ
+
+    // ---- MOSTRAR PÀGINA D'ESPERA DE VALIDACIÓ ---- 
     @GetMapping("/esperaValidacio")
     public String mostraEsperaValidacio(Model model) {
         model.addAttribute("clientNou", new Usuari());
@@ -144,12 +145,8 @@ public class UsuariController {
         return "Usuari/esperaValidacio";
     }
 
-
-    // ------------------------ MOSTRAR FORMULARI DE INICIAR SESSIÓ ------------------------
-    //login
-
-
-    // --- API REST (Es mantenen igual) ---
+    
+    // ---- API REST (Es mantenen igual) ---- 
     @GetMapping("/api/usuaris")
     @ResponseBody
     public List<Usuari> getAll() {
@@ -158,8 +155,8 @@ public class UsuariController {
 
     @GetMapping("/api/usuaris/{dni}")
     @ResponseBody
-    public Usuari getById(@PathVariable String dni) {
-        return usuariService.findById(dni);
+    public ResponseEntity<Usuari> getById(@PathVariable String dni) {
+        return usuariService.findById(dni).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping("/api/usuaris")

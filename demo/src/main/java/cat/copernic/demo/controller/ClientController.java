@@ -6,7 +6,6 @@ import cat.copernic.demo.service.ClientService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Set;
 
 @RestController
 @RequestMapping("/api/clients")
