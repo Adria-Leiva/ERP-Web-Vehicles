@@ -22,25 +22,8 @@
     </style>
 </head>
 <body>
-
-<header class="main-header">
-    <div class="top-row">
-        <div class="app-title">Nothingan Pri</div>
-        <div class="user-profile">
-            <span>Nom Admin</span>
-            <i>👤</i>
-        </div>
-    </div>
-
-    <nav class="nav-links-secondary">
-        <a href="/validarClients">Validar Clients</a>
-        <a href="/gestioAgents">Gestió d'Agents</a>
-        <a href="/incidencies/gestio" aria-current="page">Gestió Incidències</a>
-        <a href="/gestioReserves">Gestió Reserves</a>
-        <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
-        <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
-    </nav>
-</header>
+    <!-- =========        CAPÇALERA        ========= -->
+    <header th:replace="~{layout/header :: capcalera}"></header>
 
 <!-- Tu barra de búsqueda original -->
 <div class="search-bar-container">

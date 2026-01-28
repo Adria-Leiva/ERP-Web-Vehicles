@@ -11,31 +11,8 @@
 </head>
 
 <body>
-
     <!-- =========        CAPÇALERA        ========= -->
-    <header class="main-header">
-
-        <!-- Fila superior: títol de l'aplicació i perfil d'usuari -->
-        <div class="top-row">
-            <div class="app-title">Nothingan Pri</div>
-
-            <div class="user-profile">
-                <span>Nom Admin</span>
-                <i class="fas fa-user-circle">👤</i>
-            </div>
-        </div>
-        
-        <!-- Navegació secundària d'administració -->
-        <nav class="nav-links-secondary">
-            <a th:href="@{/validarClients}" style="background-color: #555;">Validar Clients</a>
-            <a th:href="@{/gestioAgents}" >Gestió d'Agents</a>
-            <a th:href="@{/incidencies/gestio}">Gestió Incidències</a>
-            <a th:href="@{/gestioReserves}">Gestió Reserves</a>
-            <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
-            <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
-        </nav>
-
-    </header>
+    <header th:replace="~{layout/header :: capcalera}"></header>
 
 
     <!-- =========        CONTINGUT PRINCIPAL        ========= -->

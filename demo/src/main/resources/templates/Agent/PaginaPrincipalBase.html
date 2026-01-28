@@ -279,28 +279,11 @@
             }
         }
     </style>
-    </head>
+</head>
+
 <body>
-
-    <header class="main-header">
-        <div class="top-row">
-            <div class="app-title">Nothingan Pri</div>
-
-            <div class="user-profile">
-                <span>Nom Admin</span>
-                <i class="fas fa-user-circle">👤</i>
-            </div>
-        </div>
-
-        <!-- Navegació secundària d'administració -->
-        <nav class="nav-links-secondary">
-            <a href="/validarClients">Validar Clients</a>
-            <a href="/gestioAgents">Gestió d'Agents</a>
-            <a href="/incidencies/gestio">Gestió Incidències</a>
-            <a href="/gestioReserves">Gestió Reserves</a>
-            <a href="/gestioVehicles">Gestió Vehicles</a>
-        </nav>
-    </header>
+    <!-- =========        CAPÇALERA        ========= -->
+    <header th:replace="~{layout/header :: capcalera}"></header>
 
     <div class="search-bar-container">
         <form th:action="@{/cercarVehicles}" method="get" class="filter-form">
