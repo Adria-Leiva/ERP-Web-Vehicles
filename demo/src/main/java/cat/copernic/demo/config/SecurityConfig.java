@@ -47,13 +47,24 @@ public class SecurityConfig {
                         "/"
                 ).permitAll()
 
+                // ---------- RUTES PÚBLIQUES ----------
+                .requestMatchers("/registre", "/login", "/css/**", "/js/**", "/img/**", "/home-temp", "/").permitAll()
+
+                // ---------- RUTES DE CLIENTS ----------
+                // Ara permeto que tant el CLIENT com l'ADMIN entrin a la validació/gestió de dades de client
+                .requestMatchers("/validarClients/**").hasAnyRole("CLIENT", "ADMIN")
+
+                // ---------- RUTES D'AGENTS ----------
+                // Permeto que AGENT i ADMIN entrin a la gestió d'agents
+                .requestMatchers("/gestioAgents/**").hasAnyRole("AGENT", "ADMIN")
+
+                // ---------- RUTES OPERATIVES (FLOTA I LOGÍSTICA) ----------
+                .requestMatchers("/incidencies/**", "/gestioVehicles/**", "/localitzacions/**").hasAnyRole("AGENT", "ADMIN")
+
                 // ---------- RUTA DE RESERVES ----------
-                // Només CLIENT i rols superiors poden accedir
-                .requestMatchers("/gestioReserves")
-                .hasAnyRole("CLIENT", "AGENT", "ADMIN")
+                .requestMatchers("/gestioReserves/**").hasAnyRole("CLIENT", "AGENT", "ADMIN")
 
                 // ---------- RESTA DE RUTES ----------
-                // Qualsevol altra ruta requereix autenticació
                 .anyRequest().authenticated()
             )
 

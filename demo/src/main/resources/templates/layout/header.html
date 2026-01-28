@@ -91,12 +91,19 @@
         </div>
         
         <nav class="nav-links-secondary">
-            <a th:href="@{/validarClients}" class="nav-item">Validar Clients</a>
-            <a th:href="@{/gestioAgents}" class="nav-item active">Gestió d'Agents</a> 
-            <a th:href="@{/incidencies/gestio}" class="nav-item">Gestió Incidències</a>
-            <a th:href="@{/gestioReserves}" class="nav-item">Gestió Reserves</a>
-            <a th:href="@{/gestioVehicles}" class="nav-item">Gestió Vehicles</a>
-            <a th:href="@{/localitzacions/gestio}" class="nav-item">Gestió Localitzacions</a>
+            <a sec:authorize="hasAnyRole('CLIENT', 'ADMIN')" th:href="@{/validarClients}" class="nav-item">Validar Clients</a>
+            
+            <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/gestioAgents}" class="nav-item">Gestió d'Agents</a> 
+            
+            <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/incidencies/gestio}" class="nav-item">Gestió Incidències</a>
+            <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/gestioVehicles}" class="nav-item">Gestió Vehicles</a>
+            <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/localitzacions/gestio}" class="nav-item">Gestió Localitzacions</a>
+            
+            <a sec:authorize="hasAnyRole('CLIENT', 'AGENT', 'ADMIN')" th:href="@{/gestioReserves}" class="nav-item">Gestió Reserves</a>
+
+            <span sec:authorize="hasRole('NO_REGISTRAT')" style="color: #ffa500; padding: 8px; font-size: 0.85rem;">
+                ⚠️ Pendent de validació per reservar
+            </span>
         </nav>
     </header>
 </body>
