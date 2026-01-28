@@ -54,8 +54,8 @@ public class AgentController {
     // ------------------------ MOSTRAR LLISTAT D'AGENTS I FORMULARI D'AFEGIR AGENT ------------------------
     @GetMapping("/gestioAgents")
     public String showGestioAgentsAdmin(@RequestParam(required = false) String dni, Model model) {
-        Usuari currentUser = usuariService.getCurrentUser();
-        model.addAttribute("currentUser", currentUser);
+        Usuari user = usuariService.getCurrentUser();
+        model.addAttribute("currentUser", user);
 
         List<Agent> agents;
         if (dni == null || dni.isBlank()) {
@@ -183,7 +183,8 @@ public class AgentController {
         try {
             clientService.updateClient(client.getDni(), client);
             flash.addFlashAttribute("success", "Client actualitzat correctament.");
-        } catch (Exception e) {
+        } 
+        catch (Exception e) {
             flash.addFlashAttribute("error", "Error en actualitzar el client: " + e.getMessage());
         }
 

@@ -44,6 +44,7 @@ public class UsuariService {
     //----------------------------------- SEGURETAT: OBTENIR USUARI ACTUAL -----------------------------------
     public Usuari getCurrentUser() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
         // Busco per email ja que és el que Spring Security posa al 'name' del Principal
         return usuariRepository.findByEmail(auth.getName()).orElse(null);
     }
