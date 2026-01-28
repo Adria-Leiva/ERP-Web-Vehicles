@@ -48,9 +48,9 @@
         <select name="localitzacioId">
             <option value="">Totes les localitzacions</option>
             <option th:each="l : ${localitzacions}" 
-                    th:value="${l.CodiPostal}" 
+                    th:value="${l.codiPostal}" 
                     th:text="${l.nom}"
-                    th:selected="${param.localitzacioId == l.CodiPostal}">
+                    th:selected="${param.localitzacioId == l.codiPostal}">
             </option>
         </select>
         <input type="text" name="matricula" placeholder="Matrícula" th:value="${param.matricula}">
@@ -153,22 +153,23 @@
     </div>
 </main>
 
-<!-- Tu modal original intacto -->
-<div id="incidenciaModal" class="modal-overlay" style="display:none;">
+<!-- Edit Incident Modal -->
+<div id="editModal" class="modal-overlay" style="display:none;">
     <div class="modal-box">
-        <span class="modal-close" id="modalClose">✖</span>
-        <h3>Nova Incidència: <span id="displayModel"></span></h3>
-        <form th:action="@{/incidencies/crear}" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="matricula" id="modalMatricula">
-            <label>Descripció dels danys</label>
-            <textarea name="descripcio" rows="4" placeholder="Explica què ha passat..." required style="width:100%; margin-bottom:10px;"></textarea>
-            <label>Cost estimat (EUR)</label>
-            <input type="number" name="cost" step="0.01" placeholder="0.00" style="width:100%; margin-bottom:10px;">
-            <label>Fotos del desperfecte</label>
-            <input type="file" name="fotoFile" accept="image/*" style="margin-bottom:20px;">
+        <span class="modal-close" onclick="closeEditModal()">✖</span>
+        <h3>Modificar Incidència</h3>
+        <form th:action="@{/incidencies/editar}" method="post">
+            <input type="hidden" name="id" id="editId">
+            
+            <label>Descripció</label>
+            <textarea name="descripcio" id="editDescripcio" rows="4" required style="width:100%; margin-bottom:10px;"></textarea>
+            
+            <label>Cost (EUR)</label>
+            <input type="number" name="cost" id="editCost" step="0.01" style="width:100%; margin-bottom:20px;">
+            
             <div class="modal-actions">
-                <button type="button" class="modal-btn-cancel" id="modalCancel">Cancel·lar</button>
-                <button type="submit" class="modal-btn-save">Registrar Incidència</button>
+                <button type="button" class="modal-btn-cancel" onclick="closeEditModal()">Cancel·lar</button>
+                <button type="submit" class="modal-btn-save">Guardar Canvis</button>
             </div>
         </form>
     </div>
