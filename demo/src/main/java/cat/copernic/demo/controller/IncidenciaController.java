@@ -8,7 +8,6 @@ import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.service.IncidenciaService;
 import cat.copernic.demo.service.VehicleService;
 import cat.copernic.demo.service.LocalitzacioService;
-import java.util.List;
 
 @Controller
 @RequestMapping("/incidencies")
@@ -92,6 +91,20 @@ public class IncidenciaController {
             inc.setCost(cost);
             incidenciaService.save(inc);
         }
+        return "redirect:/incidencies/gestio";
+    }
+        @PostMapping("/guardar")
+    public String guardarIncidencia(@ModelAttribute Incidencia incidencia, @RequestParam String matricula) {
+        Vehicle v = vehicleService.getVehicleByMatricula(matricula);
+        incidencia.setVehicle(v);
+        
+        // If it's a new incident, set the start date and status
+        if (incidencia.getId() == null) {
+            incidencia.setDataInici(java.time.LocalDateTime.now());
+            incidencia.setEstat("OBERTA");
+        }
+        
+        incidenciaService.save(incidencia);
         return "redirect:/incidencies/gestio";
     }
 }
