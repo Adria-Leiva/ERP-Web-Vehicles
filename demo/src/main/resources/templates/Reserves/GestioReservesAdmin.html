@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nothingan Pri - Gestió de Reserves</title>
+    <link rel="stylesheet" th:href="@{/css/gestioAgentsAdmin.css}">
+</head>
+
+<body>
+
+    <!-- CAPÇALERA -->
+    <header class="main-header">
+        <div class="top-row">
+            <div class="app-title">
+                <a th:href="@{/}" class="home-link">Nothingan Pri</a>
+            </div>
+            <div class="user-profile">
+                <span>Nom Admin</span>
+                <i class="fas fa-user-circle">👤</i>
+            </div>
+        </div>
+        
+        <nav class="nav-links-secondary">
+            <a th:href="@{/validarClients}">Validar Clients</a>
+            <a th:href="@{/gestioAgents}">Gestió d'Agents</a> 
+            <a th:href="@{/incidencies/gestio}">Gestió Incidències</a>
+            <a th:href="@{/gestioReserves}" style="background-color: #555;">Gestió Reserves</a>
+            <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
+            <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
+        </nav>
+    </header>
+
+    <!-- CONTINGUT PRINCIPAL -->
+    <main class="admin-content-container">
+        
+        <!-- FORMULARI CERCA RESERVES -->
+        <form th:action="@{/gestioReserves}" method="get" class="search-form-agent">
+            <div class="input-group">
+                <label for="searchIdReserva">Codi Reserva</label>
+                <input type="text" id="searchIdReserva" name="idReserva" placeholder="Ex: 1">
+            </div>
+            <div class="input-group">
+                <label for="searchDniClient">DNI Client</label>
+                <input type="text" id="searchDniClient" name="dniClient" placeholder="Ex: 12345678A">
+            </div>
+
+            <button type="submit" class="btn-search">Buscar</button>
+            <!-- <button type="button" class="btn-add-agent" id="toggleAddReserva">Afegir Reserva</button>-->
+        </form>
+
+        <div th:if="${error}" class="error-message">
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- FORMULARI NOVA RESERVA -->
+        <!-- <div id="newReservaCard" class="new-agent-form-card" style="display:none;">
+            <h3>Dades de la Nova Reserva</h3>
+            <form th:action="@{/reserves/afegir}" th:object="${reserva}" method="post">
+                <div class="form-grid">
+                    <div>
+                        <label for="clientSelect">Client:</label>
+                        <select id="clientSelect" th:field="*{client}" required>
+                            <option value="">-- Selecciona un client --</option>
+                            <option th:each="c : ${clients}" th:value="${c.dni}" th:text="${c.nom} + ' (' + c.dni + ')'"></option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="vehicleSelect">Vehicle:</label>
+                        <select id="vehicleSelect" th:field="*{vehicle}" required>
+                            <option value="">-- Selecciona un vehicle --</option>
+                            <option th:each="v : ${vehicles}" th:value="${v.matricula}" th:text="${v.matricula} + ' - ' + ${v.model}"></option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="dataInici">Data Inici:</label>
+                        <input type="date" id="dataInici" th:field="*{dataInici}" required>
+                    </div>
+
+                    <div>
+                        <label for="dataFi">Data Fi:</label>
+                        <input type="date" id="dataFi" th:field="*{dataFi}" required>
+                    </div>
+
+                    <div>
+                        <label for="importPagat">Import Pagat:</label>
+                        <input type="number" id="importPagat" th:field="*{importPagat}" step="0.01" min="0" required>
+                    </div>
+
+                    <div>
+                        <label for="fianca">Fiança:</label>
+                        <input type="number" id="fianca" th:field="*{fiança}" step="0.01" min="0" required>
+                    </div>
+
+                    <div>
+                        <label for="codiReserva">Codi Reserva:</label>
+                        <input type="text" id="codiReserva" th:field="*{codiReserva}" required placeholder="Ex: RES1234">
+                    </div>
+
+                    <div>
+                        <label for="anuladaCheckbox">Anulada:</label>
+                        <input type="checkbox" id="anuladaCheckbox" th:field="*{anulada}">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save-agent">Guardar i Crear Reserva</button>
+            </form>
+        </div>-->
+
+        <!-- LLISTAT RESERVES -->
+        <div class="agent-list-container">
+            <div class="agent-card" th:each="reserva : ${reserves}">
+                <div class="agent-info">
+                    <h2 class="agent-name" th:text="'Reserva ' + ${reserva.id}">Reserva RES0001</h2>
+                    <div class="agent-details">
+                        <ul>
+                            <li th:text="'Client: ' + ${reserva.client.nom} + ' (' + ${reserva.client.dni} + ')'">Client: ...</li>
+                            <li th:text="'Vehicle: ' + ${reserva.vehicle.model} + ' (' + ${reserva.vehicle.matricula} + ')'">Vehicle: ...</li>
+                            <li th:text="'Data Inici: ' + ${reserva.dataInici}">Data Inici: ...</li>
+                            <li th:text="'Data Fi: ' + ${reserva.dataFi}">Data Fi: ...</li>
+                            <li th:text="'Import Pagat: ' + ${reserva.importPagat}">Import Pagat: ...</li>
+                            <li th:text="'Fiança: ' + ${reserva.fiança}">Fiança: ...</li>
+                            <li th:text="'Anulada: ' + (${reserva.anulada} ? 'Sí' : 'No')">Anulada: ...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-actions">
+                    <button class="btn-edit" type="button" 
+                        th:attr="data-id=${reserva.id},
+                                 data-client=${reserva.client.dni},
+                                 data-vehicle=${reserva.vehicle.matricula},
+                                 data-dataInici=${reserva.dataInici},
+                                 data-dataFi=${reserva.dataFi},
+                                 data-import=${reserva.importPagat},
+                                 data-fianca=${reserva.fiança},
+                                 data-anulada=${reserva.anulada}">
+                        Editar
+                    </button>
+                    <button class="btn-delete" type="button"
+                        th:attr="data-id=${reserva.id}, data-codi=${reserva.id}">
+                        Eliminar
+                    </button>
+                    <button class="btn-view-details" type="button"
+                        th:attr="data-id=${reserva.id}">
+                        Veure Detalls
+                    </button>
+                </div>
+            </div>
+
+            <div th:if="${reserves.isEmpty()}">
+                <p>No hi ha reserves registrades al sistema.</p>
+            </div>
+        </div>
+
+        <!-- MODALS (editar, eliminar, veure) -->
+        <div id="deleteReservaModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Confirmar eliminació de reserva</h3>
+                <p id="modalReservaInfo">Estàs segur de voler eliminar aquesta reserva?</p>
+                <form th:action="@{/reserves/eliminar}" method="post">
+                    <input type="hidden" name="id" id="modalReservaIdInput">
+                    <button type="submit" class="btn-confirm">Confirmar eliminació</button>
+                    <button type="button" class="btn-cancel">Cancel·lar</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="editReservaModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Editar Reserva</h3>
+                <form th:action="@{/reserves/guardarEdicio}" method="post">
+                    <input type="hidden" name="id" id="editReservaIdInput">
+                    <div class="form-grid">
+                        <div>
+                            <label for="editDataInici">Data Inici:</label>
+                            <input type="date" id="editDataInici" name="dataInici" required>
+                        </div>
+                        <div>
+                            <label for="editDataFi">Data Fi:</label>
+                            <input type="date" id="editDataFi" name="dataFi" required>
+                        </div>
+                        <div>
+                            <label for="editImportPagat">Import Pagat:</label>
+                            <input type="number" id="editImportPagat" name="importPagat" step="0.01" required>
+                        </div>
+                        <div>
+                            <label for="editFianca">Fiança:</label>
+                            <input type="number" id="editFianca" name="fianca" step="0.01" required>
+                        </div>
+                        <div>
+                            <label for="editAnulada">Anulada:</label>
+                            <input type="checkbox" id="editAnulada" name="anulada">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-save-agent">Guardar Canvis</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="viewReservaModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Detalls de la Reserva</h3>
+                <div id="reservaDetailsContent"></div>
+                <button type="button" class="btn-cancel">Tancar</button>
+            </div>
+        </div>
+
+    </main>
+
+    <span id="formulariObertFlag"
+        th:if="${formulariObert}"
+        data-open="true"
+        style="display:none">
+    </span>
+
+    <script th:src="@{/js/gestioAgentsAdmin.js}"></script>
+
+</body>
+</html>

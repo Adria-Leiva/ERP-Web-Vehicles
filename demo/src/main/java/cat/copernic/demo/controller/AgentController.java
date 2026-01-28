@@ -45,10 +45,6 @@ public class AgentController {
      * ========================================================================================
     */
     // ------------------------ MOSTRAR PÀGINA PRINCIPAL DE L'AGENT ------------------------
-    @GetMapping("/")
-    public String showLandingPage(Model model) {
-        return "Agent/PaginaPrincipalBase"; 
-    }
 
 
     // ------------------------ MOSTRAR LLISTAT D'AGENTS I FORMULARI D'AFEGIR AGENT ------------------------
@@ -214,13 +210,6 @@ public class AgentController {
     @GetMapping("/gestioIncidencies")
     public String showGestioIncidencies() {
         return "GestioIncidenciesAdmin"; 
-    }
-
-
-    // ------------------------ MOSTRAR PÀGINA DE GESTIÓ DE RESERVES ------------------------
-    @GetMapping("/gestioReserves")
-    public String showGestioReserves() {
-        return "GestioReservesAdmin"; 
     }
 
     /*

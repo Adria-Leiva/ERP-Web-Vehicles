@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nothingan Pri - Gestió de Vehicles</title>
+    <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="top-row">
+        <div class="app-title">Nothingan Pri</div>
+        <div class="user-profile">
+            <span>Nom Admin</span>
+            <i>👤</i>
+        </div>
+    </div>
+
+    <nav class="nav-links-secondary">
+            <a th:href="@{/validarClients}">Validar Clients</a>
+            <a th:href="@{/gestioAgents}" >Gestió d'Agents</a>
+            <a th:href="@{/incidencies/gestio}">Gestió Incidències</a>
+            <a th:href="@{/gestioReserves}">Gestió Reserves</a>
+            <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
+            <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
+    </nav>
+</header>
+
+<!-- Barra de busquedes i filtres adaptada per Gestió de Vehicles -->
+<div class="search-bar-container">
+    <form th:action="@{/gestioVehicles}" method="get" class="filter-form">
+        
+        <select name="localitzacioId">
+            <option value="">Totes les localitzacions</option>
+            <option th:each="l : ${localitzacions}" 
+                    th:value="${l.CodiPostal}" 
+                    th:text="${l.nom}"
+                    th:selected="${param.localitzacioId == l.CodiPostal}">
+            </option>
+        </select>
+
+        <input type="text" name="matricula" placeholder="Matrícula" th:value="${param.matricula}">
+
+        <select name="disponible">
+            <option value="">Disponibilitat (Tots)</option>
+            <option value="true" th:selected="${param.disponible == 'true'}">Disponible</option>
+            <option value="false" th:selected="${param.disponible == 'false'}">No disponible</option>
+        </select>
+
+        <select name="tipusVehicle">
+            <option value="">Tipus vehicle</option>
+                <option value="City" th:selected="${param.tipusVehicle == 'city'}">City / Turisme</option>
+                <option value="SUV" th:selected="${param.tipusVehicle == 'SUV'}">SUV</option>
+                <option value="Hybrid" th:selected="${param.tipusVehicle == 'hybrid'}">Hybrid</option>
+                <option value="Electric" th:selected="${param.tipusVehicle == 'Electric'}">Electric</option>
+                <option value="Van" th:selected="${param.tipusVehicle == 'Van'}">Furgoneta</option>
+                <option value="Pickup" th:selected="${param.tipusVehicle == 'Pickup'}">Pickup</option>
+                <option value="Offroad" th:selected="${param.tipusVehicle == 'Offroad'}">Offroad</option>
+                <option value="Tank" th:selected="${param.tipusVehicle == 'Tank'}">Carro de combate</option>
+        </select>
+
+        <input type="number" name="puntuacioMinima" placeholder="Punts" min="0" max="10" th:value="${param.puntuacioMinima}">
+
+        <button type="submit" class="btn-search">Buscar</button>
+        <a th:href="@{/gestioVehicles}" class="btn-edit" style="text-decoration:none;">Netejar</a>
+    </form>
+</div>
+
+<main class="vehicle-list-container">
+    <div class="vehicle-card" th:each="v : ${vehicles}">
+        <div class="vehicle-image">
+            <img th:if="${v.fotoVehicle != null}"
+                 th:src="@{'/vehicles/foto/' + ${v.matricula}}"
+                 alt="Foto vehicle">
+            <div th:if="${v.fotoVehicle == null}">No image</div>
+        </div>
+
+        <div class="vehicle-details">
+            <div class="vehicle-header">
+                <span class="score-badge" th:text="${v.puntuacio}">8</span>
+                <h2 class="vehicle-name">
+                    <span th:text="${v.model} + ' - ' + ${v.matricula}">TOYOTA COROLLA - 1234 ABC</span>
+                    <small style="font-size: 0.7em; color: #666; font-weight: normal;" th:text="'(' + ${v.tipus} + ')'">(SUV)</small>
+                </h2>
+            </div>
+
+            <div class="description-section">
+                <ul>
+                    <li th:text="${v.descripcio}">Vehicle details...</li>
+                </ul>
+            </div>
+
+            <div class="price-and-reserve">
+                <div class="price-container">
+                    <div class="price" th:text="${v.preu} + ' €'">0.00 €</div>
+                    <div class="vehicle-location" 
+                         th:text="${v.localitzacio != null ? 'Localització: ' + v.localitzacio.nom : 'Localització no assignada'}">
+                    </div>
+                </div>
+
+                <form th:action="@{/vehicles/disponible}" method="post" style="display:inline;">
+                    <input type="hidden" name="matricula" th:value="${v.matricula}">
+                    <label>
+                        <input type="checkbox" name="disponible" th:checked="${v.disponible}" onchange="this.form.submit()">
+                        Disponible
+                    </label>
+                </form>
+
+                <button type="button" class="btn-edit btn-open-edit"
+                        th:attr="data-matricula=${v.matricula},
+                                 data-model=${v.model},
+                                 data-tipus=${v.tipus},
+                                 data-descripcio=${v.descripcio},
+                                 data-preu=${v.preu},
+                                 data-puntuacio=${v.puntuacio}">
+                    Editar
+                </button>
+
+                <form th:action="@{/vehicles/eliminar}" method="post" style="display:inline;"
+                      onsubmit="return confirm('Segur que vols eliminar aquest vehicle?')">
+                    <input type="hidden" name="matricula" th:value="${v.matricula}">
+                    <button type="submit" class="btn-delete">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+</body>
+</html>

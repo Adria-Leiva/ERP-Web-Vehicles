@@ -138,16 +138,16 @@ public class ClientService {
 
     //Aquesta funcio es cridada en el moment de validar un client des de l'AgentController
     public void validarClient(String dni) {
-    usuariRepository.findByDni(dni).ifPresent(usuari -> {
-        // 1. Assignem rol de CLIENT ja registrat
-        usuari.setRol(Usuari.Rol.CLIENT);
-        usuariRepository.save(usuari);
-        
-        // 3. Guardamos
-        Client client = new Client();
-        client.setDni(usuari.getDni());
-        saveClient(client);
-    });
+        usuariRepository.findByDni(dni).ifPresent(usuari -> {
+            // 1. Assignem rol de CLIENT ja registrat
+            usuari.setRol(Usuari.Rol.CLIENT);
+            usuariRepository.save(usuari);
+            
+            // 3. Guardamos
+            Client client = new Client();
+            client.setDni(usuari.getDni());
+            saveClient(client);
+        });
 }
 
     public void eliminarClient(String dni) {

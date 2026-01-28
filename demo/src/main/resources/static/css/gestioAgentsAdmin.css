@@ -36,6 +36,12 @@ body {
     z-index: 1000;
 }
 
+.home-link {
+    text-decoration: none; /* quita el subrayado */
+    color: inherit;        /* usa el mismo color que el contenedor */
+    cursor: pointer;       /* muestra la mano al pasar por encima */
+}
+
 .top-row {
     display: flex;
     justify-content: space-between;

@@ -23,6 +23,11 @@ public class UsuariController {
         this.usuariService = usuariService;
     }
 
+    @GetMapping("/")
+    public String showPaginaPrincipal(Model model) {
+        return "PaginaPrincipalBase"; 
+    }
+
     // ------------------------ MOSTRAR FORMULARI DE REGISTRE INICIAL ------------------------
     // ---- PÀGINA D'EMAIL I PSWD ---- 
     @GetMapping("/registre")
