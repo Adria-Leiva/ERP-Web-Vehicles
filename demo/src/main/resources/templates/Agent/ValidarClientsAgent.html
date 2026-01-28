@@ -87,9 +87,6 @@
             <h3>Dades del Nou Client</h3>
 
             <form th:action="@{/agent/clients/afegir}" th:object="${clientNou}" method="post" novalidate>
-                <div th:if="${error}" class="error-msg">
-                    <p th:text="${error}"></p>
-                </div>
                 <div class="form-grid">
                     
                     <!-- DNI -->
@@ -174,6 +171,7 @@
                             title="Introdueix una adreca de domicili vàlida"
                             placeholder="Carrer Major 12, 3r 2a"/>
                     </div>
+                    <!-- Numero targeta credit -->
                     <div class="field-wrapper">
                                 <label>Tarjeta de crèdit</label>
                                 <input type="text" name="numeroTargetaCredit" id="targeta" 
@@ -264,7 +262,7 @@
                             th:data-email="${client.email}"
                             th:data-telefon="${client.telefon}"
                             th:data-adreca="${client.adrecaDomicili}"
-                            th:data-targera-credit="${client.numeroTargetaCredit}"
+                            th:data-targeta-credit="${client.numeroTargetaCredit}"
                             th:data-caducitat-llicencia="${client.dataCaducitatLlicencia != null ? #temporals.format(client.dataCaducitatLlicencia, 'yyyy-MM-dd') : ''}"
                             th:data-caducitat-dni="${client.dataCaducitatDni != null ? #temporals.format(client.dataCaducitatDni, 'yyyy-MM-dd') : ''}"
                             th:data-tipus-llicencia="${client.tipusLlicencia}">
@@ -381,6 +379,14 @@
                             required>
                         </div>
                         <div>
+                        <label for="editTargetaCredit">Targeta Credit:</label>
+                        <input type="text"
+                            id="editTargetaCredit"
+                            
+                            required
+                            pattern="(\d{4} ){3}\d{4}" title="16 números amb espais cada 4 dígits">
+                    </div>
+                        <div>
                             <label for="editCaducitatLlicencia">Caducitat Llicència:</label>
                             <input type="date" id="editCaducitatLlicencia" 
                             name="dataCaducitatLlicencia" 
@@ -400,6 +406,26 @@
                                 <option value="B">B</option>
                             </select>
                          </div>
+
+                            <!-- Foto DNI -->
+                        <div>
+                            <label for="foto_dni">Foto DNI:</label>
+                            <input type="file"
+                                id="foto_dni"
+                                name="fotoDni"
+                                accept="image/jpeg,image/png"
+                                >
+                        </div>
+
+                        <!-- Foto Licencia -->
+                        <div>
+                            <label for="foto_licencia">Foto Llicència:</label>
+                            <input type="file"
+                                id="foto_licencia"
+                                name="fotoLicencia"
+                                accept="image/jpeg,image/png"
+                                >
+                        </div>
                     </div>
                     <button type="submit" class="btn-save-agent">Guardar Canvis</button>
                 </form>

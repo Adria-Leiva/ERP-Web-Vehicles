@@ -100,6 +100,7 @@ document.addEventListener("DOMContentLoaded", function() {
             document.getElementById('editEmailInput').value = this.dataset.email || '';
             document.getElementById('editTelefonInput').value = this.dataset.telefon || '';
             document.getElementById('editAdrecaInput').value = this.dataset.adreca || '';
+            document.getElementById('editTargetaCredit').value = this.dataset.targetaCredit || '';
             document.getElementById('editCaducitatDNI').value = this.dataset.caducitatDni || '';
             document.getElementById('editCaducitatLlicencia').value = this.dataset.caducitatLlicencia || '';
             document.getElementById('tipusLlicenciaSelect').value = this.dataset.tipusLlicencia || '';
