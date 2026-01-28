@@ -39,6 +39,11 @@ public class AgentController {
         this.usuariService = usuariService;
     }
 
+    /** 
+     * ========================================================================================
+     * --------------------------------     MÈTODES AGENTS      -------------------------------
+     * ========================================================================================
+    */
     // ------------------------ MOSTRAR PÀGINA PRINCIPAL DE L'AGENT ------------------------
     @GetMapping("/")
     public String showLandingPage(Model model) {
@@ -93,9 +98,17 @@ public class AgentController {
     // ------------------------ GUARDAR EDICIÓ D'UN AGENT ------------------------
     @PostMapping("/agents/guardarEdicio")
     public String guardarEdicioAgent(@ModelAttribute Agent agent, 
-                                     @RequestParam(value = "localitzacio", required = false) String codiPostal) throws Exception {
-        
-        agentService.updateAgent(agent.getDni(), agent, codiPostal);
+                                    @RequestParam(value = "localitzacio", required = false) String codiPostal,
+                                    RedirectAttributes flash) {
+        try {
+            // Crido al meu service d'agents
+            agentService.updateAgent(agent.getDni(), agent, codiPostal);
+            flash.addFlashAttribute("success", "Agent actualitzat correctament.");
+        } 
+        catch (Exception e) {
+            // Capturo l'error de duplicat o qualsevol altre
+            flash.addFlashAttribute("error", "Error en actualitzar l'agent: " + e.getMessage());
+        }
         return "redirect:/gestioAgents";
     }
 
@@ -107,6 +120,14 @@ public class AgentController {
         return "redirect:/gestioAgents";
     }
 
+
+
+
+    /** 
+     * ========================================================================================
+     * -------------------------------     MÈTODES CLIENTS      -------------------------------
+     * ========================================================================================
+    */
 
     // ------------------------ MOSTRAR LLISTAT DE CLIENTS PER VALIDAR ------------------------
     @GetMapping("/validarClients")

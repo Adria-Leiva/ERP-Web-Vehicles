@@ -97,27 +97,26 @@ public class AgentService {
 
     // ------------------------ RF12. MODIFICACIÓ D’AGENT: ACTUALITZAR DADES D'UN AGENT ------------------------
     public void updateAgent(String dni, Agent agentData, String codiPostalLocalitzacio) throws Exception {
+        // Busco l'agent original per assegurar-me que existeix
+        Agent agent = agentRepository.findByDni(dni).stream().findFirst()
+                .orElseThrow(() -> new Exception("Agent no trobat"));
 
-        // Validar email
+        // Valido si el nou email ja el fa servir algú altre (que no sigui jo mateix)
         Optional<Usuari> userConEmail = usuariRepository.findByEmail(agentData.getEmail());
         if (userConEmail.isPresent() && !userConEmail.get().getDni().equals(dni)) {
             throw new Exception("L'email ja està registrat per un altre usuari");
         }
 
-        List<Agent> agents = agentRepository.findByDni(dni);
-        Agent agent = agents.isEmpty() ? null : agents.get(0);
-        if (agent == null) return;
-
-        // Actualitzar dades
+        // Actualitzo les dades bàsiques
         agent.setNom(agentData.getNom());
         agent.setEmail(agentData.getEmail());
         agent.setRol(agentData.getRol());
-
+        
         if (agentData.getPassword() != null && !agentData.getPassword().isBlank()) {
             agent.setPassword(passwordEncoder.encode(agentData.getPassword()));
         }
 
-        // Gestionar localització
+        // Gestiono la localització: primer desvinculo l'antiga
         Localitzacio locAntiga = agent.getLocalitzacio();
         if (locAntiga != null) {
             locAntiga.setAgent(null);
@@ -125,6 +124,7 @@ public class AgentService {
             agent.setLocalitzacio(null);
         }
 
+        // Vinculo la nova si n'hi ha
         if (codiPostalLocalitzacio != null && !codiPostalLocalitzacio.isBlank()) {
             Localitzacio newLoc = localitzacioService.buscarPerId(codiPostalLocalitzacio);
             if (newLoc != null) {
