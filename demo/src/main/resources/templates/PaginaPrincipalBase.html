@@ -76,12 +76,20 @@
             </div>
 
              <!-- BOTÓ RESERVAR -->
-            <button type="button" class="btn-reserve"
-                    th:attr="data-matricula=${v.matricula},
+            <th:block sec:authorize="isAnonymous()">
+                <a th:href="@{/login}" class="btn-reserve" style="text-decoration: none; display: inline-block; text-align: center;">
+                    Reservar
+                </a>
+            </th:block>
+
+            <th:block sec:authorize="isAuthenticated()">
+                <button type="button" class="btn-reserve"
+                        th:attr="data-matricula=${v.matricula},
                                 data-model=${v.model},
                                 data-preu=${v.preu}">
-                Reservar
-            </button>
+                    Reservar
+                </a>
+            </th:block>
         </div>
     </div>
 </main>

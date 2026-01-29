@@ -37,19 +37,7 @@ public class SecurityConfig {
 
                 // ---------- RUTES PÚBLIQUES ----------
                 // Recursos estàtics i pàgines públiques
-                .requestMatchers(
-                        "/registre",
-                        "/login",
-                        "/css/**",
-                        "/js/**",
-                        "/img/**",
-                        "/home-temp",
-                        "/",
-                        "/vehicles/foto/**"
-                ).permitAll()
-
-                // ---------- RUTES PÚBLIQUES ----------
-                .requestMatchers("/registre", "/login", "/css/**", "/js/**", "/img/**", "/home-temp", "/").permitAll()
+                .requestMatchers("/registre", "/login", "/css/**", "/js/**", "/img/**", "/home-temp", "/", "/vehicles/foto/**").permitAll()
 
                 // ---------- RUTES DE CLIENTS ----------
                 // Això permet l'accés tant a la llista com a qualsevol sub-ruta
@@ -64,6 +52,7 @@ public class SecurityConfig {
 
                 // ---------- RUTA DE RESERVES ----------
                 .requestMatchers("/gestioReserves/**").hasAnyRole("CLIENT", "AGENT", "ADMIN")
+                .requestMatchers("/reserves/confirmar").authenticated()
 
                 // ---------- RESTA DE RUTES ----------
                 .anyRequest().authenticated()
