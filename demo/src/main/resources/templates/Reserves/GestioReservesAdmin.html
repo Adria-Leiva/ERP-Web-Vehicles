@@ -36,7 +36,7 @@
         
         <!-- FORMULARI CERCA RESERVES -->
         
-        <form th:action="@{/gestioReserves}" method="get" class="search-form-agent">
+        <form th:action="@{/gestioReserves/buscarReserves}" method="get" class="search-form-agent">
 
             <!-- CÓDIGO RESERVA (ID numérico) -->
             <div class="input-group">
@@ -65,7 +65,7 @@
                 <label for="searchMatricula">Matrícula Vehicle</label>
                 <input type="text"
                     id="searchMatricula"
-                    name="matricula"
+                    name="matriculaVehicle"
                     pattern="^[0-9]{4}[A-Z]{3}$"
                     placeholder="Ex: 1234ABC"
                     title="Format vàlid: 1234ABC"
@@ -154,17 +154,18 @@
                 </div>
 
                 <div class="agent-actions">
-                    <button class="btn-edit" type="button" 
-                        th:attr="data-id=${reserva.id},
-                                 data-client=${reserva.client.dni},
-                                 data-vehicle=${reserva.vehicle.matricula},
-                                 data-dataInici=${reserva.dataInici},
-                                 data-dataFi=${reserva.dataFi},
-                                 data-import=${reserva.importPagat},
-                                 data-fianca=${reserva.fiança},
-                                 data-anulada=${reserva.anulada}">
+                    <button class="btn-edit" type="button"
+                            th:attr="data-id=${reserva.id},
+                                    data-client=${reserva.client.dni},
+                                    data-vehicle=${reserva.vehicle.matricula},
+                                    data-dataInici=${reserva.dataInici},
+                                    data-dataFi=${reserva.dataFi},
+                                    data-import=${reserva.importPagat},
+                                    data-fianca=${reserva.fiança},
+                                    data-anulada=${reserva.anulada}">
                         Editar
                     </button>
+
                     <button class="btn-delete" type="button"
                         th:attr="data-id=${reserva.id}, data-codi=${reserva.id}">
                         Eliminar
@@ -195,38 +196,35 @@
             </div>
         </div>
 
+        <!-- MODAL EDITAR RESERVA -->
         <div id="editReservaModal" class="modal" style="display:none;">
             <div class="modal-content">
                 <span class="close">&times;</span>
                 <h3>Editar Reserva</h3>
-                <form th:action="@{/reserves/guardarEdicio}" method="post">
-                    <input type="hidden" name="id" id="editReservaIdInput">
-                    <div class="form-grid">
-                        <div>
-                            <label for="editDataInici">Data Inici:</label>
-                            <input type="date" id="editDataInici" name="dataInici" required>
-                        </div>
-                        <div>
-                            <label for="editDataFi">Data Fi:</label>
-                            <input type="date" id="editDataFi" name="dataFi" required>
-                        </div>
-                        <div>
-                            <label for="editImportPagat">Import Pagat:</label>
-                            <input type="number" id="editImportPagat" name="importPagat" step="0.01" required>
-                        </div>
-                        <div>
-                            <label for="editFianca">Fiança:</label>
-                            <input type="number" id="editFianca" name="fianca" step="0.01" required>
-                        </div>
-                        <div>
-                            <label for="editAnulada">Anulada:</label>
-                            <input type="checkbox" id="editAnulada" name="anulada">
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-save-agent">Guardar Canvis</button>
+                <form th:action="@{/reserves/editar}" method="post" id="editReservaForm">
+                    <input type="hidden" name="id" id="editReservaId">
+
+                    <label for="editDataInici">Data Inici:</label>
+                    <input type="date" id="editDataInici" name="dataInici" required>
+
+                    <label for="editDataFi">Data Fi:</label>
+                    <input type="date" id="editDataFi" name="dataFi" required>
+
+                    <label for="editImportPagat">Import Pagat:</label>
+                    <input type="number" id="editImportPagat" name="importPagat" step="0.01" min="0" required>
+
+                    <label for="editFianca">Fiança:</label>
+                    <input type="number" id="editFianca" name="fianca" step="0.01" min="0" required>
+
+                    <label for="editAnulada">Anulada:</label>
+                    <input type="checkbox" id="editAnulada" name="anulada">
+
+                    <button type="submit" class="btn-confirm">Guardar canvis</button>
+                    <button type="button" class="btn-cancel">Cancel·lar</button>
                 </form>
             </div>
         </div>
+
 
         <div id="viewReservaModal" class="modal" style="display:none;">
             <div class="modal-content">
@@ -245,7 +243,7 @@
         style="display:none">
     </span>
 
-    <script th:src="@{/js/gestioAgentsAdmin.js}"></script>
+    <script th:src="@{/js/gestioReservesAdmin.js}"></script>
 
 </body>
 </html>

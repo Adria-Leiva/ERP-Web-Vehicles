@@ -49,17 +49,24 @@ public class ReservaService {
         emailClient = netejarText(emailClient);
         matriculaVehicle = netejarText(matriculaVehicle);
 
-        if (!idReservaInput.matches("\\d+")) {
+         if (idReservaInput != null && !idReservaInput.isBlank() && !idReservaInput.matches("\\d+")) {
             throw new IllegalArgumentException("El codi de reserva ha de ser numèric");
         }
 
-        if (!emailClient.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+        if (emailClient != null && !emailClient.isBlank() && !emailClient.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
             throw new IllegalArgumentException("Email del client no és vàlid");
         }
 
-        if (!matriculaVehicle.matches("^[0-9A-Z\\-]{4,10}$")) {
+        if (matriculaVehicle != null && !matriculaVehicle.isBlank() &&!matriculaVehicle.matches("^[0-9A-Z\\-]{4,10}$")) {
             throw new IllegalArgumentException("La matrícula del vehicle no és correcta");
         }
+
+        
+        if (idReservaInput != null && !idReservaInput.isBlank()) {
+            idReserva = Long.parseLong(idReservaInput);
+        }
+        if (emailClient != null && emailClient.isBlank()) emailClient = null;
+        if (matriculaVehicle != null && matriculaVehicle.isBlank()) matriculaVehicle = null;
 
         return reservaRepository.filtrarReserves(
                 idReserva,
@@ -118,5 +125,19 @@ public class ReservaService {
         // Guardamos
         reservaRepository.save(reserva);
     }
+
+    public void editarReserva(Reserva reserva) {
+        Reserva existing = reservaRepository.findById(reserva.getId())
+                .orElseThrow(() -> new RuntimeException("Reserva no encontrada"));
+        
+        existing.setDataInici(reserva.getDataInici());
+        existing.setDataFi(reserva.getDataFi());
+        existing.setImportPagat(reserva.getImportPagat());
+        existing.setFiança(reserva.getFiança());
+        existing.setAnulada(reserva.isAnulada());
+        
+        reservaRepository.save(existing);
+    }
+
 
 }

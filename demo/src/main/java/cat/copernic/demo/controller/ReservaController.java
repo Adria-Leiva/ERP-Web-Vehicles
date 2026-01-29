@@ -2,6 +2,7 @@ package cat.copernic.demo.controller;
 
 import java.security.Principal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
+import cat.copernic.demo.entities.Usuari;
 import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.service.AgentService;
 import cat.copernic.demo.service.ClientService;
@@ -56,7 +58,6 @@ public class ReservaController {
         model.addAttribute("vehicles", vehicleService.llistarVehicles());
         return "Reserves/GestioReservesAdmin";  // nombre del template sin .html
     }
-
     /**
      * Correspon a la barra de cerca, filtra les reserves segons els paràmetres proporcionats
      * @param idReserva
@@ -71,11 +72,23 @@ public class ReservaController {
             @RequestParam(required = false) String emailClient,
             @RequestParam(required = false) String matriculaVehicle,
             Model model) {
+                System.out.println("🔎 FILTRES REBUTS:");
+                System.out.println("idReserva = " + idReserva);
+                System.out.println("emailClient = " + emailClient);
+                System.out.println("matricula = " + matriculaVehicle);
+                    
+         try {
+             List<Reserva> reservesFiltrades = reservaService.filtrarReserves(idReserva, emailClient, matriculaVehicle);
+            model.addAttribute("reserves", reservesFiltrades);
+            model.addAttribute("novaReserva", new Reserva());
+        }
+        catch (IllegalArgumentException e) {
+            model.addAttribute("reserves", new ArrayList<>());
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("novaReserva",new Reserva());
+        }
 
-        List<Reserva> reservesFiltrades = reservaService.filtrarReserves(idReserva, emailClient, matriculaVehicle);
-        model.addAttribute("reserves", reservesFiltrades);
-
-        return "GestioReservesAdmin";
+        return "Reserves/GestioReservesAdmin";
     }
 
     /**
@@ -94,5 +107,11 @@ public class ReservaController {
             model.addAttribute("error", "Error al crear la reserva: " + e.getMessage());
         }
         return "redirect:/"; // o a la página de vehicles
+    }
+
+    @PostMapping("/reserves/editar")
+    public String editarReserva(@ModelAttribute Reserva reserva) {
+        reservaService.editarReserva(reserva);
+        return "redirect:/gestioReserves"; // volver al listado
     }
 }
