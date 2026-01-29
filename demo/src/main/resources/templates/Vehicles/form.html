@@ -23,7 +23,15 @@
 
         <div class="filter-form" style="display: flex; flex-direction: column; align-items: flex-start;">
             <label>Matrícula</label>
-            <input type="text" th:field="*{matricula}" placeholder="Ex: 1234BBB" required>
+            <input type="text" 
+                th:field="*{matricula}" 
+                placeholder="Ex: 1234 BBB" 
+                maxlength="8"
+                pattern="[0-9]{4} [A-Z]{3}" 
+                title="La matrícula ha de tenir 4 números, un espai i 3 lletres majúscules (ex: 1234 BBB)"
+                required 
+                style="text-transform: uppercase;"
+                oninput="this.value = this.value.toUpperCase().replace(/[^0-9 A-Z]/g, '');" />
 
             <label>Model</label>
             <input type="text" th:field="*{model}" placeholder="Ex: Toyota Corolla" required>

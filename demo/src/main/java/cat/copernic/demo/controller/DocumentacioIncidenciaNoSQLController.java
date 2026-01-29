@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("/arxiu") // Cambiado para evitar conflicto de mapeo
+@RequestMapping("/arxiu")
 public class DocumentacioIncidenciaNoSQLController {
 
     private final DocumentacioIncidenciaRepositoryNoSQL documentacioRepo;
@@ -22,7 +22,6 @@ public class DocumentacioIncidenciaNoSQLController {
 
     @PostMapping("/archivar")
     public String archivar(@RequestParam Long id) {
-        // Este método debe guardar en MongoDB y borrar de SQL en el Service
         incidenciaService.archivarIncidencia(id); 
         return "redirect:/arxiu/llistar";
     }
