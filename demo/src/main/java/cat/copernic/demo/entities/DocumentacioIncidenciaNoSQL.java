@@ -3,6 +3,7 @@ package cat.copernic.demo.entities;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
+import java.util.Base64;
 
 @Document(collection = "arxiu_incidencies")
 public class DocumentacioIncidenciaNoSQL {
@@ -18,6 +19,12 @@ public class DocumentacioIncidenciaNoSQL {
     private byte[] fotoDesperfecte;
 
     public DocumentacioIncidenciaNoSQL() {}
+
+    // MÈTODE PER THYMELEAF
+    public String getBase64Foto() {
+        if (this.fotoDesperfecte == null || this.fotoDesperfecte.length == 0) return null;
+        return Base64.getEncoder().encodeToString(this.fotoDesperfecte);
+    }
 
     // Getters and Setters
     public String getId() { return id; }
