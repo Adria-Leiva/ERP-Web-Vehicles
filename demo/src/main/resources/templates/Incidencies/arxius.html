@@ -6,18 +6,43 @@
     <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
 </head>
 <body>
-    <header class="main-header">
+    <header th:fragment="capcalera" class="main-header">
         <div class="top-row">
-            <div class="app-title">Nothingan Pri - Històric (MongoDB)</div>
-            <div class="user-profile">
-                <span>Nom Admin</span>
-                <i>👤</i>
+            <a th:href="@{/}" class="app-title">Nothingan Pri</a>
+
+            <!--------------- USUARI I BOTÓ TANCAR SESSIÓ ----------->
+            <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
+                <div class="user-pill" th:if="${#authentication != null}">
+                    <span style="color: #007bff;">👤</span>
+                    <span style="font-weight: 600; color: white;" 
+                            th:text="${#authentication.name}">Usuari</span>
+                    
+                    <!-------- Rol de l'usuari -------->
+                    <small style="color: #888;">
+                        [<span th:text="${#strings.replace(#authentication.authorities[0].authority, 'ROLE_', '')}">ROL</span>]
+                    </small>
+                </div>
+
+                <!-------- Botó Tancar Sessió -------->
+                <form th:action="@{/logout}" method="post" style="display:inline">
+                    <button type="submit" class="logout-btn" 
+                            style="background: #ff4d4d30; border: 1px solid #ff4d4d; color: #ff4d4d; 
+                                padding: 5px 12px; border-radius: 5px; cursor: pointer; 
+                                transition: 0.3s; font-weight: bold;">
+                        Tancar Sessió
+                    </button>
+                </form>
             </div>
         </div>
-        <nav class="nav-links-secondary">
+
+        <!-------- Tornar a Gestió -------->
+         <nav class="nav-links-secondary">
             <a th:href="@{/incidencies/gestio}" class="btn-add" style="text-decoration: none; background-color: #636e72; border: none; color: white;">⬅ Tornar a Gestió</a>
         </nav>
     </header>
+
+
+    
 
     <h2 style="margin: 20px 5%; border-bottom: 2px solid #9acd32; padding-bottom: 10px;"> Registres Arxivats</h2>
 
