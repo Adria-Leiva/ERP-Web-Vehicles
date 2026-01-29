@@ -88,15 +88,22 @@ public class LocalitzacioController {
     //----------------------------------- MOSTRA GESTIÓ LOCALITZACIONS -----------------------------------
     @GetMapping("/gestioLocalitzacions")
     public String mostrarLocalitzacions(Model model) {
-
-        // Obtinc l'usuari actual per passar-lo a la vista
         Usuari actual = usuariService.getCurrentUser();
         model.addAttribute("currentUser", actual);
         
-        // Filtrar localitzacions segons l'usuari actual
-        List<Localitzacio> filtrades = localitzacioService.filtrarPerUsuari(actual);
-        model.addAttribute("localitzacions", filtrades);
+        // Filtrar localitzacions segons el rol de l'usuari
+        List<Localitzacio> filtrades;
         
+        if (actual.getRol().name().equals("ADMIN")) {
+            filtrades = localitzacioService.llistarTotes(); // Mostrem totes les localitzacions per a l'ADMIN
+        } 
+        else {
+            // Busquem la localització associada a l'agent actual
+            Localitzacio loc = localitzacioRepository.findByAgent((Agent) actual);
+            filtrades = (loc != null) ? List.of(loc) : List.of();
+        }
+        
+        model.addAttribute("localitzacions", filtrades);
         return "Localitzacio/GestioLocalitzacions";
     }
 }
