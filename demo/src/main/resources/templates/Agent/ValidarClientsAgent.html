@@ -53,7 +53,12 @@
             <button type="submit" class="btn-search">Buscar</button>
             <div th:if="${error != null}" style="color: red;" th:text="${error}"></div>
             
-            <button type="button" class="btn-add-agent" id="toggleAddClient">Afegir Client</button>
+            <button type="button"
+                    class="btn-add-agent"
+                    id="toggleAddClient"
+                    th:if="${currentUser.rol.name() != 'CLIENT'}">
+                Afegir Client
+            </button>
 
         </form>
 
@@ -228,23 +233,22 @@
                 <div class="agent-actions">
 
                     <!-- Botó per editar l'agent -->
-                    <button type="button" 
-                            class="btn-edit"
-                            th:data-dni="${client.dni}"
-                            th:data-nom="${client.nom}"
-                            th:data-email="${client.email}"
-                            th:data-telefon="${client.telefon}"
-                            th:data-adreca="${client.adrecaDomicili}"
-                            th:data-caducitat-llicencia="${client.dataCaducitatLlicencia != null ? #temporals.format(client.dataCaducitatLlicencia, 'yyyy-MM-dd') : ''}"
-                            th:data-caducitat-dni="${client.dataCaducitatDni != null ? #temporals.format(client.dataCaducitatDni, 'yyyy-MM-dd') : ''}"
-                            th:data-tipus-llicencia="${client.tipusLlicencia}">
+                    <button class="btn-edit" type="button"
+                            th:attr="data-dni=${client.dni}, 
+                                    data-nom=${client.nom}, 
+                                    data-email=${client.email},
+                                    data-telefon=${client.telefon},
+                                    data-adreca=${client.adrecaDomicili},
+                                    data-cad-dni=${client.dataCaducitatDni},
+                                    data-cad-llic=${client.dataCaducitatLlicencia}">
                         Editar
                     </button>
 
                     
                     <!-- BOTÓ: ELIMINAR AGENT -->
                     <!-- Mostra el modal de confirmació d'eliminació -->
-                    <button class="btn-delete"
+                    <button th:if="${currentUser.rol.name() != 'CLIENT'}"
+                            class="btn-delete"
                             type="button"
                             th:attr="data-dni=${client.dni},
                                     data-nom=${client.nom},
@@ -254,20 +258,19 @@
 
                     <!-- BOTÓ: VALIDAR AGENT -->
                     <!-- Envia la sol·licitud de validació de l'agent -->
-                    <form th:if="${client.rol.equals(T(cat.copernic.demo.entities.Usuari$Rol).NO_REGISTRAT)}" th:action="@{/agent/clients/validar}" 
+                    <span th:if="${client.rol.name() == 'CLIENT'}" class="badge-validated" style="color: green;">
+                        ✅ Validat
+                    </span>
+
+                    <form th:if="${client.rol.name() == 'NO_REGISTRAT' && currentUser.rol.name() != 'CLIENT'}" 
+                        th:action="@{/agent/clients/validar}" 
                         method="post" style="display:inline;">
-        
+                        
                         <input type="hidden" name="dni" th:value="${client.dni}">
-        
-                        <button type="submit" class="btn-validate">
-                            Validar
-                        </button>
+                        <button type="submit" class="btn-validate">Validar</button>
                     </form>
-                         <span th:if="${client.rol.equals(T(cat.copernic.demo.entities.Usuari$Rol).CLIENT)}" class="badge-validated" style="color: green;">
-                                ✅ Validat
-                         </span>
                     
-                    <button type="button" class="btn-detalls"
+                    <button type="button" class="btn-view-details"
                             th:data-dni="${client.dni}" 
                             th:data-nom="${client.nom}" 
                             th:data-email="${client.email}" 

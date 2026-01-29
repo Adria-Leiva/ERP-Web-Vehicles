@@ -51,8 +51,8 @@ public class SecurityConfig {
                 .requestMatchers("/registre", "/login", "/css/**", "/js/**", "/img/**", "/home-temp", "/").permitAll()
 
                 // ---------- RUTES DE CLIENTS ----------
-                // Ara permeto que tant el CLIENT com l'ADMIN entrin a la validació/gestió de dades de client
-                .requestMatchers("/validarClients/**").hasAnyRole("CLIENT", "ADMIN")
+                // Això permet l'accés tant a la llista com a qualsevol sub-ruta
+                .requestMatchers("/validarClients", "/validarClients/**").hasAnyRole("CLIENT", "AGENT", "ADMIN")
 
                 // ---------- RUTES D'AGENTS ----------
                 // Permeto que AGENT i ADMIN entrin a la gestió d'agents

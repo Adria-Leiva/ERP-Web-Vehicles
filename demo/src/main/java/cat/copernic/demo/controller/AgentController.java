@@ -142,24 +142,37 @@ public class AgentController {
     // ------------------------ MOSTRAR LLISTAT DE CLIENTS PER VALIDAR ------------------------
     @GetMapping("/validarClients")
     public String showValidarClients(@RequestParam(required = false) String nom, 
-                                     @RequestParam(required = false) String email,
-                                     @RequestParam(required = false) String telefon,
-                                     Model model) {
-
+                                    @RequestParam(required = false) String email,
+                                    @RequestParam(required = false) String telefon,
+                                    Model model) {
         try {
-            List<Usuari> clients = usuariService.buscarUsuarisFiltres(nom, email, telefon);
+            Usuari user = usuariService.getCurrentUser();
+            model.addAttribute("currentUser", user);
+
+            List<Usuari> clients = new ArrayList<>();
+            
+            // Lógica de filtrado por rol
+            if (user.getRol() == Usuari.Rol.ADMIN || user.getRol() == Usuari.Rol.AGENT) {
+                // Ve todos según los filtros de búsqueda
+
+                clients = usuariService.buscarUsuarisFiltres(nom, email, telefon);
+            } else if (user.getRol() == Usuari.Rol.CLIENT) {
+                // Solo se ve a sí mismo
+                clients.add(user);
+            }
+
             model.addAttribute("clients", clients);
             model.addAttribute("clientNou", new Usuari());
-        }
+        } 
         catch (IllegalArgumentException e) {
             model.addAttribute("clients", new ArrayList<>());
             model.addAttribute("error", e.getMessage());
             model.addAttribute("clientNou", new Usuari());
         }
-
         return "Agent/ValidarClientsAgent"; 
     }
 
+    
 
     // ------------------------ AFEGIR UN CLIENT NOU ------------------------
     @PostMapping("/agent/clients/afegir")
@@ -179,13 +192,20 @@ public class AgentController {
     // ------------------------ EDITAR UN CLIENT EXISTENT ------------------------
     @PostMapping("/agent/clients/editarClient")
     public String editarClient(@ModelAttribute("client") Client client, RedirectAttributes flash) {
+        Usuari actual = usuariService.getCurrentUser();
+        
+        // Si es CLIENT, solo puede editarse a sí mismo
+        if (actual.getRol() == Usuari.Rol.CLIENT && !actual.getDni().equals(client.getDni())) {
+            flash.addFlashAttribute("error", "No tens permís per editar altres usuaris.");
+            return "redirect:/validarClients";
+        }
 
         try {
             clientService.updateClient(client.getDni(), client);
-            flash.addFlashAttribute("success", "Client actualitzat correctament.");
+            flash.addFlashAttribute("success", "Dades actualitzades.");
         } 
         catch (Exception e) {
-            flash.addFlashAttribute("error", "Error en actualitzar el client: " + e.getMessage());
+            flash.addFlashAttribute("error", "Error: " + e.getMessage());
         }
 
         return "redirect:/validarClients";
