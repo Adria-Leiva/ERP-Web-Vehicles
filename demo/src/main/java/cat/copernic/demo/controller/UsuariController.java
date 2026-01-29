@@ -1,7 +1,9 @@
 package cat.copernic.demo.controller;
 
 import cat.copernic.demo.entities.Usuari;
+import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.service.UsuariService;
+import cat.copernic.demo.service.VehicleService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -18,13 +20,18 @@ import java.util.List;
 public class UsuariController {
 
     private final UsuariService usuariService;
+    private final VehicleService vehicleService;
 
-    public UsuariController(UsuariService usuariService) {
+    public UsuariController(UsuariService usuariService, VehicleService vehicleService) {
         this.usuariService = usuariService;
+        this.vehicleService = vehicleService;
     }
 
     @GetMapping("/")
     public String showPaginaPrincipal(Model model) {
+        List<Vehicle> vehicles = vehicleService.llistarVehicles();
+            model.addAttribute("vehicles", vehicles);
+            model.addAttribute("vehicleNou", new Vehicle());
         return "PaginaPrincipalBase"; 
     }
 

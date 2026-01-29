@@ -200,7 +200,7 @@ public class AgentController {
     public List<Usuari> buscar(@RequestParam(required = false) String cognom,
                                @RequestParam(required = false) String email,
                                @RequestParam(required = false) 
-                               @Pattern(regexp = "^(\\+34)?[0-9]{9}$", message = "Formato de teléfono incorrecto")
+                               @Pattern(regexp = "^(\\+34)?[0-9]{9}$", message = "Format de telefon incorrecte")
                                String telefon) {
         return usuariService.buscarUsuarisFiltres(cognom, email, telefon);
     }

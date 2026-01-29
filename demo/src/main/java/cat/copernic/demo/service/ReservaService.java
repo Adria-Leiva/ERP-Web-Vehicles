@@ -1,22 +1,122 @@
 package cat.copernic.demo.service;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
+import cat.copernic.demo.entities.Vehicle;
+import cat.copernic.demo.repository.ClientRepository;
 import cat.copernic.demo.repository.ReservaRepository;
+import cat.copernic.demo.repository.VehicleRepository;
 
 @Service
 public class ReservaService {
     
     private final ReservaRepository reservaRepository;
+    private final ClientRepository clientRepository;
+    private final VehicleRepository vehicleRepository;
+    
 
-    public ReservaService(ReservaRepository reservaRepository) {
+    public ReservaService(ReservaRepository reservaRepository, ClientRepository clientRepository, VehicleRepository vehicleRepository) {
         this.reservaRepository = reservaRepository;
+        this.clientRepository = clientRepository;
+        this.vehicleRepository = vehicleRepository;
     }
 
     public List<Reserva> findAll() {
         return reservaRepository.findAll();
     }
+
+    /**
+     * Filtra les reserves segons els paràmetres proporcionats
+     * @param idReserva
+     * @param emailClient
+     * @param matriculaVehicle
+     * @return
+     */
+    public List<Reserva> filtrarReserves(
+            String idReservaInput,
+            String emailClient,
+            String matriculaVehicle) {
+
+        Long idReserva = null;
+
+        // Netejar entrades
+        emailClient = netejarText(emailClient);
+        matriculaVehicle = netejarText(matriculaVehicle);
+
+        if (!idReservaInput.matches("\\d+")) {
+            throw new IllegalArgumentException("El codi de reserva ha de ser numèric");
+        }
+
+        if (!emailClient.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+            throw new IllegalArgumentException("Email del client no és vàlid");
+        }
+
+        if (!matriculaVehicle.matches("^[0-9A-Z\\-]{4,10}$")) {
+            throw new IllegalArgumentException("La matrícula del vehicle no és correcta");
+        }
+
+        return reservaRepository.filtrarReserves(
+                idReserva,
+                emailClient,
+                matriculaVehicle
+        );
+    }
+
+    /**
+     * Funcio auxiliar per netejar el text d'entrada eliminar espais i convertir a majuscules
+     * @param valor
+     * @return
+     */
+    private String netejarText(String valor) {
+        if (valor == null) return null;
+        valor = valor.trim();
+        return valor.isEmpty() ? null : valor.toUpperCase();
+    }
+
+    /**
+     * Crear una nova reserva 
+     * @param reserva
+     * @return
+     */
+    public void crearReserva(Reserva reserva, String emailUsuario) {
+
+        // Validación: vehículo
+        Vehicle vehicle = vehicleRepository.findByMatricula(reserva.getVehicle().getMatricula());
+        if (vehicle == null) {
+            throw new RuntimeException("Vehicle no trobat amb matrícula: " + reserva.getVehicle().getMatricula());
+        }
+
+        // Validación: cliente
+        Client client = clientRepository.findByEmail(emailUsuario);
+        if (client == null) {
+            throw new RuntimeException("Client no trobat amb email: " + emailUsuario);
+        }
+
+        // Validación de fechas
+        if (reserva.getDataInici() == null || reserva.getDataFi() == null) {
+            throw new RuntimeException("Les dates de la reserva són obligatòries");
+        }
+        if (reserva.getDataInici().isAfter(reserva.getDataFi())) {
+            throw new RuntimeException("La data d'inici no pot ser posterior a la data final");
+        }
+
+        // Validación de importes
+        if (reserva.getImportPagat() < 0 || reserva.getFiança() < 0) {
+            throw new RuntimeException("Import pagat i fiança han de ser majors o igual a 0");
+        }
+
+        // Asociamos cliente y vehículo
+        reserva.setClient(client);
+        reserva.setVehicle(vehicle);
+
+        // Guardamos
+        reservaRepository.save(reserva);
+    }
+
 }

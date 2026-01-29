@@ -26,6 +26,9 @@ public class Reserva {
     @Column
     private boolean anulada = false;  // canviat
 
+    @Column 
+    private String descripcioReserva;
+    
     /* 
     @Column
     private String codiReserva;*/
@@ -44,7 +47,8 @@ public class Reserva {
 
     /* ==== CONSTRUCTORS, GETTERS, SETTERS ==== */
     public Reserva() {}
-    public Reserva(Client ClientReservant, Vehicle vehicleReservat, LocalDate dataInici, LocalDate dataFi, double importPagat, double fiança, boolean anulada) {
+    public Reserva(Client ClientReservant, Vehicle vehicleReservat, LocalDate dataInici, 
+        LocalDate dataFi, double importPagat, double fiança, boolean anulada,String descripcioReserva) {
         this.client = ClientReservant;
         this.vehicle = vehicleReservat;
         this.dataInici = dataInici;
@@ -52,6 +56,7 @@ public class Reserva {
         this.importPagat = importPagat;
         this.fiança = fiança;
         this.anulada = anulada;
+        this.descripcioReserva = descripcioReserva;
     }
 
     // Getters i Setters
@@ -78,5 +83,8 @@ public class Reserva {
 
     public boolean isAnulada() { return anulada; }
     public void setAnulada(boolean anulada) { this.anulada = anulada; }
+
+    public String getDescripcioReserva() { return descripcioReserva; }
+    public void setDescripcioReserva(String descripcioReserva) { this.descripcioReserva = descripcioReserva; }
 
 }

@@ -158,4 +158,11 @@ public class ClientService {
         }
     }
 
+    public Client getClientByEmail(String email) {
+        Client client = clientRepository.findByEmail(email);
+        if (client == null) {
+            throw new IllegalArgumentException("No s'ha trobat el client amb email: " + email);
+        }
+        return client;
+    }
 }

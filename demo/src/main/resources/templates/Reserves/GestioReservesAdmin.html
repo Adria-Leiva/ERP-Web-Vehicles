@@ -35,23 +35,49 @@
     <main class="admin-content-container">
         
         <!-- FORMULARI CERCA RESERVES -->
+        
         <form th:action="@{/gestioReserves}" method="get" class="search-form-agent">
+
+            <!-- CÓDIGO RESERVA (ID numérico) -->
             <div class="input-group">
                 <label for="searchIdReserva">Codi Reserva</label>
-                <input type="text" id="searchIdReserva" name="idReserva" placeholder="Ex: 1">
+                <input type="text"
+                    id="searchIdReserva"
+                    name="idReserva"
+                    pattern="^[0-9]{1,10}$"
+                    placeholder="Ex: 15"
+                    title="El codi de reserva ha de ser numèric">
             </div>
+
+            <!-- EMAIL CLIENT -->
             <div class="input-group">
-                <label for="searchDniClient">DNI Client</label>
-                <input type="text" id="searchDniClient" name="dniClient" placeholder="Ex: 12345678A">
+                <label for="searchEmailClient">Email Client</label>
+                <input type="email"
+                    id="searchEmailClient"
+                    name="emailClient"
+                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                    placeholder="Ex: client@correu.com"
+                    title="Introdueix un email vàlid">
+            </div>
+
+            <!-- MATRÍCULA VEHICLE -->
+            <div class="input-group">
+                <label for="searchMatricula">Matrícula Vehicle</label>
+                <input type="text"
+                    id="searchMatricula"
+                    name="matricula"
+                    pattern="^[0-9]{4}[A-Z]{3}$"
+                    placeholder="Ex: 1234ABC"
+                    title="Format vàlid: 1234ABC"
+                    style="text-transform: uppercase;">
             </div>
 
             <button type="submit" class="btn-search">Buscar</button>
-            <!-- <button type="button" class="btn-add-agent" id="toggleAddReserva">Afegir Reserva</button>-->
-        </form>
 
-        <div th:if="${error}" class="error-message">
-            <span th:text="${error}"></span>
-        </div>
+            <!-- MISSATGE D’ERROR BACKEND -->
+            <div th:if="${error != null}" style="color: red;" th:text="${error}"></div>
+
+        </form>
 
         <!-- FORMULARI NOVA RESERVA -->
         <!-- <div id="newReservaCard" class="new-agent-form-card" style="display:none;">

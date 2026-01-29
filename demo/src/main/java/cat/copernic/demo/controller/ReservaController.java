@@ -1,9 +1,21 @@
 package cat.copernic.demo.controller;
 
+import java.security.Principal;
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import cat.copernic.demo.entities.Client;
+import cat.copernic.demo.entities.Reserva;
+import cat.copernic.demo.entities.Vehicle;
 import cat.copernic.demo.service.AgentService;
 import cat.copernic.demo.service.ClientService;
 import cat.copernic.demo.service.LocalitzacioService;
@@ -30,6 +42,12 @@ public class ReservaController {
         this.usuariService = usuariService;
         this.vehicleService = vehicleService;
     }
+
+    /**
+     * Mostra la pàgina de gestió de reserves
+     * @param model
+     * @return la vista de gestió de reserves
+     */
     @GetMapping("/gestioReserves")
     public String mostrarReserves(Model model) {
         
@@ -39,4 +57,42 @@ public class ReservaController {
         return "Reserves/GestioReservesAdmin";  // nombre del template sin .html
     }
 
+    /**
+     * Correspon a la barra de cerca, filtra les reserves segons els paràmetres proporcionats
+     * @param idReserva
+     * @param emailClient
+     * @param matriculaVehicle
+     * @param model
+     * @return
+     */
+    @GetMapping("/gestioReserves/buscarReserves")
+    public String mostrarReserves(
+            @RequestParam(required = false) String idReserva,
+            @RequestParam(required = false) String emailClient,
+            @RequestParam(required = false) String matriculaVehicle,
+            Model model) {
+
+        List<Reserva> reservesFiltrades = reservaService.filtrarReserves(idReserva, emailClient, matriculaVehicle);
+        model.addAttribute("reserves", reservesFiltrades);
+
+        return "GestioReservesAdmin";
+    }
+
+    /**
+     * 
+     * @param reserva
+     * @param principal permet accedir a l'usuari autenticat
+     * @param model
+     * @return
+     */
+    @PostMapping("/reserves/afegir")
+    public String crearReserva(@ModelAttribute Reserva reserva, Principal principal, Model model) {
+        try {
+            reservaService.crearReserva(reserva, principal.getName());
+            model.addAttribute("success", "Reserva creada correctament!");
+        } catch (RuntimeException e) {
+            model.addAttribute("error", "Error al crear la reserva: " + e.getMessage());
+        }
+        return "redirect:/"; // o a la página de vehicles
+    }
 }
