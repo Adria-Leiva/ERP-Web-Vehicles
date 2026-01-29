@@ -170,22 +170,27 @@
                 <h3>Editar Reserva</h3>
                 <form th:action="@{/reserves/editar}" method="post" id="editReservaForm">
                     <input type="hidden" name="id" id="editReservaId">
-
-                    <label for="editDataInici">Data Inici:</label>
-                    <input type="date" id="editDataInici" name="dataInici" required>
-
-                    <label for="editDataFi">Data Fi:</label>
-                    <input type="date" id="editDataFi" name="dataFi" required>
-
+                    <div class="input-group">
+                        <label for="editDataInici">Data Inici:</label>
+                        <input type="date" id="editDataInici" name="dataInici" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="editDataFi">Data Fi:</label>
+                        <input type="date" id="editDataFi" name="dataFi" required>
+                    </div>
+                    <div class="input-group">
                     <label for="editImportPagat">Import Pagat:</label>
                     <input type="number" id="editImportPagat" name="importPagat" step="0.01" min="0" required>
+                        </div>
 
+                    <div class="input-group">
                     <label for="editFianca">Fiança:</label>
                     <input type="number" id="editFianca" name="fianca" step="0.01" min="0" required>
-
+                    </div>
+                    <div class="input-group">
                     <label for="editAnulada">Anulada:</label>
                     <input type="checkbox" id="editAnulada" name="anulada">
-
+                        </div>
                     <button type="submit" class="btn-confirm">Guardar canvis</button>
                     <button type="button" id="cancelAnularBtn" class="btn-cancel">Cancel·lar</button>
                 </form>
