@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
@@ -139,5 +140,30 @@ public class ReservaService {
         reservaRepository.save(existing);
     }
 
+
+   @Transactional
+    public void anularReserva(Long idReserva, String motiu, double percentatgeRetorn) {
+        Reserva reserva = reservaRepository.findById(idReserva)
+                .orElseThrow(() -> new IllegalArgumentException("Reserva no trobada"));
+
+        // Marcar reserva como anulada
+        reserva.setAnulada(true);
+
+        // Afegir raó i percentatge de retorn a la descripció
+        String descActual = reserva.getDescripcioReserva() != null ? reserva.getDescripcioReserva() : "";
+        reserva.setDescripcioReserva(descActual + "\n[ANULADA] Motiu: " + motiu + ", Retorn: " + percentatgeRetorn + "%");
+
+        // Lliberar vehicle
+        Vehicle vehicle = reserva.getVehicle();
+        if (vehicle != null) {
+            vehicle.setDisponible(true);
+            
+            vehicleRepository.save(vehicle);
+        }
+
+        reservaRepository.save(reserva);
+
+        
+    }
 
 }

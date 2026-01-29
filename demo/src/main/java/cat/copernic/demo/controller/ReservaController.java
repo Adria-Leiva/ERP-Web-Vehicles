@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
@@ -72,11 +73,7 @@ public class ReservaController {
             @RequestParam(required = false) String emailClient,
             @RequestParam(required = false) String matriculaVehicle,
             Model model) {
-                System.out.println("🔎 FILTRES REBUTS:");
-                System.out.println("idReserva = " + idReserva);
-                System.out.println("emailClient = " + emailClient);
-                System.out.println("matricula = " + matriculaVehicle);
-                    
+                   
          try {
              List<Reserva> reservesFiltrades = reservaService.filtrarReserves(idReserva, emailClient, matriculaVehicle);
             model.addAttribute("reserves", reservesFiltrades);
@@ -114,4 +111,23 @@ public class ReservaController {
         reservaService.editarReserva(reserva);
         return "redirect:/gestioReserves"; // volver al listado
     }
+
+    @PostMapping("/reserves/anular")
+    public String anularReserva(
+            @RequestParam Long idReserva,
+            @RequestParam String motiu,
+            @RequestParam double percentatgeRetorn,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            reservaService.anularReserva(idReserva, motiu, percentatgeRetorn);
+            redirectAttributes.addFlashAttribute("success", "Reserva anul·lada correctament!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Error al anul·lar la reserva: " + e.getMessage());
+        }
+
+        return "redirect:/gestioReserves";
+    }
+
+
 }
