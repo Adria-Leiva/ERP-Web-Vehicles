@@ -78,17 +78,27 @@
              <!-- BOTÓ RESERVAR -->
             <th:block sec:authorize="isAnonymous()">
                 <a th:href="@{/login}" class="btn-reserve" style="text-decoration: none; display: inline-block; text-align: center;">
-                    Reservar
+                    Reservar (Inicia sessió)
                 </a>
             </th:block>
 
             <th:block sec:authorize="isAuthenticated()">
-                <button type="button" class="btn-reserve"
-                        th:attr="data-matricula=${v.matricula},
-                                data-model=${v.model},
-                                data-preu=${v.preu}">
-                    Reservar
-                </a>
+                <th:block sec:authorize="hasRole('NO_REGISTRAT')">
+                    <button type="button" class="btn-reserve" 
+                            style="opacity: 0.5; cursor: not-allowed; pointer-events: none;" 
+                            title="Pendent de validació">
+                        Reservar (Pendent de validació)
+                    </button>
+                </th:block>
+
+                <th:block sec:authorize="!hasRole('NO_REGISTRAT')">
+                    <button type="button" class="btn-reserve"
+                            th:attr="data-matricula=${v.matricula},
+                                    data-model=${v.model},
+                                    data-preu=${v.preu}">
+                        Reservar
+                    </button>
+                </th:block>
             </th:block>
         </div>
     </div>

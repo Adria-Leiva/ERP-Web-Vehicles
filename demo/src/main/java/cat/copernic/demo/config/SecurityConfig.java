@@ -34,11 +34,20 @@ public class SecurityConfig {
 
             //---------------------------- AUTORITZACIÓ DE RUTES ----------------------------
             .authorizeHttpRequests(auth -> auth
+                // ---------- RUTES PÚBLIQUES (Afegim tots els passos del registre) ----------
+                .requestMatchers(
+                    "/registre", 
+                    "/validar-primer-pas", 
+                    "/infoRegistre/**", 
+                    "/finalitzarRegistre", 
+                    "/esperaValidacio",
+                    "/login", 
+                    "/error",
+                    "/"
+        
+                ).permitAll()
 
-                // ---------- RUTES PÚBLIQUES ----------
-                // Recursos estàtics i pàgines públiques
-                .requestMatchers("/registre", "/login", "/css/**", "/js/**", "/img/**", "/home-temp", "/", "/vehicles/foto/**").permitAll()
-
+                .requestMatchers("/css/**", "/js/**", "/img/**").permitAll()
                 // ---------- RUTES DE CLIENTS ----------
                 // Això permet l'accés tant a la llista com a qualsevol sub-ruta
                 .requestMatchers("/validarClients", "/validarClients/**").hasAnyRole("CLIENT", "AGENT", "ADMIN")
