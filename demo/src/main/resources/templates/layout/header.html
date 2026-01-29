@@ -64,21 +64,26 @@
     </style>
 </head>
 <body>
+
+    <!------------------- CAPÇALERA DEL LAYOUT ------------------->
     <header th:fragment="capcalera" class="main-header">
         <div class="top-row">
             <div class="app-title">Nothingan <strong>Pri</strong></div>
 
+            <!--------------- USUARI I BOTÓ TANCAR SESSIÓ ----------->
             <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
                 <div class="user-pill" th:if="${#authentication != null}">
                     <span style="color: #007bff;">👤</span>
                     <span style="font-weight: 600; color: white;" 
                             th:text="${#authentication.name}">Usuari</span>
-
+                    
+                    <!-------- Rol de l'usuari -------->
                     <small style="color: #888;">
                         [<span th:text="${#strings.replace(#authentication.authorities[0].authority, 'ROLE_', '')}">ROL</span>]
                     </small>
                 </div>
 
+                <!-------- Botó Tancar Sessió -------->
                 <form th:action="@{/logout}" method="post" style="display:inline">
                     <button type="submit" class="logout-btn" 
                             style="background: #ff4d4d30; border: 1px solid #ff4d4d; color: #ff4d4d; 
@@ -90,17 +95,28 @@
             </div>
         </div>
         
+        <!------------------- ENLLAÇOS DE NAVEGACIÓ SECUNDARIS ------------------->
         <nav class="nav-links-secondary">
-            <a sec:authorize="hasAnyRole('CLIENT', 'ADMIN')" th:href="@{/validarClients}" class="nav-item">Validar Clients</a>
             
+            <!-- Validació de clients per CLIENT, AGENT i ADMIN -->
+            <a sec:authorize="hasAnyRole('CLIENT', 'AGENT', 'ADMIN')" th:href="@{/validarClients}" class="nav-item">Validar Clients</a>
+            
+            <!-- Gestió d'agents per AGENT i ADMIN -->
             <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/gestioAgents}" class="nav-item">Gestió d'Agents</a> 
             
+            <!-- Gestió d'incidències per AGENT i ADMIN -->
             <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/incidencies/gestio}" class="nav-item">Gestió Incidències</a>
+
+            <!-- Gestió de vehicles per AGENT i ADMIN -->
             <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/gestioVehicles}" class="nav-item">Gestió Vehicles</a>
-            <a sec:authorize="hasAnyRole('AGENT', 'ADMIN')" th:href="@{/localitzacions/gestio}" class="nav-item">Gestió Localitzacions</a>
+
+            <!-- Gestió de localitzacions per ADMIN -->
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/localitzacions/gestio}" class="nav-item">Gestió Localitzacions</a>
             
+            <!-- Reserves per CLIENT, AGENT i ADMIN -->
             <a sec:authorize="hasAnyRole('CLIENT', 'AGENT', 'ADMIN')" th:href="@{/gestioReserves}" class="nav-item">Gestió Reserves</a>
 
+            <!-- Usuaris NO_REGISTRAT -->
             <span sec:authorize="hasRole('NO_REGISTRAT')" style="color: #ffa500; padding: 8px; font-size: 0.85rem;">
                 ⚠️ Pendent de validació per reservar
             </span>
