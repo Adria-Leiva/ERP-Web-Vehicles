@@ -19,10 +19,13 @@
         <div class="filter-form" style="display: flex; flex-direction: column; align-items: flex-start;">
 
             <label>Codi Postal (ID)</label>
-            <input type="text"
-                   th:field="*{codiPostal}"
-                   th:readonly="${localitzacio.codiPostal != null}"
-                   placeholder="Ex: 08001" required>
+            <input type="text" 
+                th:field="*{codiPostal}" 
+                maxlength="5" 
+                pattern="[0-9]{5}" 
+                title="El codi postal ha de tenir exactament 5 números" 
+                required 
+                oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
 
             <label>Nom de la localització</label>
             <input type="text"

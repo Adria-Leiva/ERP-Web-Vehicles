@@ -69,7 +69,7 @@
 </div>
 
 <!-- SECCIÓ: INCIDÈNCIES EN CURS -->
-<h2 class="section-title">🛠️ Incidències en Curs</h2>
+<h2 class="section-title"> Incidències en Curs</h2>
 <main class="vehicle-list-container">
     <div class="vehicle-card incidencia-card" th:each="inc : ${incidencies}">
         <div class="vehicle-image">
@@ -106,7 +106,7 @@
                 <!-- Botó Arxivar - Corregit cap a /arxiu/archivar -->
                 <form th:action="@{/arxiu/archivar}" method="post">
                     <input type="hidden" name="id" th:value="${inc.id}" />
-                    <button type="submit" class="btn-archive">📁 Arxivar</button>
+                    <button type="submit" class="btn-archive"> Arxivar</button>
                 </form>
             </div>
         </div>

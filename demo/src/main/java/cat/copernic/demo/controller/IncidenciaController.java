@@ -77,4 +77,13 @@ public class IncidenciaController {
         incidenciaService.delete(id);
         return "redirect:/incidencies/gestio";
     }
+    @PostMapping("/manteniment")
+    public String toggleManteniment(@RequestParam String matricula, 
+                                    @RequestParam(required = false) Boolean enManteniment) {
+        boolean estadoFinal = (enManteniment == null) ? true : !enManteniment;
+
+        vehicleService.actualitzarEstatDisponibilitat(matricula, estadoFinal);
+        
+        return "redirect:/incidencies/gestio";
+    }
 }
