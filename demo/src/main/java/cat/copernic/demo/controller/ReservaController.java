@@ -1,11 +1,8 @@
 package cat.copernic.demo.controller;
 
 import java.security.Principal;
-import java.time.LocalDate;
-import java.util.List;
 
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.security.core.Authentication;
+import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,31 +13,31 @@ import org.springframework.web.bind.annotation.RequestParam;
 import cat.copernic.demo.entities.Client;
 import cat.copernic.demo.entities.Reserva;
 import cat.copernic.demo.entities.Vehicle;
-import cat.copernic.demo.service.AgentService;
+import cat.copernic.demo.repository.ClientRepository;
+import cat.copernic.demo.repository.ReservaRepository;
+import cat.copernic.demo.repository.VehicleRepository;
 import cat.copernic.demo.service.ClientService;
-import cat.copernic.demo.service.LocalitzacioService;
 import cat.copernic.demo.service.ReservaService;
-import cat.copernic.demo.service.UsuariService;
 import cat.copernic.demo.service.VehicleService;
 
 @Controller
 public class ReservaController {
 
+    private final ReservaRepository reservaRepository;
+    private final VehicleRepository vehicleRepository;
+    private final ClientRepository clientRepository;
     private final ReservaService reservaService;
     private final ClientService clientService;
-    private final LocalitzacioService localitzacioService;
-    private final UsuariService usuariService;
     private final VehicleService vehicleService;
 
-    public ReservaController(UsuariService usuariService, ReservaService reservaService, 
-                           ClientService clientService, LocalitzacioService localitzacioService, VehicleService vehicleService) {
+    public ReservaController(ReservaService reservaService, ClientService clientService, VehicleService vehicleService, ClientRepository clientRepository, VehicleRepository vehicleRepository, ReservaRepository reservaRepository) {
                            
-
         this.reservaService = reservaService;
         this.clientService = clientService;
-        this.localitzacioService = localitzacioService;
-        this.usuariService = usuariService;
         this.vehicleService = vehicleService;
+        this.clientRepository = clientRepository;
+        this.vehicleRepository = vehicleRepository;
+        this.reservaRepository = reservaRepository;
     }
 
     /**
@@ -85,14 +82,47 @@ public class ReservaController {
      * @param model
      * @return
      */
-    @PostMapping("/reserves/afegir")
-    public String crearReserva(@ModelAttribute Reserva reserva, Principal principal, Model model) {
-        try {
-            reservaService.crearReserva(reserva, principal.getName());
-            model.addAttribute("success", "Reserva creada correctament!");
-        } catch (RuntimeException e) {
-            model.addAttribute("error", "Error al crear la reserva: " + e.getMessage());
+    public void crearReserva(Reserva reserva, String identificadorUsuario) {
+        // Busco mi cliente en la base de datos usando el Principal
+        Client client = clientRepository.findByEmail(identificadorUsuario); 
+        if (client == null) throw new RuntimeException("Usuari no identificat");
+
+        // Busco mi vehículo por la matrícula
+        Vehicle vehicle = vehicleRepository.findByMatricula(reserva.getVehicle().getMatricula());
+        if (vehicle == null) throw new RuntimeException("Vehicle no trobat");
+
+        // Valido que la fecha de inicio no sea anterior a hoy
+        if (reserva.getDataInici().isBefore(java.time.LocalDate.now())) {
+            throw new RuntimeException("No pots reservar en dates passades");
         }
-        return "redirect:/"; // o a la página de vehicles
+
+        // Lógica de disponibilidad: no debe haber reservas activas que se solapen
+        boolean ocupado = reservaRepository.findAll().stream()
+            .filter(r -> r.getVehicle().getMatricula().equals(vehicle.getMatricula()) && !r.isAnulada())
+            .anyMatch(r -> (reserva.getDataInici().isBefore(r.getDataFi()) && reserva.getDataFi().isAfter(r.getDataInici())));
+
+        if (ocupado) {
+            throw new RuntimeException("El vehicle ja està reservat en aquestes dates");
+        }
+
+        // Guardo los datos finales
+        reserva.setClient(client);
+        reserva.setVehicle(vehicle);
+        reservaRepository.save(reserva);
+    }
+
+    @PostMapping("/reserves/confirmar")
+    public String confirmarReserva(@ModelAttribute Reserva reserva, 
+                                @RequestParam("matricula") String matricula, 
+                                Principal principal) {
+        // Busco o creo el vehículo para asignarlo a la reserva
+        cat.copernic.demo.entities.Vehicle v = new cat.copernic.demo.entities.Vehicle();
+        v.setMatricula(matricula);
+        reserva.setVehicle(v);
+
+        // Guardo usando el service
+        reservaService.crearReserva(reserva, principal.getName());
+        
+        return "redirect:/gestioReserves";
     }
 }

@@ -1,8 +1,6 @@
 package cat.copernic.demo.service;
 
-import java.time.LocalDate;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -84,39 +82,31 @@ public class ReservaService {
      * @param reserva
      * @return
      */
-    public void crearReserva(Reserva reserva, String emailUsuario) {
+    public void crearReserva(Reserva reserva, String emailClient) {
+        // Busco al cliente manualmente por el email recibido
+        Client client = clientRepository.findByEmail(emailClient);
+        if (client == null) {
+            throw new RuntimeException("Client no trobat amb l'email indicat");
+        }
 
-        // Validación: vehículo
+        // Busco el vehículo para asegurar que existe y traer sus datos
         Vehicle vehicle = vehicleRepository.findByMatricula(reserva.getVehicle().getMatricula());
         if (vehicle == null) {
-            throw new RuntimeException("Vehicle no trobat amb matrícula: " + reserva.getVehicle().getMatricula());
+            throw new RuntimeException("Vehicle no trobat");
         }
 
-        // Validación: cliente
-        Client client = clientRepository.findByEmail(emailUsuario);
-        if (client == null) {
-            throw new RuntimeException("Client no trobat amb email: " + emailUsuario);
+        // Valido solapamiento (lógica explicada antes)
+        boolean ocupado = reservaRepository.findAll().stream()
+            .filter(r -> r.getVehicle().getMatricula().equals(vehicle.getMatricula()) && !r.isAnulada())
+            .anyMatch(r -> (reserva.getDataInici().isBefore(r.getDataFi()) && reserva.getDataFi().isAfter(r.getDataInici())));
+
+        if (ocupado) {
+            throw new RuntimeException("El vehicle ja està ocupat en aquestes dates");
         }
 
-        // Validación de fechas
-        if (reserva.getDataInici() == null || reserva.getDataFi() == null) {
-            throw new RuntimeException("Les dates de la reserva són obligatòries");
-        }
-        if (reserva.getDataInici().isAfter(reserva.getDataFi())) {
-            throw new RuntimeException("La data d'inici no pot ser posterior a la data final");
-        }
-
-        // Validación de importes
-        if (reserva.getImportPagat() < 0 || reserva.getFiança() < 0) {
-            throw new RuntimeException("Import pagat i fiança han de ser majors o igual a 0");
-        }
-
-        // Asociamos cliente y vehículo
+        // Asigno las entidades y guardo
         reserva.setClient(client);
         reserva.setVehicle(vehicle);
-
-        // Guardamos
         reservaRepository.save(reserva);
     }
-
 }
