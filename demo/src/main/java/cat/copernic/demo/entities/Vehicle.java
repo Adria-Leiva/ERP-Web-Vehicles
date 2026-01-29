@@ -3,12 +3,14 @@ package cat.copernic.demo.entities;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "vehicles")
 public class Vehicle {
 
     @Id
+    @Pattern(regexp = "^[0-9]{4} [A-Z]{3}$", message = "La matrícula ha de tenir el format 1234 ABC")
     private String matricula;
 
     @Column(nullable = false)
