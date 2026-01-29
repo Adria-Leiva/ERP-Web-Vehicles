@@ -54,14 +54,15 @@
                 </option>
             </th:block>
         </select>
-        <input type="text" name="matricula" placeholder="Matrícula" th:value="${param.matricula}">
+        <input type="text" name="matricula" placeholder="Matrícula" th:value="${param.matricula}" />
         <button type="submit" class="btn-search">Buscar</button>
         <a th:href="@{/incidencies/gestio}" class="btn-edit" style="text-decoration:none;">Netejar</a>
     </form>
 </div>
 
 <div class="actions-bar">
-    <a th:href="@{/incidencies/arxius}" class="btn-add" style="background-color: #4da6ff; text-decoration: none;"> Veure Arxiu (MongoDB)</a>
+    <!-- Enllaç corregit cap al nou controlador d'arxiu -->
+    <a th:href="@{/arxiu/llistar}" class="btn-add" style="background-color: #4da6ff; text-decoration: none;"> Veure Arxiu (MongoDB)</a>
     <button type="button" class="btn-add" onclick="window.print()">Generar Informe</button>
 </div>
 
@@ -70,9 +71,8 @@
 <main class="vehicle-list-container">
     <div class="vehicle-card incidencia-card" th:each="inc : ${incidencies}">
         <div class="vehicle-image">
-            <!-- Muestra la foto de la incidencia si existe, si no la del vehículo -->
-            <img th:if="${inc.foto != null}" th:src="'data:image/jpeg;base64,' + ${T(java.util.Base64).getEncoder().encodeToString(inc.foto)}" alt="Foto Incidència">
-            <img th:unless="${inc.foto != null}" th:src="@{'/vehicles/foto/' + ${inc.vehicle.matricula}}" alt="Foto Vehicle">
+            <img th:if="${inc.foto != null}" th:src="'data:image/jpeg;base64,' + ${inc.base64Foto}" alt="Foto Incidència" />
+            <img th:unless="${inc.foto != null}" th:src="@{'/vehicles/foto/' + ${inc.vehicle.matricula}}" alt="Foto Vehicle" />
         </div>
 
         <div class="vehicle-details">
@@ -82,28 +82,28 @@
             
             <div class="description-section">
                 <p><strong>Descripció:</strong> <span th:text="${inc.descripcio}">...</span></p>
-                <p><strong>Cost:</strong> <span th:text="|${inc.cost} €|">...</span></p>
+                <p><strong>Cost:</strong> <span th:text="|${inc.cost} EUR|">...</span></p>
                 <p th:if="${inc.estat == 'TANCADA'}" style="color: green; font-weight: bold;">✅ Resolta</p>
             </div>
 
             <div class="price-and-reserve" style="justify-content: flex-end; gap: 10px;">
                 <!-- Botó Resoldre -->
                 <form th:action="@{/incidencies/resoldre}" method="post" th:if="${inc.estat != 'TANCADA'}">
-                    <input type="hidden" name="id" th:value="${inc.id}">
+                    <input type="hidden" name="id" th:value="${inc.id}" />
                     <button type="submit" class="btn-resolve">Resoldre</button>
                 </form>
 
-                <!-- Botó Modificar -->
+                <!-- Botó Modificar - Corregit a th:data per evitar errors de parsing -->
                 <button type="button" class="btn-modify" 
-                        th:attr="data-id=${inc.id}, 
-                                data-descripcio=${inc.descripcio}, 
-                                data-cost=${inc.cost}">
+                        th:data-id="${inc.id}" 
+                        th:data-descripcio="${inc.descripcio}" 
+                        th:data-cost="${inc.cost}">
                     Modificar
                 </button>
 
-                <!-- Botó Arxivar (Simple POST) -->
-                <form th:action="@{/incidencies/archivar}" method="post">
-                    <input type="hidden" name="id" th:value="${inc.id}">
+                <!-- Botó Arxivar - Corregit cap a /arxiu/archivar -->
+                <form th:action="@{/arxiu/archivar}" method="post">
+                    <input type="hidden" name="id" th:value="${inc.id}" />
                     <button type="submit" class="btn-archive">📁 Arxivar</button>
                 </form>
             </div>
@@ -111,12 +111,12 @@
     </div>
 </main>
 
-<!-- SECCIÓ: FLOTA DE VEHICLES (Descripciones mantenidas) -->
+<!-- SECCIÓ: FLOTA DE VEHICLES -->
 <h2 class="section-title"> Flota de Vehicles</h2>
 <main class="vehicle-list-container">
     <div class="vehicle-card" th:each="v : ${vehicles}">
         <div class="vehicle-image">
-            <img th:if="${v.fotoVehicle != null}" th:src="@{'/vehicles/foto/' + ${v.matricula}}" alt="Foto vehicle">
+            <img th:if="${v.fotoVehicle != null}" th:src="@{'/vehicles/foto/' + ${v.matricula}}" alt="Foto vehicle" />
             <div th:if="${v.fotoVehicle == null}">Sense imatge</div>
         </div>
 
@@ -138,15 +138,15 @@
                 </div>
 
                 <form th:action="@{/incidencies/manteniment}" method="post" style="display:inline;">
-                    <input type="hidden" name="matricula" th:value="${v.matricula}">
+                    <input type="hidden" name="matricula" th:value="${v.matricula}" />
                     <label style="cursor:pointer;">
-                        <input type="checkbox" name="enManteniment" th:checked="${!v.disponible}" onchange="this.form.submit()">
+                        <input type="checkbox" name="enManteniment" th:checked="${!v.disponible}" onchange="this.form.submit()" />
                         <span style="color: #ff4d4d; font-weight: bold;"> Manteniment</span>
                     </label>
                 </form>
 
                 <button type="button" class="btn-edit btn-open-incidencia"
-                        th:attr="data-matricula=${v.matricula}, data-model=${v.model}">
+                        th:data-matricula="${v.matricula}" th:data-model="${v.model}">
                     Crear Incidència
                 </button>
             </div>
@@ -154,19 +154,19 @@
     </div>
 </main>
 
-<!-- MODAL: CREAR INCIDÈNCIA (Con subida de foto) -->
+<!-- MODAL: CREAR INCIDÈNCIA -->
 <div id="incidenciaModal" class="modal-overlay" style="display:none;">
     <div class="modal-box">
         <span class="modal-close" onclick="closeModal('incidenciaModal')">✖</span>
         <h3>Nova Incidència: <span id="displayModel"></span></h3>
         <form th:action="@{/incidencies/crear}" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="matricula" id="modalMatricula">
+            <input type="hidden" name="matricula" id="modalMatricula" />
             <label>Descripció dels danys</label>
             <textarea name="descripcio" rows="4" placeholder="Explica què ha passat..." required style="width:100%; margin-bottom:10px;"></textarea>
             <label>Cost estimat (EUR)</label>
-            <input type="number" name="cost" step="0.01" placeholder="0.00" style="width:100%; margin-bottom:10px;">
+            <input type="number" name="cost" step="0.01" placeholder="0.00" style="width:100%; margin-bottom:10px;" />
             <label>Foto dels danys</label>
-            <input type="file" name="fotoFile" accept="image/*" style="margin-bottom:20px;">
+            <input type="file" name="fotoFile" accept="image/*" style="margin-bottom:20px;" />
             <div class="modal-actions">
                 <button type="button" class="modal-btn-cancel" onclick="closeModal('incidenciaModal')">Cancel·lar</button>
                 <button type="submit" class="modal-btn-save">Registrar Incidència</button>
@@ -175,19 +175,19 @@
     </div>
 </div>
 
-<!-- MODAL: EDITAR INCIDÈNCIA (Con subida de foto) -->
+<!-- MODAL: EDITAR INCIDÈNCIA -->
 <div id="editModal" class="modal-overlay" style="display:none;">
     <div class="modal-box">
         <span class="modal-close" onclick="closeModal('editModal')">✖</span>
         <h3>Modificar Incidència</h3>
         <form th:action="@{/incidencies/editar}" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="id" id="editId">
+            <input type="hidden" name="id" id="editId" />
             <label>Descripció</label>
             <textarea name="descripcio" id="editDescripcio" rows="4" required style="width:100%; margin-bottom:10px;"></textarea>
             <label>Cost (EUR)</label>
-            <input type="number" name="cost" id="editCost" step="0.01" style="width:100%; margin-bottom:10px;">
+            <input type="number" name="cost" id="editCost" step="0.01" style="width:100%; margin-bottom:10px;" />
             <label>Actualitzar foto</label>
-            <input type="file" name="fotoFile" accept="image/*" style="margin-bottom:20px;">
+            <input type="file" name="fotoFile" accept="image/*" style="margin-bottom:20px;" />
             <div class="modal-actions">
                 <button type="button" class="modal-btn-cancel" onclick="closeModal('editModal')">Cancel·lar</button>
                 <button type="submit" class="modal-btn-save">Guardar Canvis</button>

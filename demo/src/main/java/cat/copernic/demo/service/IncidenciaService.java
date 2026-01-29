@@ -1,7 +1,7 @@
+// 1. IncidenciaService.java (Netejat i sense mètodes duplicats)
 package cat.copernic.demo.service;
 
 import org.springframework.stereotype.Service;
-
 import cat.copernic.demo.entities.DocumentacioIncidenciaNoSQL;
 import cat.copernic.demo.entities.Incidencia;
 import cat.copernic.demo.entities.Vehicle;
@@ -25,7 +25,6 @@ public class IncidenciaService {
         return incidenciaRepository.findAll();
     }
 
-    // ¡ESTE ES EL MÉTODO QUE TE FALTABA! 
     public Incidencia save(Incidencia incidencia) {
         return incidenciaRepository.save(incidencia);
     }
@@ -35,10 +34,6 @@ public class IncidenciaService {
         incidencia.setDataInici(LocalDateTime.now());
         incidencia.setEstat("OBERTA");
         incidenciaRepository.save(incidencia);
-    }
-
-    public List<Incidencia> findByVehicle(Vehicle vehicle) {
-        return incidenciaRepository.findByVehicle(vehicle);
     }
 
     public void tancarIncidencia(Long id) {
@@ -58,49 +53,21 @@ public class IncidenciaService {
         incidenciaRepository.deleteById(id);
     }
 
-    public void archivarIncidencia(Long id, byte[] foto) {
-    // 1. Busquem la incidència activa a MySQL
-    Incidencia sqlInc = incidenciaRepository.findById(id).orElse(null);
-    
-    if (sqlInc != null) {
-        // 2. Creem el document per a MongoDB
-        DocumentacioIncidenciaNoSQL arxiu = new DocumentacioIncidenciaNoSQL();
-        arxiu.setOriginalId(sqlInc.getId());
-        arxiu.setMatricula(sqlInc.getVehicle().getMatricula());
-        arxiu.setDescripcio(sqlInc.getDescripcio());
-        arxiu.setCost(sqlInc.getCost());
-        arxiu.setDataInici(sqlInc.getDataInici());
-        arxiu.setDataFi(java.time.LocalDateTime.now());
-        arxiu.setFotoDesperfecte(foto); // Guardem la imatge en binari
-
-        // 3. Guardem a MongoDB
-        documentacioRepo.save(arxiu);
-
-        // 4. Eliminem de MySQL perquè ja no estigui "activa"
-        incidenciaRepository.delete(sqlInc);
-        }
-    }
-
-public void archivarIncidencia(Long id) {
-    // 1. Buscamos la incidencia en MySQL
-    Incidencia sqlInc = incidenciaRepository.findById(id).orElse(null);
-    
-    if (sqlInc != null) {
-        // 2. Creamos el documento para MongoDB
-        DocumentacioIncidenciaNoSQL arxiu = new DocumentacioIncidenciaNoSQL();
-        arxiu.setOriginalId(sqlInc.getId());
-        arxiu.setMatricula(sqlInc.getVehicle().getMatricula());
-        arxiu.setDescripcio(sqlInc.getDescripcio());
-        arxiu.setCost(sqlInc.getCost());
-        arxiu.setDataInici(sqlInc.getDataInici());
-        arxiu.setDataFi(java.time.LocalDateTime.now());
+    public void archivarIncidencia(Long id) {
+        Incidencia sqlInc = incidenciaRepository.findById(id).orElse(null);
         
-        // 3. ¡IMPORTANTE! Pillamos la foto que ya existe en MySQL y la metemos en el archivo
-        arxiu.setFotoDesperfecte(sqlInc.getFoto()); 
+        if (sqlInc != null) {
+            DocumentacioIncidenciaNoSQL arxiu = new DocumentacioIncidenciaNoSQL();
+            arxiu.setOriginalId(sqlInc.getId());
+            arxiu.setMatricula(sqlInc.getVehicle().getMatricula());
+            arxiu.setDescripcio(sqlInc.getDescripcio());
+            arxiu.setCost(sqlInc.getCost());
+            arxiu.setDataInici(sqlInc.getDataInici());
+            arxiu.setDataFi(LocalDateTime.now());
+            arxiu.setFotoDesperfecte(sqlInc.getFoto()); 
 
-        // 4. Guardamos en Mongo y borramos de MySQL
-        documentacioRepo.save(arxiu);
-        incidenciaRepository.delete(sqlInc);
+            documentacioRepo.save(arxiu);
+            incidenciaRepository.delete(sqlInc);
         }
     }
 }
