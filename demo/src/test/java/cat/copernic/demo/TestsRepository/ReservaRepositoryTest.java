@@ -73,7 +73,7 @@ class ReservaRepositoryTest {
         reserva.setImportPagat(200);
         reserva.setFiança(400);
         reserva.setAnulada(false);
-        reserva.setCodiReserva("RES-002");
+        
 
         reserva = reservaRepo.save(reserva);
         assertThat(reserva.getId()).isNotNull();
@@ -81,7 +81,7 @@ class ReservaRepositoryTest {
         // === READ ===
         Reserva found = reservaRepo.findById(reserva.getId()).orElse(null);
         assertThat(found).isNotNull();
-        assertThat(found.getCodiReserva()).isEqualTo("RES-002");
+        
         assertThat(found.getVehicle()).isNotNull();
         assertThat(found.getClient()).isNotNull();
 

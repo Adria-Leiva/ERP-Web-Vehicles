@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nothingan Pri - Gestió de Vehicles</title>
+    <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="top-row">
+        <div class="app-title">Nothingan Pri</div>
+        <div class="user-profile">
+            <span>Nom Admin</span>
+            <i>👤</i>
+        </div>
+    </div>
+
+    <nav class="nav-links-secondary">
+            <a th:href="@{/validarClients}">Validar Clients</a>
+            <a th:href="@{/gestioAgents}" >Gestió d'Agents</a>
+            <a th:href="@{/incidencies/gestio}">Gestió Incidències</a>
+            <a th:href="@{/gestioReserves}">Gestió Reserves</a>
+            <a th:href="@{/gestioVehicles}">Gestió Vehicles</a>
+            <a th:href="@{/localitzacions/gestio}">Gestió Localitzacions</a>
+    </nav>
+</header>
+
+<!-- Barra de busquedes i filtres adaptada per Gestió de Vehicles -->
+    <div class="search-bar-container">
+        <form th:action="@{/gestioVehicles}" method="get" class="filter-form">
+            
+            <select name="localitzacioId">
+                <option value="">Totes les localitzacions</option>
+                <option th:each="l : ${localitzacions}" 
+                        th:value="${l.CodiPostal}" 
+                        th:text="${l.nom}"
+                        th:selected="${param.localitzacioId == l.CodiPostal}">
+                </option>
+            </select>
+
+            <select name="tipusVehicle">
+                <option value="">Tipus vehicle</option>
+                    <option value="City" th:selected="${param.tipusVehicle == 'city'}">City / Turisme</option>
+                    <option value="SUV" th:selected="${param.tipusVehicle == 'SUV'}">SUV</option>
+                    <option value="Hybrid" th:selected="${param.tipusVehicle == 'hybrid'}">Hybrid</option>
+                    <option value="Electric" th:selected="${param.tipusVehicle == 'Electric'}">Electric</option>
+                    <option value="Van" th:selected="${param.tipusVehicle == 'Van'}">Furgoneta</option>
+                    <option value="Pickup" th:selected="${param.tipusVehicle == 'Pickup'}">Pickup</option>
+                    <option value="Offroad" th:selected="${param.tipusVehicle == 'Offroad'}">Offroad</option>
+                    <option value="Tank" th:selected="${param.tipusVehicle == 'Tank'}">Carro de combate</option>
+            </select>
+
+            <input type="number" name="puntuacioMinima" placeholder="Punts" min="0" max="10" th:value="${param.puntuacioMinima}">
+
+            <button type="submit" class="btn-search">Buscar</button>
+            <a th:href="@{/gestioVehicles}" class="btn-edit" style="text-decoration:none;">Netejar</a>
+        </form>
+    </div>
+
+<main class="vehicle-list-container">
+    <div class="vehicle-card" th:each="v : ${vehicles}">
+        <div class="vehicle-image">
+            <img th:if="${v.fotoVehicle != null}"
+                 th:src="@{'/vehicles/foto/' + ${v.matricula}}"
+                 alt="Foto vehicle">
+            <div th:if="${v.fotoVehicle == null}">No image</div>
+        </div>
+
+        <div class="vehicle-details">
+            <div class="vehicle-header">
+                <span class="score-badge" th:text="${v.puntuacio}">8</span>
+                <h2 class="vehicle-name">
+                    <span th:text="${v.model} + ' - ' + ${v.matricula}">TOYOTA COROLLA - 1234 ABC</span>
+                    <small style="font-size: 0.7em; color: #666; font-weight: normal;" th:text="'(' + ${v.tipus} + ')'">(SUV)</small>
+                </h2>
+            </div>
+
+            <div class="description-section">
+                <ul>
+                    <li th:text="${v.descripcio}">Vehicle details...</li>
+                </ul>
+            </div>
+
+            <div class="price-and-reserve">
+                <div class="price-container">
+                    <div class="price" th:text="${v.preu} + ' €'">0.00 €</div>
+                    <div class="vehicle-location" 
+                         th:text="${v.localitzacio != null ? 'Localització: ' + v.localitzacio.nom : 'Localització no assignada'}">
+                    </div>
+                </div>
+            </div>
+
+             <!-- BOTÓ RESERVAR -->
+            <button type="button" class="btn-reserve"
+                    th:attr="data-matricula=${v.matricula},
+                                data-model=${v.model},
+                                data-preu=${v.preu}">
+                Reservar
+            </button>
+        </div>
+    </div>
+</main>
+
+<!-- MODAL RESERVA -->
+<div id="modalReserva" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; align-items: center; justify-content: center;">
+    <div style="background:white; width:400px; margin: 10% auto; padding:25px; border-radius:12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+        <h3 style="margin-top:0;">Confirmar Reserva</h3>
+        <p id="infoVehiculo" style="color: #666; font-weight: bold;"></p>
+        
+        <form th:action="@{/reserves/confirmar}" method="post">
+            <input type="hidden" name="matricula" id="inputMatricula">
+            <input type="hidden" id="preuPerDia">
+
+            <div style="margin-bottom:10px;">
+                <label style="display:block;">Data Inici:</label>
+                <input type="date" name="dataInici" id="fechaInici" required 
+                       th:min="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" style="width:100%; padding:8px;">
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <label style="display:block;">Data Final:</label>
+                <input type="date" name="dataFi" id="fechaFi" required style="width:100%; padding:8px;">
+            </div>
+
+            <div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px;">
+                <p style="margin:0 0 10px 0;">Dies totals: <span id="displayDies" style="font-weight:bold;">0</span></p>
+                <label style="display:block; font-weight:bold;">Total a Pagar (€):</label>
+                <input type="number" step="0.01" name="importPagat" id="inputImportTotal" required readonly 
+                       style="width:100%; font-weight:bold; background:#e9ecef; border:1px solid #ccc; padding:8px;">
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <label style="display:block;">Fiança (€):</label>
+                <input type="number" step="0.01" name="fiança" value="100.00" required style="width:100%; padding:8px;">
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="submit" style="flex:1; background:#28a745; color:white; padding:12px; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">Reservar Ara</button>
+                <button type="button" onclick="document.getElementById('modalReserva').style.display='none'" 
+                        style="flex:1; background:#6c757d; color:white; padding:12px; border:none; border-radius:6px; cursor:pointer;">Cancel·lar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const fInici = document.getElementById('fechaInici');
+    const fFi = document.getElementById('fechaFi');
+    const inputTotal = document.getElementById('inputImportTotal');
+    const preuHdn = document.getElementById('preuPerDia');
+    const spanDies = document.getElementById('displayDies');
+
+    // Calculo el precio multiplicando días por el precio del coche
+    function actualizarCalculos() {
+        if (fInici.value && fFi.value) {
+            const start = new Date(fInici.value);
+            const end = new Date(fFi.value);
+            const pDia = parseFloat(preuHdn.value);
+
+            const diff = end - start;
+            const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+            // Si el mismo día, cobro 1. Si es negativo, error.
+            const totalDays = days < 0 ? 0 : (days === 0 ? 1 : days);
+            
+            spanDies.innerText = totalDays;
+            inputTotal.value = (totalDays * pDia).toFixed(2);
+        }
+    }
+
+    // Configuro el modal al hacer clic en cualquier botón de reserva
+    document.querySelectorAll('.btn-reserve').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.getElementById('inputMatricula').value = btn.dataset.matricula;
+            document.getElementById('infoVehiculo').innerText = btn.dataset.model + " (" + btn.dataset.matricula + ")";
+            preuHdn.value = btn.dataset.preu;
+            
+            fInici.value = "";
+            fFi.value = "";
+            inputTotal.value = "0.00";
+            spanDies.innerText = "0";
+            
+            document.getElementById('modalReserva').style.display = 'block';
+        });
+    });
+
+    fInici.addEventListener('change', () => {
+        fFi.min = fInici.value; // No permito que el fin sea antes que el inicio
+        actualizarCalculos();
+    });
+    fFi.addEventListener('change', actualizarCalculos);
+</script>
+
+</body>
+</html>

@@ -12,6 +12,7 @@ import java.util.List;
 public interface VehicleRepository extends JpaRepository<Vehicle, String> {
 
     boolean existsByMatricula(String matricula);
+    Vehicle findByMatricula(String matricula);
 
     @Query("SELECT v FROM Vehicle v WHERE " +
            "(:locId IS NULL OR :locId = '' OR v.localitzacio.codiPostal = :locId) AND " +
