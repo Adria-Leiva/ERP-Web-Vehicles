@@ -2,62 +2,52 @@ package cat.copernic.demo.entities;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-import java.util.List;
+import java.time.LocalDateTime;
+import java.util.Base64;
 
-/**
- * Documento MongoDB que representa la documentación asociada a una incidencia:
- * fotos, documentos PDF, informes, etc.
- * Se almacena en una colección NoSQL independiente de la base de datos relacional.
- */
-@Document(collection = "documentacio_incidencia")
+@Document(collection = "arxiu_incidencies")
 public class DocumentacioIncidenciaNoSQL {
 
-    // ID único del documento en MongoDB
     @Id
-    private String mongoId;
+    private String id;
+    private Long originalId;
+    private String matricula;
+    private String descripcio;
+    private Double cost;
+    private LocalDateTime dataInici;
+    private LocalDateTime dataFi;
+    private byte[] fotoDesperfecte;
 
-    // ID de la incidencia a la que pertenece este documento (clave lógica)
-    private Long idIncidencia;
-
-    // Rutas de fotos asociadas a la incidencia
-    private List<String> fotos;
-
-    // Rutas de documentos (PDF, TXT...) asociados a la incidencia
-    private List<String> documents;
-
-    /**
-     * Constructor vacío requerido por Spring Data MongoDB.
-     */
     public DocumentacioIncidenciaNoSQL() {}
 
-    // GETTERS y SETTERS
-
-    public String getMongoId() {
-        return mongoId;
-    }
-    public void setMongoId(String mongoId) {
-        this.mongoId = mongoId;
+    // MÈTODE PER THYMELEAF
+    public String getBase64Foto() {
+        if (this.fotoDesperfecte == null || this.fotoDesperfecte.length == 0) return null;
+        return Base64.getEncoder().encodeToString(this.fotoDesperfecte);
     }
 
-    public Long getIdIncidencia() {
-        return idIncidencia;
-    }
-    public void setIdIncidencia(Long idIncidencia) {
-        this.idIncidencia = idIncidencia;
-    }
+    // Getters and Setters
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    public List<String> getFotos() {
-        return fotos;
-    }
-    public void setFotos(List<String> fotos) {
-        this.fotos = fotos;
-    }
+    public Long getOriginalId() { return originalId; }
+    public void setOriginalId(Long originalId) { this.originalId = originalId; }
 
-    public List<String> getDocuments() {
-        return documents;
-    }
-    public void setDocuments(List<String> documents) {
-        this.documents = documents;
-    }
+    public String getMatricula() { return matricula; }
+    public void setMatricula(String matricula) { this.matricula = matricula; }
+
+    public String getDescripcio() { return descripcio; }
+    public void setDescripcio(String descripcio) { this.descripcio = descripcio; }
+
+    public Double getCost() { return cost; }
+    public void setCost(Double cost) { this.cost = cost; }
+
+    public LocalDateTime getDataInici() { return dataInici; }
+    public void setDataInici(LocalDateTime dataInici) { this.dataInici = dataInici; }
+
+    public LocalDateTime getDataFi() { return dataFi; }
+    public void setDataFi(LocalDateTime dataFi) { this.dataFi = dataFi; }
+
+    public byte[] getFotoDesperfecte() { return fotoDesperfecte; }
+    public void setFotoDesperfecte(byte[] fotoDesperfecte) { this.fotoDesperfecte = fotoDesperfecte; }
 }
-

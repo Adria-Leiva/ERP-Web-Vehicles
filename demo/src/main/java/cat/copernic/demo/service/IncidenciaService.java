@@ -1,8 +1,11 @@
+// 1. IncidenciaService.java (Netejat i sense mètodes duplicats)
 package cat.copernic.demo.service;
 
 import org.springframework.stereotype.Service;
+import cat.copernic.demo.entities.DocumentacioIncidenciaNoSQL;
 import cat.copernic.demo.entities.Incidencia;
 import cat.copernic.demo.entities.Vehicle;
+import cat.copernic.demo.repository.DocumentacioIncidenciaRepositoryNoSQL;
 import cat.copernic.demo.repository.IncidenciaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -11,16 +14,17 @@ import java.util.List;
 public class IncidenciaService {
 
     private final IncidenciaRepository incidenciaRepository;
+    private final DocumentacioIncidenciaRepositoryNoSQL documentacioRepo;
 
-    public IncidenciaService(IncidenciaRepository incidenciaRepository) {
+    public IncidenciaService(IncidenciaRepository incidenciaRepository, DocumentacioIncidenciaRepositoryNoSQL documentacioRepo) {
         this.incidenciaRepository = incidenciaRepository;
+        this.documentacioRepo = documentacioRepo;
     }
 
     public List<Incidencia> findAll() {
         return incidenciaRepository.findAll();
     }
 
-    // ¡ESTE ES EL MÉTODO QUE TE FALTABA! 
     public Incidencia save(Incidencia incidencia) {
         return incidenciaRepository.save(incidencia);
     }
@@ -30,10 +34,6 @@ public class IncidenciaService {
         incidencia.setDataInici(LocalDateTime.now());
         incidencia.setEstat("OBERTA");
         incidenciaRepository.save(incidencia);
-    }
-
-    public List<Incidencia> findByVehicle(Vehicle vehicle) {
-        return incidenciaRepository.findByVehicle(vehicle);
     }
 
     public void tancarIncidencia(Long id) {
@@ -51,5 +51,23 @@ public class IncidenciaService {
 
     public void delete(Long id) {
         incidenciaRepository.deleteById(id);
+    }
+
+    public void archivarIncidencia(Long id) {
+        Incidencia sqlInc = incidenciaRepository.findById(id).orElse(null);
+        
+        if (sqlInc != null) {
+            DocumentacioIncidenciaNoSQL arxiu = new DocumentacioIncidenciaNoSQL();
+            arxiu.setOriginalId(sqlInc.getId());
+            arxiu.setMatricula(sqlInc.getVehicle().getMatricula());
+            arxiu.setDescripcio(sqlInc.getDescripcio());
+            arxiu.setCost(sqlInc.getCost());
+            arxiu.setDataInici(sqlInc.getDataInici());
+            arxiu.setDataFi(LocalDateTime.now());
+            arxiu.setFotoDesperfecte(sqlInc.getFoto()); 
+
+            documentacioRepo.save(arxiu);
+            incidenciaRepository.delete(sqlInc);
+        }
     }
 }

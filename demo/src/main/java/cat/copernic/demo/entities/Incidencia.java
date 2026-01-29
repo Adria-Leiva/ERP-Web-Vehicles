@@ -2,9 +2,10 @@ package cat.copernic.demo.entities;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.Base64;
 
 @Entity
-@Table(name = "incidencies") // nombre de la tabla en BD
+@Table(name = "incidencies")
 public class Incidencia {
 
     @Id
@@ -25,13 +26,22 @@ public class Incidencia {
     private Double cost;
 
     @Column(name = "estat", nullable = false, length = 20)
-    private String estat; // OBERTA / TANCADA
+    private String estat; 
 
     @ManyToOne
     @JoinColumn(name = "vehicle_id", nullable = false)
     private Vehicle vehicle;
 
+    @Column(name = "foto_desperfecte", columnDefinition = "LONGBLOB")
+    private byte[] foto;
+
     public Incidencia() {}
+    
+    // Esto convierte los bytes de la foto en un String que el navegador entiende
+    public String getBase64Foto() {
+        if (this.foto == null || this.foto.length == 0) return null;
+        return Base64.getEncoder().encodeToString(this.foto);
+    }
 
     // Getters y Setters
 
@@ -55,4 +65,7 @@ public class Incidencia {
 
     public Vehicle getVehicle() { return vehicle; }
     public void setVehicle(Vehicle vehicle) { this.vehicle = vehicle; }
+
+    public byte[] getFoto() { return foto; }
+    public void setFoto(byte[] foto) { this.foto = foto; }
 }

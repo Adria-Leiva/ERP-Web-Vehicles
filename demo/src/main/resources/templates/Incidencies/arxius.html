@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Arxiu Històric - Nothingan Pri</title>
+    <link rel="stylesheet" th:href="@{/vehicles/vehicles.css}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="top-row">
+            <div class="app-title">Nothingan Pri - Històric (MongoDB)</div>
+            <div class="user-profile">
+                <span>Nom Admin</span>
+                <i>👤</i>
+            </div>
+        </div>
+        <nav class="nav-links-secondary">
+            <a th:href="@{/incidencies/gestio}" class="btn-add" style="text-decoration: none; background-color: #636e72; border: none; color: white;">⬅ Tornar a Gestió</a>
+        </nav>
+    </header>
+
+    <h2 style="margin: 20px 5%; border-bottom: 2px solid #9acd32; padding-bottom: 10px;"> Registres Arxivats</h2>
+
+    <main class="vehicle-list-container">
+        <div class="vehicle-card" th:each="a : ${arxius}">
+            
+            <div class="vehicle-image">
+                <img th:if="${a.fotoDesperfecte != null}" 
+                     th:src="'data:image/jpeg;base64,' + ${a.base64Foto}" 
+                     alt="Evidència de la incidència" />
+                <div th:unless="${a.fotoDesperfecte != null}" style="display: flex; align-items: center; justify-content: center; height: 100%; background: #eee; color: #888;">
+                    Sense foto
+                </div>
+            </div>
+
+            <div class="vehicle-details">
+                <div class="vehicle-header">
+                    <h2 class="vehicle-name" th:text="${a.matricula}">MATRICULA</h2>
+                </div>
+
+                <div class="description-section">
+                    <p><strong> Descripció:</strong> <span th:text="${a.descripcio}">...</span></p>
+                    <p><strong> Incidencia Creada:</strong> <span th:text="${#temporals.format(a.dataInici, 'dd/MM/yyyy HH:mm')}">--/--/--</span></p>
+                    <p><strong> Arxivada:</strong> <span th:text="${#temporals.format(a.dataFi, 'dd/MM/yyyy HH:mm')}">--/--/--</span></p>
+                </div>
+
+                <div class="price-and-reserve">
+                    <div class="price-container">
+                        <span class="price" th:text="${a.cost != null ? a.cost + ' EUR' : '0.00 EUR'}">0.00 EUR</span>
+                        <div class="vehicle-location">Cost total de la reparació</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${#lists.isEmpty(arxius)}" style="text-align: center; padding: 50px; color: #666;">
+            <p>L'arxiu està buit actualment. </p>
+        </div>
+    </main>
+</body>
+</html>
