@@ -44,7 +44,8 @@ public class SecurityConfig {
                         "/js/**",
                         "/img/**",
                         "/home-temp",
-                        "/"
+                        "/",
+                        "/vehicles/foto/**"
                 ).permitAll()
 
                 // ---------- RUTES PÚBLIQUES ----------
