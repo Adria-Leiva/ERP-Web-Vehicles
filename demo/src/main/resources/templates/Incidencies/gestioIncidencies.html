@@ -22,13 +22,16 @@
     </style>
 </head>
 <body>
-    <!-- =========        CAPÇALERA        ========= -->
+    <!-------------------------------- CAPÇALERA --------------------------------> 
     <header th:replace="~{layout/header :: capcalera}"></header>
 
-<!-- Tu barra de búsqueda original -->
+
+<!-------------------------------- MODAL CREAR INCIDÈNCIA -------------------------------->
 <div class="search-bar-container">
     <form th:action="@{/incidencies/gestio}" method="get" class="filter-form">
-        <select name="localitzacioId">
+        
+        <!---------- FILTRE LOCALITZACIÓ ADMIN ----------->
+        <select name="localitzacioId" th:if="${currentUser.rol.name() == 'ADMIN'}">
             <option value="">Totes les localitzacions</option>
             <option th:each="l : ${localitzacions}" 
                     th:value="${l.codiPostal}" 
@@ -36,6 +39,7 @@
                     th:selected="${param.localitzacioId == l.codiPostal}">
             </option>
         </select>
+
         <input type="text" name="matricula" placeholder="Matrícula" th:value="${param.matricula}">
         <button type="submit" class="btn-search">Buscar</button>
         <a th:href="@{/incidencies/gestio}" class="btn-edit" style="text-decoration:none;">Netejar</a>
