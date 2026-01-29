@@ -45,10 +45,6 @@ public class AgentController {
      * ========================================================================================
     */
     // ------------------------ MOSTRAR PÀGINA PRINCIPAL DE L'AGENT ------------------------
-    @GetMapping("/")
-    public String showLandingPage(Model model) {
-        return "Agent/PaginaPrincipalBase"; 
-    }
 
 
     // ------------------------ MOSTRAR LLISTAT D'AGENTS I FORMULARI D'AFEGIR AGENT ------------------------
@@ -182,6 +178,8 @@ public class AgentController {
         if (error.isPresent()) {
             model.addAttribute("error", error.get());
             model.addAttribute("clientNou", client);
+            // Recarregar la llista de clients per mostrar-la novament
+            model.addAttribute("clients",usuariService.findAllClients());
             return "Agent/ValidarClientsAgent";
         }   
 
@@ -233,7 +231,7 @@ public class AgentController {
     public List<Usuari> buscar(@RequestParam(required = false) String cognom,
                                @RequestParam(required = false) String email,
                                @RequestParam(required = false) 
-                               @Pattern(regexp = "^(\\+34)?[0-9]{9}$", message = "Formato de teléfono incorrecto")
+                               @Pattern(regexp = "^(\\+34)?[0-9]{9}$", message = "Format de telefon incorrecte")
                                String telefon) {
         return usuariService.buscarUsuarisFiltres(cognom, email, telefon);
     }
@@ -243,13 +241,6 @@ public class AgentController {
     @GetMapping("/gestioIncidencies")
     public String showGestioIncidencies() {
         return "GestioIncidenciesAdmin"; 
-    }
-
-
-    // ------------------------ MOSTRAR PÀGINA DE GESTIÓ DE RESERVES ------------------------
-    @GetMapping("/gestioReserves")
-    public String showGestioReserves() {
-        return "GestioReservesAdmin"; 
     }
 
     /*

@@ -63,4 +63,11 @@ public interface UsuariRepository extends JpaRepository<Usuari, String> {
         @Param("email") String email,
         @Param("telefon") String telefon
     );
+
+    
+    
+
+    @Query("SELECT u FROM Usuari u WHERE u.rol = 'CLIENT' OR u.rol = 'NO_REGISTRAT'")
+    List<Usuari> findAllClients();
+    
 }

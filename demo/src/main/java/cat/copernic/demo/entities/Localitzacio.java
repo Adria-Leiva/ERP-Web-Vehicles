@@ -1,6 +1,7 @@
 package cat.copernic.demo.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import java.util.List;
 
@@ -9,7 +10,8 @@ import java.util.List;
 public class Localitzacio {
 
     @Id
-    @Pattern(regexp = "\\d{5}", message = "El codi postal ha de tenir exactament 5 números")
+    @NotBlank(message = "El codi postal no pot estar buit")
+    @Pattern(regexp = "^[0-9]{5}$", message = "El codi postal ha de tenir exactament 5 números")
     @Column(name = "codi_postal", nullable = false, unique = true)
     private String codiPostal;
 
