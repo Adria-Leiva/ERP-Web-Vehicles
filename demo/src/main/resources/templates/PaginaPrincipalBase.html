@@ -61,11 +61,10 @@
 <main class="vehicle-list-container">
     <div class="vehicle-card" th:each="v : ${vehicles}">
         <div class="vehicle-image">
-            <!--<img th:if="${v.fotoVehicle != null}"
+            <img th:if="${v.fotoVehicle != null}"
                  th:src="@{'/vehicles/foto/' + ${v.matricula}}"
                  alt="Foto vehicle">
-            <div th:if="${v.fotoVehicle == null}">No image</div>-->
-            <div>No image</div>
+            <div th:if="${v.fotoVehicle == null}">No image</div>
         </div>
 
         <div class="vehicle-details">
@@ -90,23 +89,108 @@
                          th:text="${v.localitzacio != null ? 'Localització: ' + v.localitzacio.nom : 'Localització no assignada'}">
                     </div>
                 </div>
-
             </div>
+
              <!-- BOTÓ RESERVAR -->
-                <button type="button" class="btn-reserve"
-                        th:attr="data-matricula=${v.matricula},
-                                 data-model=${v.model},
-                                 data-preu=${v.preu}">
-                    Reservar
-                </button>
+            <button type="button" class="btn-reserve"
+                    th:attr="data-matricula=${v.matricula},
+                                data-model=${v.model},
+                                data-preu=${v.preu}">
+                Reservar
+            </button>
         </div>
     </div>
 </main>
 
 <!-- MODAL RESERVA -->
+<div id="modalReserva" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; align-items: center; justify-content: center;">
+    <div style="background:white; width:400px; margin: 10% auto; padding:25px; border-radius:12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+        <h3 style="margin-top:0;">Confirmar Reserva</h3>
+        <p id="infoVehiculo" style="color: #666; font-weight: bold;"></p>
+        
+        <form th:action="@{/reserves/confirmar}" method="post">
+            <input type="hidden" name="matricula" id="inputMatricula">
+            <input type="hidden" id="preuPerDia">
 
+            <div style="margin-bottom:10px;">
+                <label style="display:block;">Data Inici:</label>
+                <input type="date" name="dataInici" id="fechaInici" required 
+                       th:min="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" style="width:100%; padding:8px;">
+            </div>
 
+            <div style="margin-bottom:10px;">
+                <label style="display:block;">Data Final:</label>
+                <input type="date" name="dataFi" id="fechaFi" required style="width:100%; padding:8px;">
+            </div>
 
+            <div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px;">
+                <p style="margin:0 0 10px 0;">Dies totals: <span id="displayDies" style="font-weight:bold;">0</span></p>
+                <label style="display:block; font-weight:bold;">Total a Pagar (€):</label>
+                <input type="number" step="0.01" name="importPagat" id="inputImportTotal" required readonly 
+                       style="width:100%; font-weight:bold; background:#e9ecef; border:1px solid #ccc; padding:8px;">
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <label style="display:block;">Fiança (€):</label>
+                <input type="number" step="0.01" name="fiança" value="100.00" required style="width:100%; padding:8px;">
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="submit" style="flex:1; background:#28a745; color:white; padding:12px; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">Reservar Ara</button>
+                <button type="button" onclick="document.getElementById('modalReserva').style.display='none'" 
+                        style="flex:1; background:#6c757d; color:white; padding:12px; border:none; border-radius:6px; cursor:pointer;">Cancel·lar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const fInici = document.getElementById('fechaInici');
+    const fFi = document.getElementById('fechaFi');
+    const inputTotal = document.getElementById('inputImportTotal');
+    const preuHdn = document.getElementById('preuPerDia');
+    const spanDies = document.getElementById('displayDies');
+
+    // Calculo el precio multiplicando días por el precio del coche
+    function actualizarCalculos() {
+        if (fInici.value && fFi.value) {
+            const start = new Date(fInici.value);
+            const end = new Date(fFi.value);
+            const pDia = parseFloat(preuHdn.value);
+
+            const diff = end - start;
+            const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+            // Si el mismo día, cobro 1. Si es negativo, error.
+            const totalDays = days < 0 ? 0 : (days === 0 ? 1 : days);
+            
+            spanDies.innerText = totalDays;
+            inputTotal.value = (totalDays * pDia).toFixed(2);
+        }
+    }
+
+    // Configuro el modal al hacer clic en cualquier botón de reserva
+    document.querySelectorAll('.btn-reserve').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.getElementById('inputMatricula').value = btn.dataset.matricula;
+            document.getElementById('infoVehiculo').innerText = btn.dataset.model + " (" + btn.dataset.matricula + ")";
+            preuHdn.value = btn.dataset.preu;
+            
+            fInici.value = "";
+            fFi.value = "";
+            inputTotal.value = "0.00";
+            spanDies.innerText = "0";
+            
+            document.getElementById('modalReserva').style.display = 'block';
+        });
+    });
+
+    fInici.addEventListener('change', () => {
+        fFi.min = fInici.value; // No permito que el fin sea antes que el inicio
+        actualizarCalculos();
+    });
+    fFi.addEventListener('change', actualizarCalculos);
+</script>
 
 </body>
 </html>

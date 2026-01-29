@@ -29,9 +29,6 @@ public class Reserva {
     @Column 
     private String descripcioReserva;
     
-    /* 
-    @Column
-    private String codiReserva;*/
 
     /* ==== RELACIONS ====*/
 
